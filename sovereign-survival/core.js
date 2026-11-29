@@ -1,8 +1,8 @@
 /* SOVEREIGN SURVIVAL v1.7 CHARACTER ASCENSION — champion mastery and distinct armament visuals.
  * Browser I/O is outside this module. All timers and movement use clamped dt.
  */
-import {rollGear,applyGear} from './treasury.js?v=2.2.0';
-import {startingStats,RELICS,MAX_RELICS,DIFFICULTIES} from './progression.js?v=2.2.0';
+import {rollGear,applyGear} from './treasury.js?v=2.3.0';
+import {startingStats,RELICS,MAX_RELICS,DIFFICULTIES} from './progression.js?v=2.3.0';
 export const WORLD={width:2800,height:1900};
 export const UPGRADES=Object.freeze([
  {id:'barrage',name:'Arcane Barrage',icon:'✺',text:'Fire an additional blade of violet energy.',max:4},

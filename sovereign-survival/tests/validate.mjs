@@ -1,3 +1,4 @@
+import {championSVG,realmSVG} from '../visual-art.js';
 import {rollGear,bankGear,changeGear,trainTalent,gearLoadout} from '../treasury.js';
 /* SOVEREIGN SURVIVAL v1.7 CHARACTER ASCENSION: distinct weapon models, champion mastery and saved appearances */
 import assert from 'node:assert/strict';
@@ -658,7 +659,7 @@ assert.ok(game.includes("window.addEventListener('keydown'"));
 assert.ok(game.includes("zone.addEventListener('pointerdown'"));
 assert.ok(game.includes("document.addEventListener('visibilitychange'"));
 assert.ok(game.includes("register('./sw.js'"));
-assert.ok(html.includes('game.js?v=2.2.0')&&worker.includes('game.js?v=2.2.0'));
+assert.ok(html.includes('game.js?v=2.3.0')&&worker.includes('game.js?v=2.3.0'));
 assert.ok(html.includes('id="combatActions"')&&read('touchfix-v1.8.1.css').includes('grid-template-columns'));
 assert.ok(game.includes("addEventListener('touchstart',trigger")&&game.includes("addEventListener('click',trigger"));
 assert.ok(css.includes('@media(pointer:coarse)'));
@@ -672,9 +673,9 @@ for(const id of ['menuRecords','menuGuide','menuSettings','recordsOverlay','guid
  'settingsOverlay','warbookOverlay','pauseWarbook','pauseSettings','retreatToMenu','endMenu','recordKills'])
  assert.equal(html.split('id="'+id+'"').length,2,id+' must appear once');
 const current=JSON.parse(read('version.json'));
-assert.equal(current.version,'2.2.0');
-assert.equal(current.previous_version,'2.1.0');
-assert.equal(current.codename,'IMMORTAL ASCENSION');
+assert.equal(current.version,'2.3.0');
+assert.equal(current.previous_version,'2.2.0');
+assert.equal(current.codename,'VISUAL ASCENSION');
 assert.ok(game.includes('function openAux('));
 assert.ok(game.includes('document.body.dataset.gameView=mode'));
 assert.ok(game.includes('auxReturn'));
@@ -684,8 +685,8 @@ assert.ok(read('renderer.js').includes('drawHazards(ctx,s,view,quality)'), 'Real
 assert.ok(read('renderer.js').includes("e.kind==='hexer'"), 'Hexer visual rendering must be distinctive');
 assert.ok(read('renderer.js').includes("e.kind==='ravager'"), 'Ravager visual rendering must be distinctive');
 assert.ok(read('index.html').includes('warbound-v1.1.css'));
-assert.ok(read('index.html').includes('SOVEREIGN SURVIVAL — IMMORTAL ASCENSION v2.2'));
-assert.ok(read('sw.js').includes('proximus-sovereign-survival-immortal-v2.2'));
+assert.ok(read('index.html').includes('SOVEREIGN SURVIVAL — VISUAL ASCENSION v2.3'));
+assert.ok(read('sw.js').includes('proximus-sovereign-survival-visual-v2.3'));
 for(const id of ['riftCount','recordElites','recordBosses'])
  assert.equal(html.split('id="'+id+'"').length,2,id+' must appear exactly once');
 assert.ok(html.includes('ENEMIES OF THE NIGHTFALL')&&html.includes('RAVAGER'));
@@ -801,3 +802,6 @@ const treasuryTraining=trainTalent({...treasuryEquip.state,dust:50},'warden',{be
 assert.ok(treasuryTraining.ok);assert.equal(treasuryTraining.state.talents.warden,1);
 
 const heraldRun=createRun(222,{champion:'herald'});assert.equal(heraldRun.ranks.familiar,1);assert.equal(heraldRun.ranks.tempest,1);assert.equal(championUnlocked('herald',{bestWave:9}),false);assert.equal(championUnlocked('herald',{bestWave:10}),true);const heraldEnemy=heraldRun.enemies[0];heraldEnemy.x=heraldRun.player.x+100;heraldEnemy.y=heraldRun.player.y;heraldEnemy.hp=heraldEnemy.maxHp=900;assert.ok(activateAbility(heraldRun));assert.ok(heraldEnemy.hp<900);assert.ok(heraldEnemy.frozenFor>0);
+
+const artVariants=new Set();for(const id of ['warden','sentinel','reaver','herald'])for(const style of ['standard','eclipse','crowned'])for(const weapon of ['signature','astral','dominion']){const svg=championSVG(id,style,weapon);assert.ok(svg.startsWith('<svg'));assert.ok(svg.includes('linearGradient'));assert.ok(svg.endsWith('</svg>'));assert.ok(!svg.includes('undefined'));artVariants.add(svg)}assert.equal(artVariants.size,36);
+assert.equal(new Set(['sanctum','ember','moon','throne'].map(realmSVG)).size,4);

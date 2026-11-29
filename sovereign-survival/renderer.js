@@ -1,7 +1,8 @@
 /* SOVEREIGN SURVIVAL v1.7 CHARACTER ASCENSION — champion-specific weapon silhouettes and mastery VFX.
  * A single canvas and zero texture downloads keep iPhone CPU/memory bounded.
  */
-import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.2.0';
+import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.3.0';
+import {championArt,realmArt,PALETTES,onArtReady,artState} from './visual-art.js?v=2.3.0';
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fract=n=>n-Math.floor(n);
@@ -21,12 +22,14 @@ function glow(c,x,y,r,color){
 function floor(c,s,view,quality){
  const {x,y,w,h}=view,arena=arenaForWave(s.wave);
  c.fillStyle=arena.floor;c.fillRect(x,y,w,h);
+ const tile=realmArt(arena.id);let textured=false;if(tile&&typeof c.createPattern==='function'){const pattern=c.createPattern(tile,'repeat');if(pattern){c.fillStyle=pattern;c.fillRect(x,y,w,h);textured=true}}
  const gr=c.createRadialGradient(WORLD.width/2,WORLD.height/2,40,WORLD.width/2,WORLD.height/2,1250);
  gr.addColorStop(0,rgba(arena.glow,.24));gr.addColorStop(.5,rgba(arena.mist,.14));gr.addColorStop(1,rgba(arena.glow,.02));
  c.fillStyle=gr;c.fillRect(x,y,w,h);
  // Hand-laid stone slabs, engraved borders and fractured masonry are baked into the mobile floor cache.
  for(let j=Math.floor(y/96);j<=Math.ceil((y+h)/96);j++)for(let i=Math.floor(x/96);i<=Math.ceil((x+w)/96);i++){
   const k=hash(i*217+j*137),xx=i*96,yy=j*96;
+  if(textured)continue;
   c.fillStyle=rgba(arena.sigil,.025+k*.055);c.fillRect(xx+3,yy+3,90,90);
   line(c,[[xx+3,yy+92],[xx+3,yy+3],[xx+92,yy+3]],rgba(arena.sigil,.12),2);
   if(k>.78)line(c,[[xx+12,yy+7],[xx+43,yy+41],[xx+34,yy+62],[xx+76,yy+89]],rgba(arena.glow,.35),2);
@@ -35,7 +38,7 @@ function floor(c,s,view,quality){
   top=Math.floor(y/size)*size,bottom=Math.ceil((y+h)/size)*size;
  c.beginPath();for(let i=l;i<=r;i+=size){c.moveTo(i,top);c.lineTo(i,bottom)}
  for(let j=top;j<=bottom;j+=size){c.moveTo(l,j);c.lineTo(r,j)}
- c.strokeStyle=rgba(arena.sigil,.082);c.lineWidth=1;c.stroke();
+ if(!textured){c.strokeStyle=rgba(arena.sigil,.082);c.lineWidth=1;c.stroke();}
  for(let j=Math.floor(y/192);j<=Math.ceil((y+h)/192);j++)
  for(let i=Math.floor(x/192);i<=Math.ceil((x+w)/192);i++){
   const v=hash(i*941+j*319);
@@ -81,6 +84,7 @@ function floor(c,s,view,quality){
  }
 }
 let floorCache=null,floorRealm=null;
+onArtReady((key,ok)=>{if(ok&&key.startsWith('realm:')){floorCache=null;floorRealm=null}});
 function drawFloor(c,s,view,quality){
  if(typeof document==='undefined'){floor(c,s,view,quality);return}
  const realm=arenaForWave(s.wave).id+'-'+quality;
@@ -239,7 +243,7 @@ function drawChampionArmament(c,p,side,edge,metal,accent){
   line(c,[[1,-34],[7,-44]],'#f4ffff',2);
  }
 }
-function hero(c,p,s,quality='low',portrait=false){
+function vectorHero(c,p,s,quality='low',portrait=false){
  const frost=p.champion==='sentinel',ember=p.champion==='reaver',storm=p.champion==='herald';
  const crowned=p.modelStyle==='crowned',eclipse=p.modelStyle==='eclipse';
  const accent=frost?'#9ce9f5':ember?'#ffab69':storm?'#79f3d7':'#bd92ff';
@@ -386,8 +390,33 @@ function hero(c,p,s,quality='low',portrait=false){
   c.fillStyle='#70f2b5';c.fillRect(p.x-27,p.y-74,54*clamp(p.hp/p.maxHp,0,1),6);
  }
 }
+// One decoded image draw per hero; dynamic combat direction and status effects stay live.
+function hero(c,p,s,quality='low',portrait=false){
+ const art=championArt(p.champion,p.modelStyle||'standard',p.weaponSkin||'signature');
+ if(!art){vectorHero(c,p,s,quality,portrait);return}
+ const accent=(PALETTES[p.champion]||PALETTES.warden)[4];
+ const moving=clamp(p.moving||0,0,1),swing=clamp(p.attackPulse||0,0,1),dash=p.dashTime>0;
+ const bob=portrait?0:Math.sin((p.stride||0)*1.3)*moving*2.8+Math.sin(s.time*2.2)*.7;
+ c.save();c.translate(p.x,p.y);
+ c.beginPath();c.ellipse(0,37,34,12,0,0,TAU);c.fillStyle='rgba(0,0,0,.54)';c.fill();
+ if(quality!=='low')glow(c,0,2,85,rgba(accent,.12));
+ if(dash){const a=Math.atan2(p.dashY||0,p.dashX||0);for(let i=2;i>0;i--){c.save();c.globalAlpha=.13/i;c.translate(-Math.cos(a)*i*21,-Math.sin(a)*i*21);c.drawImage(art,-64,-83,128,144);c.restore()}}
+ c.save();c.translate(0,bob);if(!portrait&&Math.cos(p.angle)<-.15)c.scale(-1,1);
+ c.rotate(portrait?0:Math.sin((p.stride||0)*1.3)*moving*.035+swing*.045);
+ c.drawImage(art,-64,-83,128,144);c.restore();
+ if(swing>.08&&!portrait){c.beginPath();c.arc(0,0,48+swing*20,p.angle-.88,p.angle+.88);c.strokeStyle=rgba(accent,swing*.75);c.lineWidth=3+swing*6;c.stroke();c.beginPath();c.arc(0,0,53+swing*20,p.angle-.63,p.angle+.63);c.strokeStyle=rgba('#ffffff',swing*.5);c.lineWidth=1.8;c.stroke()}
+ if(p.masteryAwakened){ring(c,0,0,52+Math.sin(s.time*4)*3,rgba(accent,.8),2);if(quality!=='low')ring(c,0,0,60,rgba(accent,.3),1.5)}
+ if(p.barrierTime>0){ring(c,0,0,48,rgba('#99efff',.8),3);ring(c,0,0,55,rgba('#99efff',.3),2)}
+ if(s.evolutions?.ward&&p.aegisCooldown<=0)ring(c,0,0,42,rgba('#ffdba4',.6),2);
+ if(p.invulnerable>0)ring(c,0,0,44,rgba('#a2f8ff',.75),2.5);
+ if(!portrait&&p.hp<p.maxHp){c.fillStyle='#161020';c.fillRect(-27,-82,54,5);c.fillStyle='#70f2b5';c.fillRect(-27,-82,54*clamp(p.hp/p.maxHp,0,1),5)}
+ c.restore();
+}
+const previewRequests=new WeakMap();
 export function drawChampionPreview(canvas,champion='warden',style='standard',weapon='signature'){
  if(!canvas)return;
+ const old=previewRequests.get(canvas);if(old)old();previewRequests.delete(canvas);
+ const key='hero:'+champion+':'+style+':'+weapon;
  const ctx=canvas.getContext('2d');
  if(!ctx)return;
  const w=canvas.width,h=canvas.height;
@@ -411,6 +440,9 @@ export function drawChampionPreview(canvas,champion='warden',style='standard',we
   moving:0,stride:1.2,invulnerable:0,dashTime:0,barrierTime:0,
   aegisCooldown:2}, {time:1.17,evolutions:{}},'high',true);
  ctx.restore();
+ if(typeof Image!=='undefined'&&artState(key)==='pending'){
+  const off=onArtReady((loaded,ok)=>{if(loaded!==key)return;off();previewRequests.delete(canvas);if(ok&&canvas.isConnected!==false)drawChampionPreview(canvas,champion,style,weapon)});previewRequests.set(canvas,off);
+ }
 }
 function projectile(c,b,hostile,quality){
  const hex=b.kind==='hexer';

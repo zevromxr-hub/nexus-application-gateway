@@ -1,6 +1,6 @@
 /* SOVEREIGN SURVIVAL Character Ascension — static application shell only, never personal content. */
-const CACHE='proximus-sovereign-survival-immortal-v2.2';
-const SHELL=['./','./index.html','./style.css','./warbound-v1.1.css','./nightfall-v1.2.css','./armory-v1.3.css','./awakening-v1.4.css','./expeditions-v1.5.css','./legacy-v1.6.css','./ascension-v1.7.css','./vanguard-v1.8.css','./touchfix-v1.8.1.css','./dominion-v1.9.css','./eternal-v2.0.css','./treasury-v2.1.css','./immortal-v2.2.css','./treasury.js','./treasury.js?v=2.2.0','./legacy.js','./legacy.js?v=2.2.0','./progression.js','./warbound-scene.svg','./game.js','./game.js?v=2.2.0','./core.js','./core.js?v=2.2.0','./renderer.js','./renderer.js?v=2.2.0','./progression.js?v=2.2.0','./manifest.webmanifest','./icon.svg'];
+const CACHE='proximus-sovereign-survival-visual-v2.3';
+const SHELL=['./','./index.html','./style.css','./warbound-v1.1.css','./nightfall-v1.2.css','./armory-v1.3.css','./awakening-v1.4.css','./expeditions-v1.5.css','./legacy-v1.6.css','./ascension-v1.7.css','./vanguard-v1.8.css','./touchfix-v1.8.1.css','./dominion-v1.9.css','./eternal-v2.0.css','./treasury-v2.1.css','./immortal-v2.2.css','./visual-v2.3.css','./visual-art.js','./visual-art.js?v=2.3.0','./treasury.js','./treasury.js?v=2.3.0','./legacy.js','./legacy.js?v=2.3.0','./progression.js','./warbound-scene.svg','./game.js','./game.js?v=2.3.0','./core.js','./core.js?v=2.3.0','./renderer.js','./renderer.js?v=2.3.0','./progression.js?v=2.3.0','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
