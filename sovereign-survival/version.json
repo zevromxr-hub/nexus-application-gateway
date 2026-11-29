@@ -1,14 +1,15 @@
 {
   "brand": "PROXIMUS",
   "product": "SOVEREIGN SURVIVAL",
-  "version": "2.3.0",
-  "codename": "VISUAL ASCENSION",
+  "version": "2.3.1",
+  "codename": "ENEMY REBIRTH",
   "channel": "stable",
   "release_date": "2026-11-28",
   "mode": "standalone single-player offline-ready PWA",
   "studio_count": 1,
   "website": "https://zevromxr-hub.github.io/nexus-application-gateway/sovereign-survival/",
   "features": [
+    "Seven original illustrated enemy archetypes, two boss enrage appearances, alternating champion gait poses, improved lightning, meteor and Phoenix effects, loot beams and realm-specific scenery. Original vector fallback, cached art and unchanged gameplay.",
     "Original gradient-shaded SVG champion illustrations across all armor and weapon cosmetic combinations; textured realm tiles cached with fallback; directional slash arcs, dash afterimages and soft shadows; no combat or save changes.",
     "Storm Herald fourth champion and Stormcall, Thunder Sovereign mastery, Tempest Ascendant ultimate; Storm Familiar, Phoenix Pact, Meteor Covenant; rarity-based gear set bonuses and permanent Herald talent; new staff/halo model, bounded atmospheric particles, XP carryover fix.",
     "Randomized gear chests from bosses and selected elites; 3 equipment slots, 4 rarities, 12 base item names, variable rolls and tiers, legendary combat effects, salvage/reforge, persistent champion talents, and upgraded cached realm masonry and loot visuals.",
@@ -26,5 +27,5 @@
     "Retains the complete v1.6 Armory, relics, achievements, cosmetics, rare shards, 3 champion abilities, weapon evolutions, v1.5 realm quests, phased bosses, saved records, independent offline PWA and PROXIMUS media."
   ],
   "privacy": "Scores only in this game's localStorage; no access to Asset Alchemist video files.",
-  "previous_version": "2.2.0"
+  "previous_version": "2.3.0"
 }

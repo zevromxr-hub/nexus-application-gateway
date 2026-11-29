@@ -8,7 +8,7 @@ export const PALETTES=Object.freeze({
 const P=(d,f,s='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
 const E=(x,y,rx,ry,f,s='none',w=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
 const L=(d,s,w=1)=>P(d,'none',s,w);
-export function championSVG(id='warden',style='standard',weapon='signature'){
+export function championSVG(id='warden',style='standard',weapon='signature',pose=0){
  const [ink,shade,steel,shine,accent,cloth]=PALETTES[id]||PALETTES.warden;
  const gold=style==='crowned',eclipse=style==='eclipse';
  const metal=gold?'#d9bc83':eclipse?'#635a8b':steel,light=gold?'#fff0bc':eclipse?'#d3b4ff':shine,dark=gold?'#594037':eclipse?'#1c1734':shade;
@@ -22,17 +22,22 @@ export function championSVG(id='warden',style='standard',weapon='signature'){
  '<radialGradient id="gem"><stop stop-color="#ffffff"/><stop offset=".35" stop-color="'+accent+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient></defs>';
  const a=(d,f='url(#steel)',s=light,w=1.5)=>P(d,f,s,w);
  // Curved cape, embroidered folds and weighted hem.
+ const step=[0,1,0,-1][pose]||0;
+ o+='<g transform="translate(160 111) skewX('+(step*2.5)+') translate(-160 -111)">';
  o+=a('M110 111 Q78 117 69 155 C61 191 59 241 34 303 Q66 296 78 324 Q101 306 120 332 Q153 312 172 331 Q202 310 241 322 Q235 293 272 303 C243 256 254 181 222 140 Q203 116 199 109Z','url(#cloak)',dark,2);
  for(const d of ['M94 141 Q86 235 60 300 Q87 286 92 313','M119 135 C111 201 117 273 102 315','M145 141 Q144 231 137 309','M184 137 Q197 235 191 314','M211 139 C218 213 224 271 241 303'])o+=L(d,accent,1.3);
+ o+='</g>';
  // Articulated rounded greaves, boots, vambraces and hands.
  for(const side of [-1,1]){
   o+='<g transform="translate(160 0) scale('+side+' 1)">';
+  o+='<g transform="rotate('+(side*step*8)+' 30 210) translate(0 '+(side*step*7)+')">';
   o+=a('M7 205 Q29 195 48 208 L54 249 Q45 264 23 259 L13 247Z','url(#dark)');
   o+=a('M21 249 Q40 239 54 249 Q56 263 50 280 L43 309 Q30 318 17 308 L16 277Z');
   o+=a('M22 276 Q34 270 45 278 L40 302 Q33 310 22 303Z','url(#dark)');
   o+=a('M17 305 Q33 295 43 305 Q57 309 62 323 Q59 333 31 333 Q15 332 12 325Z');
   o+=L('M23 313 Q37 318 51 318 M21 321 Q36 326 53 325',dark,2);
   o+=a('M17 243 Q31 234 49 243 Q48 258 33 264 Q22 258 17 243Z');
+  o+='</g>';
   o+=a('M38 137 Q67 132 81 150 L88 185 Q83 201 68 205 Q57 190 55 174 L40 163Z','url(#dark)');
   o+=a('M67 181 Q83 174 91 184 L93 218 Q86 232 70 226 L62 201Z');
   o+=a('M71 219 Q82 213 91 219 Q102 229 94 240 Q83 250 72 240 L65 231Z','url(#dark)');
@@ -114,10 +119,71 @@ const cache=new Map(),listeners=new Set();
 export function onArtReady(fn){listeners.add(fn);return ()=>listeners.delete(fn)}
 function image(key,svg){
  if(typeof Image==='undefined')return null;
- if(!cache.has(key)){const img=new Image();img.decoding='async';cache.set(key,img);img.onload=()=>{for(const fn of listeners)fn(key,true)};img.onerror=()=>{for(const fn of listeners)fn(key,false)};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg())}
+ if(!cache.has(key)){if(key.startsWith('motion:')){const keys=[...cache.keys()].filter(k=>k.startsWith('motion:'));if(keys.length>=12)cache.delete(keys[0])}const img=new Image();img.decoding='async';cache.set(key,img);img.onload=()=>{for(const fn of listeners)fn(key,true)};img.onerror=()=>{for(const fn of listeners)fn(key,false)};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg())}
  const img=cache.get(key);return img.complete&&img.naturalWidth?img:null;
 }
 export function championArt(id,style,weapon){return image('hero:'+id+':'+style+':'+weapon,()=>championSVG(id,style,weapon))}
+export function motionArt(id,style,weapon,pose){if(!pose)return championArt(id,style,weapon);const key='motion:'+id+':'+style+':'+weapon+':'+pose;return image(key,()=>championSVG(id,style,weapon,pose))}
 export function realmArt(id){return image('realm:'+id,()=>realmSVG(id))}
 export function preloadArt(){for(const id of Object.keys(PALETTES))championArt(id,'standard','signature');for(const id of ['sanctum','ember','moon','throne'])realmArt(id)}
 export function artState(key){const img=cache.get(key);return img&&img.complete?(img.naturalWidth?'ready':'failed'):'pending'}
+
+export const ENEMY_ART_PALETTES=Object.freeze({
+ wraith:['#130e28','#50396b','#c7a5ff','#f0dfff'],
+ stalker:['#09262c','#285b63','#79d7d5','#e1ffff'],
+ brute:['#211817','#695342','#d1a07b','#ffe1ab'],
+ hexer:['#211025','#6d3263','#e08fb9','#ffdcf5'],
+ ravager:['#291319','#923f2b','#f29b51','#fff0c5'],
+ monarch:['#261225','#82465e','#e99b78','#fff0cb'],
+ tyrant:['#171025','#5d4588','#b89bfc','#f7e6ff']
+});
+export function enemySVG(kind,phase=1){
+ const [ink,mid,accent,light]=ENEMY_ART_PALETTES[kind]||ENEMY_ART_PALETTES.wraith;
+ const enraged=phase===2&&(kind==='monarch'||kind==='tyrant'),glow=enraged?'#fff0a6':accent;
+ let o='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><linearGradient id="armor" x1="0%" y1="0%" x2="90%" y2="100%"><stop stop-color="'+light+'"/><stop offset=".24" stop-color="'+mid+'"/><stop offset=".55" stop-color="'+ink+'"/><stop offset=".8" stop-color="'+mid+'"/><stop offset="1" stop-color="'+ink+'"/></linearGradient><linearGradient id="robe" x2="100%" y2="100%"><stop stop-color="'+mid+'"/><stop offset=".55" stop-color="'+ink+'"/><stop offset="1" stop-color="'+accent+'" stop-opacity=".35"/></linearGradient><radialGradient id="core"><stop stop-color="#fff"/><stop offset=".35" stop-color="'+glow+'"/><stop offset="1" stop-color="'+mid+'" stop-opacity=".3"/></radialGradient></defs>';
+ const a=(d,f='url(#armor)',s=accent,w=1.7)=>P(d,f,s,w);
+ if(kind==='wraith'||kind==='hexer'){
+  o+=a('M128 30 C90 26 78 60 76 93 C69 128 38 163 28 222 Q69 211 78 236 Q101 215 115 246 Q132 213 151 242 Q166 215 187 233 Q192 208 224 220 C193 164 182 122 180 93 C179 54 160 26 128 30Z','url(#robe)',mid,2);
+  for(const d of ['M92 85 C87 152 57 184 48 216','M111 95 Q102 174 89 222','M142 95 Q148 178 168 223','M164 85 Q179 158 204 212'])o+=L(d,accent,2);
+  o+=a('M82 87 Q81 35 128 15 Q174 34 175 87 Q161 111 128 123 Q97 111 82 87Z','url(#armor)');
+  o+=a('M98 84 Q97 52 128 43 Q160 52 158 84 Q145 108 128 110 Q110 107 98 84Z',ink,mid,2);
+  o+=E(115,75,7,3,'url(#core)')+E(141,75,7,3,'url(#core)');
+  o+=a('M105 97 Q128 118 151 97 L144 118 L128 135 L112 118Z','url(#armor)');
+  for(const side of [-1,1]){o+='<g transform="translate(128 0) scale('+side+' 1)">';o+=a('M31 107 C55 108 64 130 68 154 L94 175 Q101 192 85 195 L65 179 L58 198 L49 176 L38 186 L39 164 L25 137Z','url(#robe)');o+='</g>'}
+  if(kind==='hexer'){o+=L('M202 226 L213 48',mid,9)+L('M202 226 L213 48',light,2)+E(213,45,19,26,'none',accent,3)+E(213,45,10,16,'url(#core)');o+=E(128,154,15,20,'url(#core)',light,1)}
+ }else if(kind==='stalker'||kind==='ravager'){
+  for(const side of [-1,1]){o+='<g transform="translate(128 0) scale('+side+' 1)">';
+   o+=a('M18 120 Q44 82 67 99 Q92 110 91 143 Q87 164 69 175 L94 212 Q87 224 66 212 L48 174 Q36 151 18 120Z','url(#armor)');
+   o+=a('M41 96 Q53 53 80 40 Q71 84 98 116 L79 130Z','url(#armor)');
+   o+=a('M70 146 Q99 154 108 179 Q97 181 90 175 L110 201 Q98 206 84 191 L92 218 Q80 218 70 197 L56 173Z','url(#armor)');
+   o+=L('M60 115 Q80 122 86 148 M69 160 L83 177',light,2);o+='</g>'}
+  o+=a('M89 85 Q128 60 167 85 Q180 109 162 154 Q128 187 94 154 Q77 110 89 85Z','url(#armor)');
+  for(let j=0;j<4;j++)o+=a('M'+(101+j*3)+' '+(99+j*13)+' Q128 '+(88+j*14)+' '+(155-j*3)+' '+(99+j*13)+' L'+(150-j*3)+' '+(112+j*13)+' Q128 '+(125+j*12)+' '+(106+j*3)+' '+(112+j*13)+'Z','url(#robe)');
+  o+=a('M100 53 Q111 35 128 35 Q145 35 156 53 L161 82 Q145 108 128 112 Q111 108 95 82Z');
+  o+=a('M104 68 L119 74 L128 66 L137 74 L152 68 L145 87 L128 98 L111 87Z',ink);
+  o+=E(114,77,6,3,'url(#core)')+E(142,77,6,3,'url(#core)');
+  if(kind==='ravager')for(const side of [-1,1]){o+='<g transform="translate(128 0) scale('+side+' 1)">';o+=a('M22 87 Q47 50 37 15 Q75 32 78 76 L61 100Z','url(#armor)',light,2);o+='</g>'}
+ }else{
+  const boss=kind!=='brute';
+  if(boss)for(const side of [-1,1]){o+='<g transform="translate(128 0) scale('+side+' 1)">';o+=a(kind==='tyrant'?'M28 85 Q55 48 117 16 Q83 65 115 105 Q92 98 105 153 Q68 131 76 205 Q38 166 21 126Z':'M24 91 Q44 45 115 30 Q83 77 111 108 Q85 115 104 170 Q72 157 75 222 Q40 184 22 140Z','url(#robe)',accent,2);o+=L('M34 105 Q72 79 94 48 M45 117 Q78 125 91 156',accent,2);o+='</g>'}
+  for(const side of [-1,1]){o+='<g transform="translate(128 0) scale('+side+' 1)">';
+   o+=a('M12 158 Q40 150 52 162 L58 208 Q55 230 36 235 L13 229 L9 194Z');
+   o+=a('M14 207 Q38 199 54 208 L63 235 Q56 246 20 242 L9 232Z');
+   o+=a('M28 94 Q57 61 82 76 Q105 91 98 124 L86 177 Q77 193 53 178 L45 148 Q30 131 28 94Z');
+   o+=a('M49 132 Q75 120 92 138 L96 165 Q87 181 71 174 L55 164Z','url(#robe)');
+   o+=a('M18 88 Q40 60 68 65 Q90 67 91 95 Q82 119 55 122 Q28 119 18 88Z');
+   o+=L('M30 88 Q53 75 76 88 M38 103 Q58 98 76 103',light,2);o+='</g>'}
+  o+=a('M80 82 Q128 60 176 82 C190 114 177 154 161 174 Q128 190 95 174 C79 154 66 114 80 82Z');
+  o+=a('M94 99 Q128 81 162 99 L159 141 Q128 167 97 141Z','url(#robe)');
+  o+=E(128,121,boss?21:12,boss?25:16,'url(#core)',light,2);
+  for(let j=0;j<3;j++)o+=a('M'+(94+j*5)+' '+(149+j*9)+' Q128 '+(163+j*9)+' '+(162-j*5)+' '+(149+j*9)+' L'+(158-j*5)+' '+(163+j*9)+' Q128 '+(177+j*9)+' '+(98+j*5)+' '+(163+j*9)+'Z');
+  o+=a('M94 47 Q128 12 162 47 L167 77 Q153 100 128 104 Q103 100 89 77Z');
+  o+=a('M99 63 Q128 48 157 63 L154 83 L128 94 L102 83Z',ink);
+  o+=E(113,70,8,4,'url(#core)')+E(143,70,8,4,'url(#core)');
+  if(boss){o+=a('M91 52 Q62 32 65 5 Q88 23 105 31 L128 8 L151 31 Q168 23 191 5 Q194 32 165 52 Q128 38 91 52Z','url(#armor)',glow,2.5);if(enraged){o+=L('M102 103 L115 113 L104 135 L120 151 M154 103 L141 113 L152 135 L136 151',glow,3);o+=E(128,121,31,35,'none',glow,2)}}
+  else o+=a('M95 52 L102 31 L117 42 L128 25 L139 42 L154 31 L161 52Z','url(#armor)');
+ }
+ return o+'</svg>';
+}
+export function enemyArt(kind,phase=1){const p=(kind==='monarch'||kind==='tyrant')&&phase===2?2:1;return image('enemy:'+kind+':'+p,()=>enemySVG(kind,p))}
+export function preloadEnemies(){for(const id of Object.keys(ENEMY_ART_PALETTES))enemyArt(id,1);enemyArt('monarch',2);enemyArt('tyrant',2)}
