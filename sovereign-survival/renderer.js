@@ -1,7 +1,7 @@
 /* SOVEREIGN SURVIVAL v1.7 CHARACTER ASCENSION — champion-specific weapon silhouettes and mastery VFX.
  * A single canvas and zero texture downloads keep iPhone CPU/memory bounded.
  */
-import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.1.0';
+import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.2.0';
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fract=n=>n-Math.floor(n);
@@ -240,14 +240,14 @@ function drawChampionArmament(c,p,side,edge,metal,accent){
  }
 }
 function hero(c,p,s,quality='low',portrait=false){
- const frost=p.champion==='sentinel',ember=p.champion==='reaver';
+ const frost=p.champion==='sentinel',ember=p.champion==='reaver',storm=p.champion==='herald';
  const crowned=p.modelStyle==='crowned',eclipse=p.modelStyle==='eclipse';
- const accent=frost?'#9ce9f5':ember?'#ffab69':'#bd92ff';
- const edge=crowned?'#fff1bd':eclipse?'#b58be9':frost?'#9defff':ember?'#ffb37e':'#c7a5fd';
- const metal=crowned?'#f2e5ce':eclipse?'#56547c':frost?'#adcbdc':ember?'#c89b86':'#aaa2c0';
- const shade=crowned?'#7b6f72':eclipse?'#171a36':frost?'#28495d':ember?'#56353e':'#37304e';
- const mantle=crowned?'#654e57':eclipse?'#17122d':frost?'#17334f':ember?'#441e2e':'#27183c';
- const eye=crowned?'#ffecc1':frost?'#ddfcff':ember?'#ffe1a5':'#d9c7ff';
+ const accent=frost?'#9ce9f5':ember?'#ffab69':storm?'#79f3d7':'#bd92ff';
+ const edge=crowned?'#fff1bd':eclipse?'#b58be9':frost?'#9defff':ember?'#ffb37e':storm?'#a8ffeb':'#c7a5fd';
+ const metal=crowned?'#f2e5ce':eclipse?'#56547c':frost?'#adcbdc':ember?'#c89b86':storm?'#b8d7c8':'#aaa2c0';
+ const shade=crowned?'#7b6f72':eclipse?'#171a36':frost?'#28495d':ember?'#56353e':storm?'#174c4d':'#37304e';
+ const mantle=crowned?'#654e57':eclipse?'#17122d':frost?'#17334f':ember?'#441e2e':storm?'#0c3c3e':'#27183c';
+ const eye=crowned?'#ffecc1':frost?'#ddfcff':ember?'#ffe1a5':storm?'#dbfff6':'#d9c7ff';
  const move=clamp(p.moving||0,0,1),dash=p.dashTime>0;
  const gait=Math.sin((p.stride||0)*1.3)*move,mirror=Math.cos((p.stride||0)*1.3)*move;
  const swing=clamp(p.attackPulse||0,0,1),breath=Math.sin(s.time*2.4)*1.3;
@@ -266,6 +266,7 @@ function hero(c,p,s,quality='low',portrait=false){
  ring(c,0,0,30+Math.sin(s.time*2)*1.2,dash?'rgba(129,234,255,.75)':
   crowned?'rgba(245,215,159,.43)':'rgba(169,139,223,.33)',dash?3:1.6);
  c.rotate(p.angle+Math.PI/2);
+ if(storm){ring(c,0,-26,45,'rgba(105,255,219,.75)',2);for(let i=0;i<6;i++){const a=i*TAU/6;polygon(c,[[Math.cos(a)*42,Math.sin(a)*42-26],[Math.cos(a+.12)*54,Math.sin(a+.12)*54-26],[Math.cos(a-.12)*54,Math.sin(a-.12)*54-26]],'#6bead2','#d9fff4')}}
  // Animated cloak and asymmetrical cloth at the back create a strong silhouette.
  const capeWave=Math.sin(s.time*2.5+gait)*4+(dash?9:0);
  polygon(c,[[-19,-18],[-31,4],[-36,31],[-24,40+capeWave],[-5,32],
@@ -345,7 +346,9 @@ function hero(c,p,s,quality='low',portrait=false){
   polygon(c,[[side*-4,-5],[side*7,-11],[side*11,7+armSwing*.08],
    [side*4,15+armSwing*.08],[side*-8,9]],shade,edge);
   polygon(c,[[side*-3,8],[side*8,6],[side*12,17],[side*1,22]],metal,edge);
-  drawChampionArmament(c,p,side,edge,metal,accent);
+  if(storm&&side===1){line(c,[[7,19],[7,-53]],'#a6c9b6',5);polygon(c,[[7,-73],[-5,-55],[7,-42],[19,-55]],'#54d9be','#e1fff7');ring(c,7,-55,17,'#97ffe6',2)}
+  else if(storm){polygon(c,[[-11,-5],[-23,7],[-11,24],[1,7]],'#205c60','#afffeb');circle(c,-11,7,5,'#9ffff0')}
+  else drawChampionArmament(c,p,side,edge,metal,accent);
   c.restore();
  }
  if(swing>.05){
@@ -640,6 +643,8 @@ export function drawArena(ctx,s,view,quality='auto'){
  ctx.fillStyle='#050710';ctx.fillRect(0,0,w,h);
  ctx.translate(-x,-y);
  drawFloor(ctx,s,view,quality);
+ const realm=arenaForWave(s.wave),sparkCount=quality==='low'?12:30;
+ for(let i=0;i<sparkCount;i++){const xx=x+((hash(i*931+17)*w+s.time*(9+i%5))%w),yy=y+((hash(i*413+31)*h+s.time*(5+i%3))%h);circle(ctx,xx,yy,1+(i%3)*.5,rgba(realm.sigil,.23+.15*Math.sin(s.time*1.3+i)))}
  drawExpedition(ctx,s,view,quality);
  drawHazards(ctx,s,view,quality);
  for(const chest of s.chests||[]){
@@ -665,9 +670,15 @@ export function drawArena(ctx,s,view,quality='auto'){
  for(const b of s.shots)if(b.x>x-50&&b.x<x+w+50&&b.y>y-50&&b.y<y+h+50)projectile(ctx,b,false,quality);
  for(const b of s.hostile)if(b.x>x-50&&b.x<x+w+50&&b.y>y-50&&b.y<y+h+50)projectile(ctx,b,true,quality);
  for(const fx of s.effects){
+  if(['stormcall','phoenix','meteor'].includes(fx.kind)){
+   const t=clamp(fx.t/.65,0,1),rgb=fx.kind==='stormcall'?'105,255,219':'255,174,91';
+   ring(ctx,fx.x,fx.y,fx.size*(1-t*.7),'rgba('+rgb+','+t+')',5);ring(ctx,fx.x,fx.y,fx.size*.6,'rgba('+rgb+','+t*.5+')',2);
+   if(fx.kind==='meteor')line(ctx,[[fx.x-30,fx.y-120*t],[fx.x,fx.y]],'rgba('+rgb+','+t+')',10);
+   continue;
+  }
   if(fx.kind==='ultimate'||fx.kind==='corruption'){
    const t=clamp(fx.t/(fx.kind==='ultimate'?1:.65),0,1),r=fx.size*(1-t*.75);
-   const rgb=fx.kind==='corruption'?'255,87,113':fx.champion==='sentinel'?'135,237,255':fx.champion==='reaver'?'255,154,86':'217,170,255';
+   const rgb=fx.kind==='corruption'?'255,87,113':fx.champion==='sentinel'?'135,237,255':fx.champion==='reaver'?'255,154,86':fx.champion==='herald'?'105,255,219':'217,170,255';
    ring(ctx,fx.x,fx.y,r,'rgba('+rgb+','+t+')',6);
    ring(ctx,fx.x,fx.y,r*.72,'rgba('+rgb+','+t*.65+')',3);continue;
   }
@@ -718,6 +729,7 @@ export function drawArena(ctx,s,view,quality='auto'){
    polygon(ctx,[[-5,12],[0,-17],[6,12],[0,6]],'#ae9aff','#e9e1ff');ctx.restore();
   }
  }
+ if(s.ranks.familiar){const p=s.player;for(let i=0;i<s.ranks.familiar;i++){const a=s.time*1.8+i*TAU/s.ranks.familiar,xx=p.x+Math.cos(a)*72,yy=p.y+Math.sin(a)*72;ctx.save();ctx.translate(xx,yy);ctx.rotate(a+Math.PI/2);polygon(ctx,[[0,-18],[7,-5],[19,5],[5,7],[0,16],[-5,7],[-19,5],[-7,-5]],'#1a5363','#8dffec');circle(ctx,0,-3,4,'#d9fffa');ctx.restore()}}
  hero(ctx,s.player,s,quality);
  ctx.restore();
  drawObjectiveCompass(ctx,s,view);

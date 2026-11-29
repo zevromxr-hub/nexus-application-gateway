@@ -1,15 +1,15 @@
 /* PROXIMUS | SOVEREIGN SURVIVAL / CHARACTER ASCENSION v1.7
  * One deterministic Canvas2D engine, zero remote services, local record only.
  */
-import {createRun,advance,chooseUpgrade,UPGRADES,ABILITIES,EVOLUTIONS,runSummary,durationLabel,WORLD,arenaForWave,expeditionStatus,isBoss,masteryStatus,MASTERIES,ULTIMATES} from './core.js?v=2.1.0';
-import {drawArena,drawChampionPreview} from './renderer.js?v=2.1.0';
+import {createRun,advance,chooseUpgrade,UPGRADES,ABILITIES,EVOLUTIONS,runSummary,durationLabel,WORLD,arenaForWave,expeditionStatus,isBoss,masteryStatus,MASTERIES,ULTIMATES} from './core.js?v=2.2.0';
+import {drawArena,drawChampionPreview} from './renderer.js?v=2.2.0';
 import {PROGRESSION_KEY,CHAMPIONS,RELICS,MAX_RELICS,normalizeProgress,
  championUnlocked,chooseChampion,purchaseRelic,toggleRelic,resolveLoadout,blueprintUnlocked,
- awardRun,DIFFICULTIES,resolveDifficulty} from './progression.js?v=2.1.0';
+ awardRun,DIFFICULTIES,resolveDifficulty} from './progression.js?v=2.2.0';
 import {LEGACY_KEY,ACHIEVEMENTS,REGALIA,normalizeLegacy,achievementProgress,
  claimAchievement,bankRareDrops,styleEligible,unlockRegalia,equipRegalia,resolveRegalia,
- WEAPON_STYLES,weaponEligible,unlockWeapon,equipWeapon,resolveWeapon} from './legacy.js?v=2.1.0';
-import {TREASURY_KEY,GEAR_SLOTS,RARITIES,TALENTS,normalizeTreasury,gearName,gearDescription,gearPower,reforgeCost,salvageValue,bankGear,changeGear,trainTalent,gearLoadout} from './treasury.js?v=2.1.0';
+ WEAPON_STYLES,weaponEligible,unlockWeapon,equipWeapon,resolveWeapon} from './legacy.js?v=2.2.0';
+import {TREASURY_KEY,GEAR_SLOTS,RARITIES,TALENTS,normalizeTreasury,gearName,gearDescription,gearPower,reforgeCost,salvageValue,bankGear,changeGear,trainTalent,gearLoadout,gearSet} from './treasury.js?v=2.2.0';
 const $=id=>document.getElementById(id);
 const canvas=$('arenaCanvas'),frame=$('gameFrame'),ctx=canvas.getContext('2d',{alpha:false});
 const SAVE_KEY='proximus-sovereign-survival-v1';
@@ -166,6 +166,7 @@ function handleEvents(){
    toast('✦ '+abilityName+(ev.mastered?' ASCENDED':' UNLEASHED'),ev.mastered?2000:1150);
    sound(ev.id);
   }
+  else if(ev.type==='phoenix'){toast('✦ PHOENIX PACT · REBORN',2600);sound('masteryAwakened');updateHud()}
   else if(ev.type==='ultimate'){toast('☀ '+ev.name+' UNLEASHED',2600);sound('masteryAwakened');updateHud()}
   else if(ev.type==='aegisBlock'){sound('aegisBlock')}
   else if(ev.type==='bossEntrance'){sound('bossEntrance')}
@@ -321,6 +322,7 @@ function renderTreasury(message='Collect gear chests from bosses and elites. Ban
   card.append(armoryNode('small','',slot.toUpperCase()),armoryNode('strong','',q?gearName(q):'EMPTY'),armoryNode('small','',q?gearDescription(q):'Discover equipment'));
   slots.append(card);
  }
+ const set=gearSet(gearLoadout(treasury).gear);$('gearSetStatus').textContent=set?set.name+' · '+set.description:'SET BONUSES · Equip 3 Rare, Epic or Legendary pieces';
  const grid=$('gearCards');grid.replaceChildren();
  const items=[...treasury.items].sort((a,b)=>RARITIES.indexOf(b.rarity)-RARITIES.indexOf(a.rarity)||gearPower(b)-gearPower(a));
  if(!items.length)grid.append(armoryNode('p','gear-empty','No gear yet. Defeat your first boss and collect its glowing chest.'));

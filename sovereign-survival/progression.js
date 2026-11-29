@@ -14,7 +14,11 @@ export const CHAMPIONS=Object.freeze([
  {id:'reaver',name:'Ember Reaver',title:'THE ASHEN BLADE',icon:'⚔',style:'ember',
   description:'Relentless offensive power. High damage and rapid attacks at the cost of health.',
   bonus:'+25% blade damage · 10% faster attacks · -20 vitality.',
-  unlock:'Reach Wave 4 during a completed run.'}
+  unlock:'Reach Wave 4 during a completed run.'},
+ {id:'herald',name:'Storm Herald',title:'THE THUNDER SOVEREIGN',icon:'ϟ',style:'storm',
+  description:'A lightning battlemage who commands a storm familiar and chains devastating electrical strikes.',
+  bonus:'+12% movement · +15% attack damage · starts with Chain Tempest rank 1.',
+  unlock:'Reach Wave 10 during a completed run.'}
 ]);
 export const RELICS=Object.freeze([
  {id:'nightglass',name:'Nightglass Edge',icon:'⚔',cost:45,rarity:'FORGED',
@@ -73,6 +77,7 @@ export function championUnlocked(id,records={}){
  if(id==='warden')return true;
  if(id==='sentinel')return safeInt(records.kills)>=40;
  if(id==='reaver')return safeInt(records.bestWave)>=4;
+ if(id==='herald')return safeInt(records.bestWave)>=10;
  return false;
 }
 export function chooseChampion(progress,id,records={}){
@@ -120,7 +125,7 @@ export function startingStats(loadout={}){
   stats.maxHp+=30;stats.speed=Math.round(stats.speed*.92);stats.damageReduction=.10;
  }else if(champion==='reaver'){
   stats.maxHp-=20;stats.damage=Math.round(stats.damage*1.25);stats.rate*=.9;
- }
+ }else if(champion==='herald'){stats.speed=Math.round(stats.speed*1.12);stats.damage=Math.round(stats.damage*1.15)}
  for(const id of items){
   switch(id){
   case 'nightglass':stats.damage=Math.round(stats.damage*1.2);break;

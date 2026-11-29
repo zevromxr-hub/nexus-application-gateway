@@ -164,7 +164,7 @@ const blank=normalizeProgress(null);
 assert.equal(PROGRESSION_KEY,'proximus-sovereign-survival-armory-v1');
 assert.deepEqual(blank,{version:1,renown:0,lifetimeRenown:0,
  champion:'warden',owned:[],equipped:[]});
-assert.equal(CHAMPIONS.length,3);
+assert.equal(CHAMPIONS.length,4);
 assert.equal(RELICS.length,13);
 assert.equal(MAX_RELICS,2);
 assert.equal(championUnlocked('warden',{}),true);
@@ -231,7 +231,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(firstEquip.progress)),firstEquip.prog
 
 // v1.4 champion abilities operate in the original simulation and respect
 // game phase/cooldown; effects are not substituted for combat damage.
-assert.equal(Object.keys(ABILITIES).length,3);
+assert.equal(Object.keys(ABILITIES).length,4);
 assert.deepEqual(EVOLUTIONS.map(e=>e.id),['blade','barrage','ward']);
 for(const c of CHAMPIONS)assert.ok(ABILITIES[c.id]?.cooldown>0);
 const nova=createRun(102,{champion:'warden'});
@@ -515,7 +515,7 @@ assert.equal(runSummary(dropBoss).rareDrops,1);
 assert.equal(bankRareDrops(l0,runSummary(dropBoss)).legacy.shards,1);
 assert.ok(dropBoss.effects.some(e=>e.kind==='rareLoot'),'Rare loot needs a visible effect');
 // v1.7 CHARACTER ASCENSION — truly different weapons and combat mastery.
-assert.equal(Object.keys(MASTERIES).length,3);
+assert.equal(Object.keys(MASTERIES).length,4);
 assert.equal(MASTERY_CASTS,3);
 assert.equal(WEAPON_STYLES.length,3);
 assert.deepEqual(WEAPON_STYLES.map(x=>x.id),['signature','astral','dominion']);
@@ -658,7 +658,7 @@ assert.ok(game.includes("window.addEventListener('keydown'"));
 assert.ok(game.includes("zone.addEventListener('pointerdown'"));
 assert.ok(game.includes("document.addEventListener('visibilitychange'"));
 assert.ok(game.includes("register('./sw.js'"));
-assert.ok(html.includes('game.js?v=2.1.0')&&worker.includes('game.js?v=2.1.0'));
+assert.ok(html.includes('game.js?v=2.2.0')&&worker.includes('game.js?v=2.2.0'));
 assert.ok(html.includes('id="combatActions"')&&read('touchfix-v1.8.1.css').includes('grid-template-columns'));
 assert.ok(game.includes("addEventListener('touchstart',trigger")&&game.includes("addEventListener('click',trigger"));
 assert.ok(css.includes('@media(pointer:coarse)'));
@@ -672,9 +672,9 @@ for(const id of ['menuRecords','menuGuide','menuSettings','recordsOverlay','guid
  'settingsOverlay','warbookOverlay','pauseWarbook','pauseSettings','retreatToMenu','endMenu','recordKills'])
  assert.equal(html.split('id="'+id+'"').length,2,id+' must appear once');
 const current=JSON.parse(read('version.json'));
-assert.equal(current.version,'2.1.0');
-assert.equal(current.previous_version,'2.0.0');
-assert.equal(current.codename,'LEGENDARY TREASURY');
+assert.equal(current.version,'2.2.0');
+assert.equal(current.previous_version,'2.1.0');
+assert.equal(current.codename,'IMMORTAL ASCENSION');
 assert.ok(game.includes('function openAux('));
 assert.ok(game.includes('document.body.dataset.gameView=mode'));
 assert.ok(game.includes('auxReturn'));
@@ -684,8 +684,8 @@ assert.ok(read('renderer.js').includes('drawHazards(ctx,s,view,quality)'), 'Real
 assert.ok(read('renderer.js').includes("e.kind==='hexer'"), 'Hexer visual rendering must be distinctive');
 assert.ok(read('renderer.js').includes("e.kind==='ravager'"), 'Ravager visual rendering must be distinctive');
 assert.ok(read('index.html').includes('warbound-v1.1.css'));
-assert.ok(read('index.html').includes('SOVEREIGN SURVIVAL — LEGENDARY TREASURY v2.1'));
-assert.ok(read('sw.js').includes('proximus-sovereign-survival-treasury-v2.1'));
+assert.ok(read('index.html').includes('SOVEREIGN SURVIVAL — IMMORTAL ASCENSION v2.2'));
+assert.ok(read('sw.js').includes('proximus-sovereign-survival-immortal-v2.2'));
 for(const id of ['riftCount','recordElites','recordBosses'])
  assert.equal(html.split('id="'+id+'"').length,2,id+' must appear exactly once');
 assert.ok(html.includes('ENEMIES OF THE NIGHTFALL')&&html.includes('RAVAGER'));
@@ -768,7 +768,7 @@ assert.ok(!game.includes('fetch(')&&!game.includes('XMLHttpRequest('),'Gameplay 
 assert.ok(!worker.includes('alchemist/video-vault'),'Offline scope must never cache Proximus personal media');
 console.log('PASS Sovereign Survival Character Ascension v1.7: three stronger mastered powers, forged weapon cosmetic designs, saved look migration, real character VFX, prior game and PWA');
 
-assert.equal(UPGRADES.length,15);
+assert.equal(UPGRADES.length,18);
 assert.equal(resolveDifficulty('eternal',{bestWave:29}).id,'normal');
 assert.equal(resolveDifficulty('eternal',{bestWave:55}).id,'eternal');
 assert.ok(createRun(55,{difficulty:'eternal'}).enemies[0].hp>createRun(55).enemies[0].hp);
@@ -799,3 +799,5 @@ assert.equal(gearLoadout(treasuryEquip.state).gear.length,1);
 assert.equal(changeGear(treasuryEquip.state,'salvage',treasuryItem.id).ok,false);
 const treasuryTraining=trainTalent({...treasuryEquip.state,dust:50},'warden',{bestWave:55});
 assert.ok(treasuryTraining.ok);assert.equal(treasuryTraining.state.talents.warden,1);
+
+const heraldRun=createRun(222,{champion:'herald'});assert.equal(heraldRun.ranks.familiar,1);assert.equal(heraldRun.ranks.tempest,1);assert.equal(championUnlocked('herald',{bestWave:9}),false);assert.equal(championUnlocked('herald',{bestWave:10}),true);const heraldEnemy=heraldRun.enemies[0];heraldEnemy.x=heraldRun.player.x+100;heraldEnemy.y=heraldRun.player.y;heraldEnemy.hp=heraldEnemy.maxHp=900;assert.ok(activateAbility(heraldRun));assert.ok(heraldEnemy.hp<900);assert.ok(heraldEnemy.frozenFor>0);

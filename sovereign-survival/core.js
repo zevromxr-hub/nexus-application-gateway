@@ -1,8 +1,8 @@
 /* SOVEREIGN SURVIVAL v1.7 CHARACTER ASCENSION — champion mastery and distinct armament visuals.
  * Browser I/O is outside this module. All timers and movement use clamped dt.
  */
-import {rollGear,applyGear} from './treasury.js?v=2.1.0';
-import {startingStats,RELICS,MAX_RELICS,DIFFICULTIES} from './progression.js?v=2.1.0';
+import {rollGear,applyGear} from './treasury.js?v=2.2.0';
+import {startingStats,RELICS,MAX_RELICS,DIFFICULTIES} from './progression.js?v=2.2.0';
 export const WORLD={width:2800,height:1900};
 export const UPGRADES=Object.freeze([
  {id:'barrage',name:'Arcane Barrage',icon:'✺',text:'Fire an additional blade of violet energy.',max:4},
@@ -19,22 +19,28 @@ export const UPGRADES=Object.freeze([
  {id:'orbit',name:'Orbiting Blades',icon:'✶',text:'Rotating blades strike nearby foes every 0.6s; more damage per rank.',max:4},
  {id:'execution',name:'Executioner',icon:'♛',text:'Every fourth volley deals 25% more damage per rank.',max:4},
  {id:'frostbrand',name:'Frostbrand',icon:'❄',text:'Every fourth volley briefly freezes foes. Higher ranks extend freeze.',max:3},
- {id:'focus',name:'Ascendant Focus',icon:'☀',text:'Each rank reduces active ability recharge by 8% and boosts ultimate charge.',max:4}
+ {id:'focus',name:'Ascendant Focus',icon:'☀',text:'Each rank reduces active ability recharge by 8% and boosts ultimate charge.',max:4},
+ {id:'familiar',name:'Storm Familiar',icon:'ϟ',text:'Summon an orbiting spirit that strikes nearby enemies. More spirits and damage at higher ranks.',max:3},
+ {id:'phoenix',name:'Phoenix Pact',icon:'✦',text:'Survive one lethal blow per run at 25% / 40% / 55% health.',max:3},
+ {id:'meteor',name:'Meteor Covenant',icon:'☄',text:'Every sixth volley calls a meteor onto a nearby enemy, damaging surrounding foes.',max:3}
 ]);
 export const ABILITIES=Object.freeze({
  warden:{id:'nova',name:'ASTRAL NOVA',icon:'✧',cooldown:9,description:'Violet shockwave deals damage and knocks nearby enemies away.'},
  sentinel:{id:'bulwark',name:'GLACIAL BULWARK',icon:'❄',cooldown:13,description:'Become briefly invulnerable and freeze nearby enemies.'},
- reaver:{id:'cleave',name:'INFERNAL CLEAVE',icon:'⚔',cooldown:8,description:'A wide fiery slash scorches enemies with damage over time.'}
+ reaver:{id:'cleave',name:'INFERNAL CLEAVE',icon:'⚔',cooldown:8,description:'A wide fiery slash scorches enemies with damage over time.'},
+ herald:{id:'stormcall',name:'STORMCALL',icon:'ϟ',cooldown:10,description:'Strike up to six nearby enemies with lightning and briefly freeze them.'}
 });
 export const MASTERIES=Object.freeze({
  warden:{name:'SUPERNOVA',description:'Nova expands to 290 range, hits harder and shoves enemies farther.'},
  sentinel:{name:'ETERNAL WINTER',description:'Longer ice barrier, wider freeze and 12 HP restoration.'},
- reaver:{name:'DRAGONFIRE',description:'Wider fiery cleave, stronger strike and longer burning.'}
+ reaver:{name:'DRAGONFIRE',description:'Wider fiery cleave, stronger strike and longer burning.'},
+ herald:{name:'THUNDER SOVEREIGN',description:'Strike up to ten nearby enemies with stronger lightning and longer stun.'}
 });
 export const ULTIMATES=Object.freeze({
  warden:{name:'VOID APOCALYPSE',icon:'✦',radius:380},
  sentinel:{name:'ABSOLUTE ZERO',icon:'❄',radius:340},
- reaver:{name:'INFERNO ECLIPSE',icon:'☀',radius:350}
+ reaver:{name:'INFERNO ECLIPSE',icon:'☀',radius:350},
+ herald:{name:'TEMPEST ASCENDANT',icon:'ϟ',radius:420}
 });
 export const MASTERY_CASTS=3;
 export const EVOLUTIONS=Object.freeze([
@@ -88,7 +94,7 @@ export function createRun(seed=0x59ab7e,loadout={}){
   player:{x:WORLD.width/2,y:WORLD.height/2,hp:initial.maxHp,
    ...initial,fireCooldown:0,dashCooldown:0,dashTime:0,dashX:0,dashY:0,moveX:0,moveY:-1,invulnerable:0,abilityCooldown:0,barrierTime:0,aegisCooldown:0,fireCount:0,
    shots:1,angle:-PI/2,blessingTime:0,stride:0,moving:0,attackPulse:0,shotSide:0,
-   gearGuardCooldown:0,masteryCasts:0,masteryAwakened:false,ultimate:0,orbitTimer:0,idleTime:0,idlePulse:0,
+   gearGuardCooldown:0,familiarTimer:0,phoenixUsed:false,masteryCasts:0,masteryAwakened:false,ultimate:0,orbitTimer:0,idleTime:0,idlePulse:0,
    modelStyle:['standard','eclipse','crowned'].includes(loadout.style)?loadout.style:'standard',
    weaponSkin:['signature','astral','dominion'].includes(loadout.weapon)?loadout.weapon:'signature'},
   startingLoadout:{champion:initial.champion,relics:[...(loadout.relics||[])],
@@ -97,6 +103,7 @@ export function createRun(seed=0x59ab7e,loadout={}){
  for(const id of [...new Set(Array.isArray(loadout.relics)?loadout.relics:[])].slice(0,MAX_RELICS)){
   const power=RELICS.find(r=>r.id===id)?.power;if(power)game.ranks[power]=1;
  }
+ if(initial.champion==='herald'){game.ranks.tempest=Math.max(1,game.ranks.tempest);game.ranks.familiar=Math.max(1,game.ranks.familiar)}
  spawnWave(game);
  return game;
 }
@@ -378,6 +385,11 @@ export function activateAbility(s){
     e.frozenFor=Math.max(e.frozenFor||0,mastered?2.9:2.1);
   }
   s.effects.push({x:p.x,y:p.y,t:.75,kind:'freeze',size:mastered?285:240,mastered});
+ }else if(ability.id==='stormcall'){
+  const radius=mastered?390:320;
+  const targets=s.enemies.filter(e=>e.hp>0&&distance(e,p)<=radius+e.rad).sort((a,b)=>distance(a,p)-distance(b,p)).slice(0,mastered?10:6);
+  for(const e of targets){e.frozenFor=Math.max(e.frozenFor||0,mastered?1.6:.8);hitEnemy(s,e,Math.round(p.damage*(mastered?3.6:2.5)));s.effects.push({x:p.x,y:p.y,x2:e.x,y2:e.y,t:.30,kind:'chainTempest',size:radius})}
+  s.effects.push({x:p.x,y:p.y,t:.65,kind:'stormcall',size:radius});
  }else{
   const arc=mastered?1.22:1.08,rad=mastered?295:240,angle=p.angle;
   for(const e of s.enemies){
@@ -402,8 +414,9 @@ export function activateUltimate(s){
  for(const e of s.enemies){
   if(e.hp<=0||distance(e,p)>ult.radius+e.rad)continue;
   if(p.champion==='sentinel')e.frozenFor=Math.max(e.frozenFor||0,4);
+  if(p.champion==='herald'){e.frozenFor=Math.max(e.frozenFor||0,2);s.effects.push({x:p.x,y:p.y,x2:e.x,y2:e.y,t:.30,kind:'chainTempest',size:ult.radius})}
   if(p.champion==='reaver'){e.burnTime=Math.max(e.burnTime||0,5);e.burnDamage=Math.max(e.burnDamage||0,Math.round(p.damage*.8));e.burnTick=0}
-  hitEnemy(s,e,Math.round(p.damage*(p.champion==='warden'?5.5:p.champion==='sentinel'?3:4.5)));
+  hitEnemy(s,e,Math.round(p.damage*(p.champion==='warden'?5.5:p.champion==='sentinel'?3:p.champion==='herald'?5:4.5)));
  }
  if(p.champion==='sentinel'){p.hp=Math.min(p.maxHp,p.hp+Math.round(p.maxHp*.25));p.barrierTime=4;p.invulnerable=Math.max(p.invulnerable,4)}
  else p.invulnerable=Math.max(p.invulnerable,1);
@@ -441,6 +454,10 @@ function fire(s,aim){
    hitEnemy(s,e,Math.max(1,Math.round(p.damage*(.55+.15*storm))));origin=e;
   }
  }
+ if(s.ranks.meteor&&p.fireCount%6===0){
+  const victim=s.enemies.find(e=>e.hp>0&&distance(e,p)<490);
+  if(victim){const radius=90+s.ranks.meteor*22;for(const e of s.enemies)if(e.hp>0&&distance(e,victim)<radius+e.rad)hitEnemy(s,e,Math.round(p.damage*(1.15+.5*s.ranks.meteor)));s.effects.push({x:victim.x,y:victim.y,t:.65,kind:'meteor',size:radius})}
+ }
  if(s.evolutions.blade&&p.fireCount%2===0){
   const radius=148,halfArc=1.05,damage=Math.round(p.damage*.9);
   for(const e of s.enemies){
@@ -474,6 +491,7 @@ function harmPlayer(s,amount){
  p.invulnerable=.62;s.combo=0;s.comboTime=0;
  s.events.push({type:'hurt'});
  s.effects.push({x:p.x,y:p.y,t:.45,kind:'hurt',size:34});
+ if(p.hp<=0&&s.ranks.phoenix&&!p.phoenixUsed){p.phoenixUsed=true;p.hp=Math.max(1,Math.round(p.maxHp*(.10+.15*s.ranks.phoenix)));p.invulnerable=2;s.effects.push({x:p.x,y:p.y,t:1,kind:'phoenix',size:155});s.events.push({type:'phoenix'});return}
  if(p.hp<=0){s.phase='gameover';s.events.push({type:'gameover',score:s.score,wave:s.wave})}
 }
 export function advance(s,input={},dt=1/60){
@@ -481,6 +499,7 @@ export function advance(s,input={},dt=1/60){
  dt=clamp(finite(dt),0,1/25);
  if(dt<=0)return;
  s.events=[];
+ if(s.xp>=s.nextXP){addXp(s,0);if(s.phase==='upgrade')return}
  s.time+=dt;
  s.comboTime=Math.max(0,s.comboTime-dt);
  if(!s.comboTime)s.combo=0;
@@ -530,6 +549,12 @@ export function advance(s,input={},dt=1/60){
   }
  }
  const orbit=s.ranks.orbit||0;
+ p.familiarTimer=Math.max(0,p.familiarTimer-dt);
+ if(s.ranks.familiar&&p.familiarTimer<=0){
+  p.familiarTimer=1.35;
+  const targets=s.enemies.filter(e=>e.hp>0&&distance(e,p)<=360).sort((a,b)=>distance(a,p)-distance(b,p)).slice(0,s.ranks.familiar);
+  for(let i=0;i<targets.length;i++){const e=targets[i],a=s.time*1.8+i*Math.PI*2/s.ranks.familiar;const x=p.x+Math.cos(a)*72,y=p.y+Math.sin(a)*72;hitEnemy(s,e,Math.round(p.damage*(.7+.25*s.ranks.familiar)));s.effects.push({x,y,x2:e.x,y2:e.y,t:.30,kind:'chainTempest',size:360})}
+ }
  p.orbitTimer=Math.max(0,p.orbitTimer-dt);
  if(orbit&&p.orbitTimer<=0){
   p.orbitTimer=.6;

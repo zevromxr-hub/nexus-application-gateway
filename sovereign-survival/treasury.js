@@ -8,7 +8,8 @@ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 export const TALENTS=Object.freeze([
  {id:'warden',name:'Arcane Sovereignty',desc:'+5% attack damage per rank'},
  {id:'sentinel',name:'Glacial Constitution',desc:'+10 maximum health per rank'},
- {id:'reaver',name:'Infernal Momentum',desc:'+4% attack speed per rank'}
+ {id:'reaver',name:'Infernal Momentum',desc:'+4% faster attack interval per rank'},
+ {id:'herald',name:'Storm Attunement',desc:'+5% movement speed per rank'}
 ]);
 export function rollGear(seed,wave=1,boss=false,difficulty='normal'){
  let x=(seed|0)||1;
@@ -62,6 +63,13 @@ export function trainTalent(raw,id,records={}){
  state.dust-=10+rank*5;state.talents[id]++;return {state,ok:true,message:'Permanent talent trained'};
 }
 export function gearLoadout(raw){const state=normalizeTreasury(raw);return {gear:state.items.filter(q=>state.equipped[q.slot]===q.id),talents:state.talents}}
+export function gearSet(raw){
+ const items=Array.isArray(raw)?raw:[];const unique=new Set();const valid=[];
+ for(const value of items){const q=cleanItem(value);if(q&&!unique.has(q.slot)){unique.add(q.slot);valid.push(q)}}
+ if(valid.length!==3)return null;
+ const tier=Math.min(...valid.map(q=>RARITIES.indexOf(q.rarity)));
+ return tier>=3?{id:'divine',name:'DIVINE ASCENSION',description:'+15% damage, +25 HP, +10% movement'}:tier>=2?{id:'eclipse',name:'ECLIPSE TRINITY',description:'+10% damage and +15 HP'}:tier>=1?{id:'moon',name:'MOONFORGED TRINITY',description:'+5% damage and +10 HP'}:null;
+}
 export function applyGear(stats,loadout={}){
  const used=new Set();
  for(const raw of (Array.isArray(loadout.gear)?loadout.gear:[]).slice(0,3)){
@@ -75,5 +83,7 @@ export function applyGear(stats,loadout={}){
  if(stats.champion==='warden')stats.damage=Math.round(stats.damage*(1+.05*n));
  if(stats.champion==='sentinel')stats.maxHp+=10*n;
  if(stats.champion==='reaver')stats.rate*=1-.04*n;
+ if(stats.champion==='herald')stats.speed=Math.round(stats.speed*(1+.05*n));
+ const set=gearSet(loadout.gear);if(set){const rank=set.id==='divine'?3:set.id==='eclipse'?2:1;stats.damage=Math.round(stats.damage*(1+.05*rank));stats.maxHp+=rank===3?25:rank===2?15:10;if(rank===3)stats.speed=Math.round(stats.speed*1.10)}
  return stats;
 }

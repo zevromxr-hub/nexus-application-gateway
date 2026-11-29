@@ -1,0 +1,9 @@
+/* IMMORTAL ASCENSION: sharper character selection and set bonus presentation. */
+body.warbound .champion-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.warbound .champion-card.storm{border-color:#63e5cf85;background:radial-gradient(ellipse at 50% 12%,#245659aa,transparent 75%),#111b2a}
+body.warbound .champion-card.storm .state,body.warbound .champion-card.storm h3{color:#b0fff0}
+body.warbound .champion-card.storm.selected{box-shadow:inset 0 0 0 1px #76f5d7}
+body.warbound .gear-set-status{padding:12px;margin:8px 0 18px;border:1px solid #c7a35f99;background:linear-gradient(110deg,#463149,#18262d);color:#ffe2a9;font-size:11px;font-weight:800;letter-spacing:.04em;border-radius:8px}
+body.warbound .title-start{border-color:#e0c18e!important}
+body.warbound .game-edition{color:#e9cca2}
+@media(max-width:520px){body.warbound .champion-cards{grid-template-columns:1fr}}

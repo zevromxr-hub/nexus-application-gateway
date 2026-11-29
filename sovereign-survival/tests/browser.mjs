@@ -30,12 +30,12 @@ for(const [name,engine,mobile] of [['desktop-chromium',chromium,false],['iphone-
   await page.locator('#menuTreasury').click();
   assert.equal(await page.locator('#treasuryOverlay').isVisible(),true);
   assert.equal(await page.locator('.gear-slot').count(),3);
-  assert.equal(await page.locator('.gear-talent').count(),3);
+  assert.equal(await page.locator('.gear-talent').count(),4);
   await page.locator('#treasuryOverlay .auxBack').click();
   await page.locator('#menuArmory').click();
   assert.equal(await page.locator('#armoryOverlay').isVisible(),true);
-  assert.equal(await page.locator('.champion-card').count(),3);
-  assert.equal(await page.locator('.champion-portrait-canvas').count(),3,
+  assert.equal(await page.locator('.champion-card').count(),4);
+  assert.equal(await page.locator('.champion-portrait-canvas').count(),4,
    'The Armory must display actual rendered champion models');
   assert.ok(await page.locator('.champion-portrait-canvas').first().evaluate(el=>
    el.getContext('2d').getImageData(80,80,1,1).data[3]>0),
@@ -46,7 +46,7 @@ for(const [name,engine,mobile] of [['desktop-chromium',chromium,false],['iphone-
   assert.equal(await page.locator('#armoryRenown').textContent(),'0');
   assert.equal(await page.locator('.power-relic').count(),7);
   assert.ok((await page.locator('#forgeProgress').textContent()).includes('4 / 13'));
-  assert.equal(await page.locator('#championsUnlocked').textContent(),'1 / 3 UNLOCKED');
+  assert.equal(await page.locator('#championsUnlocked').textContent(),'1 / 4 UNLOCKED');
   assert.equal(await page.locator('.champion-card.selected').count(),1);
   assert.equal(await page.locator('#relicCards .armory-action').first().isDisabled(),true);
   await page.locator('#armoryOverlay .auxBack').click();
@@ -242,11 +242,11 @@ for(const [name,engine,mobile] of [['desktop-chromium',chromium,false],['iphone-
    'Armor appearance and claims must persist over reload');
   assert.equal(await page.locator('#legacyWeaponName').textContent(),'ASTRAL FORGED',
    'Forged weapon appearance must persist over reload');
-  assert.equal(await page.locator('#legacyClaims').textContent(),'2 / 6 ACHIEVEMENTS CLAIMED');
+  assert.equal(await page.locator('#legacyClaims').textContent(),'2 / 10 ACHIEVEMENTS CLAIMED');
   await page.locator('#legacyOverlay .auxBack').click();
   await page.locator('#menuArmory').click();
   assert.equal(await page.locator('#armoryRenown').textContent(),'300');
-  assert.equal(await page.locator('#championsUnlocked').textContent(),'3 / 3 UNLOCKED');
+  assert.equal(await page.locator('#championsUnlocked').textContent(),'4 / 4 UNLOCKED');
   await page.locator('.champion-card.frost .armory-action').click();
   assert.equal(await page.locator('.champion-card.frost.selected').count(),1);
   await page.locator('.relic-card').nth(0).locator('.armory-action').click(); // Nightglass, 45
