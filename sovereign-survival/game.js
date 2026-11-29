@@ -1,17 +1,18 @@
 /* PROXIMUS | SOVEREIGN SURVIVAL / CHARACTER ASCENSION v1.7
  * One deterministic Canvas2D engine, zero remote services, local record only.
  */
-import {createRun,advance,chooseUpgrade,UPGRADES,ABILITIES,EVOLUTIONS,runSummary,durationLabel,WORLD,arenaForWave,expeditionStatus,isBoss,masteryStatus,MASTERIES,ULTIMATES} from './core.js?v=2.3.2';
-import {drawArena,drawChampionPreview} from './renderer.js?v=2.3.2';
-import {cameraImpulse} from './spectacle.js?v=2.3.2';
-import {onArtReady,preloadArt,preloadEnemies} from './visual-art.js?v=2.3.2';
+import {createRun,advance,chooseUpgrade,UPGRADES,ABILITIES,EVOLUTIONS,runSummary,durationLabel,WORLD,arenaForWave,expeditionStatus,isBoss,masteryStatus,MASTERIES,ULTIMATES} from './core.js?v=2.4.0';
+import {drawArena,drawChampionPreview} from './renderer.js?v=2.4.0';
+import {cameraImpulse} from './spectacle.js?v=2.4.0';
+import {onArtReady,preloadArt,preloadEnemies} from './visual-art.js?v=2.4.0';
 import {PROGRESSION_KEY,CHAMPIONS,RELICS,MAX_RELICS,normalizeProgress,
  championUnlocked,chooseChampion,purchaseRelic,toggleRelic,resolveLoadout,blueprintUnlocked,
- awardRun,DIFFICULTIES,resolveDifficulty} from './progression.js?v=2.3.2';
+ awardRun,DIFFICULTIES,resolveDifficulty} from './progression.js?v=2.4.0';
 import {LEGACY_KEY,ACHIEVEMENTS,REGALIA,normalizeLegacy,achievementProgress,
  claimAchievement,bankRareDrops,styleEligible,unlockRegalia,equipRegalia,resolveRegalia,
- WEAPON_STYLES,weaponEligible,unlockWeapon,equipWeapon,resolveWeapon} from './legacy.js?v=2.3.2';
-import {TREASURY_KEY,GEAR_SLOTS,RARITIES,TALENTS,normalizeTreasury,gearName,gearDescription,gearPower,reforgeCost,salvageValue,bankGear,changeGear,trainTalent,gearLoadout,gearSet} from './treasury.js?v=2.3.2';
+ WEAPON_STYLES,weaponEligible,unlockWeapon,equipWeapon,resolveWeapon} from './legacy.js?v=2.4.0';
+import {TREASURY_KEY,GEAR_SLOTS,RARITIES,TALENTS,normalizeTreasury,gearName,gearDescription,gearPower,reforgeCost,salvageValue,bankGear,changeGear,trainTalent,gearLoadout,gearSet} from './treasury.js?v=2.4.0';
+import {frameSteps,adaptiveScale,filterGear} from './dominion-render.js?v=2.4.0';
 const $=id=>document.getElementById(id);
 const canvas=$('arenaCanvas'),frame=$('gameFrame'),ctx=canvas.getContext('2d',{alpha:false});
 const SAVE_KEY='proximus-sovereign-survival-v1';
@@ -57,6 +58,9 @@ function renderRecords(){
  $('recordRenown').textContent=progression.lifetimeRenown.toLocaleString();
 }
 let game=createRun(0x41a2b9),mode='menu',quality='auto',soundOn=false;
+let damageNumbers=true,fpsDisplay=false,gearFilter='all',gearSort='rarity',gearSearch='',fpsSmooth=60;
+try{const q=JSON.parse(localStorage.getItem('proximus-sovereign-visual-settings-v1')||'{}');if(['auto','eco','cinema'].includes(q.quality))quality=q.quality;damageNumbers=q.damageNumbers!==false;fpsDisplay=q.fpsDisplay===true}catch{}
+function saveVisual(){try{localStorage.setItem('proximus-sovereign-visual-settings-v1',JSON.stringify({quality,damageNumbers,fpsDisplay}))}catch{}}
 const coarse=matchMedia('(pointer:coarse)').matches||matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0||/mobile|iphone|ipad|android/i.test(navigator.userAgent);
 const lowPower=coarse||matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderScale=1,renderCost=0,lastAdapt=0,drawDirty=true;
@@ -328,13 +332,15 @@ function renderTreasury(message='Collect gear chests from bosses and elites. Ban
  }
  const set=gearSet(gearLoadout(treasury).gear);$('gearSetStatus').textContent=set?set.name+' · '+set.description:'SET BONUSES · Equip 3 Rare, Epic or Legendary pieces';
  const grid=$('gearCards');grid.replaceChildren();
- const items=[...treasury.items].sort((a,b)=>RARITIES.indexOf(b.rarity)-RARITIES.indexOf(a.rarity)||gearPower(b)-gearPower(a));
- if(!items.length)grid.append(armoryNode('p','gear-empty','No gear yet. Defeat your first boss and collect its glowing chest.'));
+ const items=filterGear(treasury.items,gearFilter,gearSort,gearSearch,gearName,gearPower,RARITIES);
+ $('gearResults').textContent=items.length+' / '+treasury.items.length+' ITEMS';
+ if(!items.length)grid.append(armoryNode('p','gear-empty',treasury.items.length?'No equipment matches this filter.':'No gear yet. Defeat your first boss and collect its glowing chest.'));
  for(const q of items){
   const active=treasury.equipped[q.slot]===q.id,card=armoryNode('article','gear-card rarity-'+q.rarity+(active?' equipped':''));
   const glyph=armoryNode('span','gear-glyph',q.slot==='weapon'?'⚔':q.slot==='armor'?'⛨':'✦');
   const info=armoryNode('div','gear-info');info.append(armoryNode('small','',q.rarity.toUpperCase()+' · TIER '+q.tier+' · +'+q.rank),armoryNode('strong','',gearName(q)),armoryNode('p','',gearDescription(q)));
   if(q.rarity==='legendary')info.append(armoryNode('p','legendary-effect',q.slot==='weapon'?'Every fifth volley: +50% damage':q.slot==='armor'?'Negate one hit every 20 seconds':'+1 ultimate charge per defeat'));
+  const current=treasury.items.find(i=>i.id===treasury.equipped[q.slot]);if(current&&!active){const diff=gearPower(q)-gearPower(current),unit=q.slot==='armor'?' HP':'%';const val=q.slot==='armor'?diff*2:diff;info.append(armoryNode('p','gear-comparison '+(val>0?'up':val<0?'down':'same'),(val>0?'+':'')+val+unit+' base stat vs equipped · legendary perks / set effects separate'))}
   const buttons=armoryNode('div','gear-actions');
   for(const [action,label,disabled] of [['equip',active?'UNEQUIP':'EQUIP',false],['reforge',q.rank>=5?'MAX RANK':'REFORGE '+reforgeCost(q),q.rank>=5||treasury.dust<reforgeCost(q)],['salvage','SALVAGE +'+salvageValue(q),active]]){
    const b=armoryNode('button','',label);b.type='button';b.disabled=disabled;
@@ -688,7 +694,7 @@ function input(){
 function resize(){
  const rect=frame.getBoundingClientRect();
  width=Math.max(300,rect.width);height=Math.max(300,rect.height);
- const recommended=quality==='eco'?.85:quality==='auto'&&lowPower?1.12*renderScale:1.65;
+ const recommended=quality==='eco'?.85:quality==='auto'?(lowPower?1.12:1.65)*renderScale:1.65;
  const maxPixels=quality==='cinema'?3600000:lowPower?900000:2000000;
  const budget=Math.sqrt(maxPixels/Math.max(1,width*height));
  dpr=Math.max(.65,Math.min(devicePixelRatio||1,recommended,budget));
@@ -701,10 +707,11 @@ function resize(){
 function loop(now){
  requestAnimationFrame(loop);
  if(!ctx)return;
- const dt=Math.min(.045,Math.max(0,(now-lastTime)/1000));lastTime=now;
+ const dt=Math.min(.10,Math.max(0,(now-lastTime)/1000));lastTime=now;
+ if(dt>0)fpsSmooth=fpsSmooth*.92+Math.min(240,1/dt)*.08;
  if(document.hidden)return;
  if(mode==='playing'&&game.phase==='running'&&dt>0){
-   advance(game,input(),dt);handleEvents();
+   for(const step of frameSteps(dt)){if(mode!=='playing'||game.phase!=='running')break;advance(game,input(),step);handleEvents()}
   if(game.phase==='upgrade'){setOverlay();updateHud()}
  }
  const active=mode==='playing'&&game.phase==='running';
@@ -720,17 +727,17 @@ function loop(now){
   camera.x+=(px-camera.x)*speed;camera.y+=(py-camera.y)*speed;
   ctx.setTransform(dpr,0,0,dpr,0,0);
   visualOffset=cameraImpulse(game.effects,game.time,active&&cameraFX&&!lowPower&&quality!=='eco');
-   drawArena(ctx,game,{x:camera.x+visualOffset.x,y:camera.y+visualOffset.y,w:width,h:height},
+   drawArena(ctx,game,{x:camera.x+visualOffset.x,y:camera.y+visualOffset.y,w:width,h:height,damageNumbers},
     quality==='eco'||quality==='auto'&&lowPower?'low':quality==='cinema'?'cinema':'high');
-  if(active&&quality==='auto'&&lowPower){
+  if(active&&quality==='auto'){
    renderCost=renderCost*.92+(performance.now()-renderStart)*.08;
    if(now-lastAdapt>1800){lastAdapt=now;
-    const next=clamp(renderScale+(renderCost>13?-.10:renderCost<7?.05:0),.65,1);
+    const next=adaptiveScale(renderScale,renderCost,lowPower?11:12);
     if(next!==renderScale){renderScale=next;resize()}
    }
   }
  }
- if(active&&now-lastHud>125){lastHud=now;updateHud()}
+ if(active&&now-lastHud>125){lastHud=now;updateHud();if(fpsDisplay)$('performanceReadout').textContent=Math.round(quality==='eco'?Math.min(33,fpsSmooth):fpsSmooth)+' FPS EST · '+Math.round(dpr*100)+'% SCALE'}
  if(toastUntil&&now>toastUntil){$('messageToast').hidden=true;toastUntil=0}
 }
 $('startRun').addEventListener('click',startRun);
@@ -776,10 +783,13 @@ $('soundToggle').addEventListener('click',async()=>{
   $('soundToggle').textContent='♫ Sound On';$('soundToggle').setAttribute('aria-pressed','true');sound('upgrade')}
  catch{toast('AUDIO NEEDS A USER TAP ON THIS DEVICE')}
 });
+function syncVisual(){ $('qualityToggle').textContent=quality==='auto'?'◈ Auto':quality==='eco'?'◈ Eco':'✦ Cinema';$('damageNumbersToggle').textContent=damageNumbers?'Numbers On':'Numbers Off';$('damageNumbersToggle').setAttribute('aria-pressed',String(damageNumbers));$('fpsToggle').textContent=fpsDisplay?'FPS On':'FPS Off';$('fpsToggle').setAttribute('aria-pressed',String(fpsDisplay));$('performanceReadout').hidden=!fpsDisplay;drawDirty=true }
+syncVisual();$('damageNumbersToggle').addEventListener('click',()=>{damageNumbers=!damageNumbers;saveVisual();syncVisual()});$('fpsToggle').addEventListener('click',()=>{fpsDisplay=!fpsDisplay;saveVisual();syncVisual()});
+$('gearFilter').addEventListener('change',e=>{gearFilter=e.target.value;renderTreasury()});$('gearSort').addEventListener('change',e=>{gearSort=e.target.value;renderTreasury()});$('gearSearch').addEventListener('input',e=>{gearSearch=e.target.value;renderTreasury()});
 $('qualityToggle').addEventListener('click',()=>{
  quality=quality==='auto'?'eco':quality==='eco'?'cinema':'auto';
  $('qualityToggle').textContent=quality==='auto'?'◈ Auto':quality==='eco'?'◈ Eco':'✦ Cinema';
- renderScale=1;renderCost=0;resize();toast('VISUAL QUALITY · '+quality.toUpperCase(),1400);
+ saveVisual();syncVisual();renderScale=1;renderCost=0;resize();toast('VISUAL QUALITY · '+quality.toUpperCase(),1400);
 });
 function syncCameraFX(){const b=$('cameraFXToggle');b.textContent=cameraFX?'Impact On':'Impact Off';b.setAttribute('aria-pressed',String(cameraFX))}
 syncCameraFX();$('cameraFXToggle').addEventListener('click',()=>{cameraFX=!cameraFX;try{localStorage.setItem('proximus-sovereign-camera-fx',cameraFX?'on':'off')}catch{}syncCameraFX();drawDirty=true});

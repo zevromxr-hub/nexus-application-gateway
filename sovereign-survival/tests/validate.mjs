@@ -1,3 +1,4 @@
+import {frameSteps,adaptiveScale,nearestOutside,effectVisible,filterGear} from '../dominion-render.js';
 import {cameraImpulse} from '../spectacle.js';
 import {championSVG,realmSVG,enemySVG} from '../visual-art.js';
 import {rollGear,bankGear,changeGear,trainTalent,gearLoadout} from '../treasury.js';
@@ -674,9 +675,9 @@ for(const id of ['menuRecords','menuGuide','menuSettings','recordsOverlay','guid
  'settingsOverlay','warbookOverlay','pauseWarbook','pauseSettings','retreatToMenu','endMenu','recordKills'])
  assert.equal(html.split('id="'+id+'"').length,2,id+' must appear once');
 const current=JSON.parse(read('version.json'));
-assert.equal(current.version,'2.3.2');
-assert.equal(current.previous_version,'2.3.1');
-assert.equal(current.codename,'COMBAT SPECTACLE');
+assert.equal(current.version,'2.4.0');
+assert.equal(current.previous_version,'2.3.2');
+assert.equal(current.codename,'SOVEREIGN DOMINION');
 assert.ok(game.includes('function openAux('));
 assert.ok(game.includes('document.body.dataset.gameView=mode'));
 assert.ok(game.includes('auxReturn'));
@@ -686,8 +687,8 @@ assert.ok(read('renderer.js').includes('drawHazards(ctx,s,view,quality)'), 'Real
 assert.ok(read('renderer.js').includes("e.kind==='hexer'"), 'Hexer visual rendering must be distinctive');
 assert.ok(read('renderer.js').includes("e.kind==='ravager'"), 'Ravager visual rendering must be distinctive');
 assert.ok(read('index.html').includes('warbound-v1.1.css'));
-assert.ok(read('index.html').includes('SOVEREIGN SURVIVAL — COMBAT SPECTACLE v2.3.2'));
-assert.ok(read('sw.js').includes('proximus-sovereign-survival-spectacle-v2.3.2'));
+assert.ok(read('index.html').includes('SOVEREIGN SURVIVAL — SOVEREIGN DOMINION v2.4'));
+assert.ok(read('sw.js').includes('proximus-sovereign-survival-dominion-v2.4'));
 for(const id of ['riftCount','recordElites','recordBosses'])
  assert.equal(html.split('id="'+id+'"').length,2,id+' must appear exactly once');
 assert.ok(html.includes('ENEMIES OF THE NIGHTFALL')&&html.includes('RAVAGER'));
@@ -810,3 +811,5 @@ assert.equal(new Set(['sanctum','ember','moon','throne'].map(realmSVG)).size,4);
 assert.equal(new Set(['wraith','stalker','brute','hexer','ravager','monarch','tyrant'].map(k=>enemySVG(k))).size,7);assert.notEqual(enemySVG('tyrant',1),enemySVG('tyrant',2));assert.notEqual(enemySVG('monarch',1),enemySVG('monarch',2));assert.notEqual(championSVG('warden','standard','signature',1),championSVG('warden','standard','signature',3));
 
 assert.deepEqual(cameraImpulse([{kind:'ultimate',t:1}],1,false),{x:0,y:0});assert.ok(Math.hypot(...Object.values(cameraImpulse([{kind:'ultimate',t:1}],1,true)))<=4.9);
+
+assert.ok(Math.abs(frameSteps(.085).reduce((a,b)=>a+b,0)-.085)<1e-9);assert.ok(frameSteps(.2).every(x=>x<=.025));assert.equal(adaptiveScale(.65,30),.65);assert.equal(effectVisible({kind:'chainTempest',x:-300,y:50,x2:300,y2:50},{x:0,y:0,w:100,h:100}),true);

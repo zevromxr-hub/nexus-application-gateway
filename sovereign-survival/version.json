@@ -1,14 +1,15 @@
 {
   "brand": "PROXIMUS",
   "product": "SOVEREIGN SURVIVAL",
-  "version": "2.3.2",
-  "codename": "COMBAT SPECTACLE",
+  "version": "2.4.0",
+  "codename": "SOVEREIGN DOMINION",
   "channel": "stable",
   "release_date": "2026-11-28",
   "mode": "standalone single-player offline-ready PWA",
   "studio_count": 1,
   "website": "https://zevromxr-hub.github.io/nexus-application-gateway/sovereign-survival/",
   "features": [
+    "Detailed weathered terrain and architecture, rubble, etched armor, soft contact shadows and depth-ordered enemies; cropped floor rendering, bounded glow cache, effect culling, nearest offscreen indicators and frame substeps; persistent graphics settings, FPS estimate, damage-number toggle, gear filtering and base-stat comparisons.",
     "Realm lighting and mist, bounded spell illumination and impact particles, boss entrance and rage beams, animated familiar wings, Cinema effects and optional reduced-motion-aware desktop camera impact. Gameplay unchanged.",
     "Seven original illustrated enemy archetypes, two boss enrage appearances, alternating champion gait poses, improved lightning, meteor and Phoenix effects, loot beams and realm-specific scenery. Original vector fallback, cached art and unchanged gameplay.",
     "Original gradient-shaded SVG champion illustrations across all armor and weapon cosmetic combinations; textured realm tiles cached with fallback; directional slash arcs, dash afterimages and soft shadows; no combat or save changes.",
@@ -28,5 +29,5 @@
     "Retains the complete v1.6 Armory, relics, achievements, cosmetics, rare shards, 3 champion abilities, weapon evolutions, v1.5 realm quests, phased bosses, saved records, independent offline PWA and PROXIMUS media."
   ],
   "privacy": "Scores only in this game's localStorage; no access to Asset Alchemist video files.",
-  "previous_version": "2.3.1"
+  "previous_version": "2.3.2"
 }

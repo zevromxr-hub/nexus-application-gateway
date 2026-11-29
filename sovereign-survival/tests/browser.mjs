@@ -35,7 +35,7 @@ for(const [name,engine,mobile] of [['desktop-chromium',chromium,false],['iphone-
   await page.locator('#menuArmory').click();
   assert.equal(await page.locator('#armoryOverlay').isVisible(),true);
   assert.equal(await page.locator('.champion-card').count(),4);
-  await page.waitForFunction(async()=>{const a=await import('./visual-art.js?v=2.3.2');return ['warden','sentinel','reaver','herald'].every(id=>a.artState('hero:'+id+':standard:signature')==='ready')});
+  await page.waitForFunction(async()=>{const a=await import('./visual-art.js?v=2.4.0');return ['warden','sentinel','reaver','herald'].every(id=>a.artState('hero:'+id+':standard:signature')==='ready')});
    assert.equal(await page.locator('.champion-portrait-canvas').count(),4,
    'The Armory must display actual rendered champion models');
   assert.ok(await page.locator('.champion-portrait-canvas').first().evaluate(el=>
@@ -86,7 +86,14 @@ for(const [name,engine,mobile] of [['desktop-chromium',chromium,false],['iphone-
   await page.locator('#guideOverlay .auxBack').click();
   await page.locator('#menuSettings').click();
   assert.equal(await page.locator('#settingsOverlay').isVisible(),true);
-  await page.locator('#qualityToggle').click();
+  assert.equal(await page.locator('#damageNumbersToggle').getAttribute('aria-pressed'),'true');
+   await page.locator('#damageNumbersToggle').click();
+   assert.equal(await page.locator('#damageNumbersToggle').getAttribute('aria-pressed'),'false');
+   await page.locator('#damageNumbersToggle').click();
+   await page.locator('#fpsToggle').click();
+   assert.equal(await page.locator('#fpsToggle').getAttribute('aria-pressed'),'true');
+   await page.locator('#fpsToggle').click();
+   await page.locator('#qualityToggle').click();
   assert.ok((await page.locator('#qualityToggle').textContent()).includes('Eco'));
   await page.locator('#settingsOverlay .auxBack').click();
   assert.equal(await page.locator('#menuOverlay').isVisible(),true);

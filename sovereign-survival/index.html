@@ -25,7 +25,8 @@
 <link rel="stylesheet" href="./treasury-v2.1.css">
 <link rel="stylesheet" href="./immortal-v2.2.css">
 <link rel="stylesheet" href="./visual-v2.3.css">
-<title>SOVEREIGN SURVIVAL — COMBAT SPECTACLE v2.3.2 | PROXIMUS</title>
+<link rel="stylesheet" href="./dominion-v2.4.css">
+<title>SOVEREIGN SURVIVAL — SOVEREIGN DOMINION v2.4 | PROXIMUS</title>
 </head>
 <body class="warbound" data-game-view="menu">
 <div class="game-app">
@@ -39,7 +40,7 @@
    </a>
    <div class="game-chrome-center" id="stageLabel">THE SHATTERED CITADEL</div>
    <div class="game-chrome-actions">
-    <span class="build-version">SPECTACLE <b>v2.3.2</b></span>
+    <span class="build-version">DOMINION <b>v2.4</b></span>
     <button id="pauseButton" class="chrome-button" type="button" aria-label="Pause or resume game" disabled>Ⅱ Pause</button>
    </div>
   </header>
@@ -61,6 +62,7 @@
    </div>
   </div>
   <div class="arena-boss" id="bossBar" hidden><span id="bossName">✦ VOID MONARCH</span><div class="meter"><div id="bossFill"></div></div></div>
+  <div id="performanceReadout" class="performance-readout" hidden aria-live="off">FPS EST</div>
   <div id="messageToast" class="message-toast" role="status" aria-live="polite" hidden></div>
   <div id="rareHud" class="rare-hud" aria-live="off">◆ <span id="rareCount">0</span> SHARDS · <span id="gearLootCount">0 GEAR</span></div>
   <div class="arena-bottom">
@@ -97,7 +99,7 @@
     <div class="title-brow"><span class="title-brow-diamond">✧</span> PROXIMUS GAMES <i></i> THE NIGHTFALL CHRONICLES</div>
     <div class="title-crest" aria-hidden="true"><span>✧</span></div>
     <h1 class="game-wordmark"><span>SOVEREIGN</span><em>SURVIVAL</em></h1>
-    <div class="game-edition">C O M B A T <span>✦</span> S P E C T A C L E</div>
+    <div class="game-edition">S O V E R E I G N <span>✦</span> D O M I N I O N</div>
     <p class="title-lore">Hunt the realm bosses. Claim their legendary treasures. Forge your champion's equipment and ascend through the darkness.</p>
     <nav class="title-menu" aria-label="Main game menu">
      <button id="startRun" class="title-start" type="button"><span class="button-symbol">⚔</span><span>ENTER THE CITADEL<small>BEGIN A NEW SURVIVAL RUN</small></span><span class="button-caret">›</span></button>
@@ -167,7 +169,7 @@
   <div class="treasury-heading"><span class="eyebrow">◆ THE LOOT VAULT</span><h2>LEGENDARY <em>TREASURY.</em></h2><p>Equip three gear pieces alongside your two relics. Salvage unwanted items and reforge favorites.</p><div class="treasury-wallet"><strong id="treasuryDust">0 DUST</strong><small id="treasuryCount">0 / 100 ITEMS</small></div></div>
   <div id="gearSlots" class="gear-slots"></div><div id="gearSetStatus" class="gear-set-status">SET BONUSES</div>
   <h3>CHAMPION TALENTS</h3><p>Permanent training, unlocked by completed wave milestones. Each talent affects its own champion.</p><div id="talentCards" class="talent-cards"></div>
-  <h3>RECOVERED EQUIPMENT</h3><div id="gearCards" class="gear-cards"></div>
+  <h3>RECOVERED EQUIPMENT</h3><div class="gear-toolbar"><label>Search <input id="gearSearch" type="search" placeholder="Name, rarity, tier…" autocomplete="off"></label><label>Slot <select id="gearFilter"><option value="all">All slots</option><option value="weapon">Weapons</option><option value="armor">Armor</option><option value="charm">Charms</option></select></label><label>Sort <select id="gearSort"><option value="rarity">Rarity</option><option value="power">Base power</option><option value="tier">Tier</option></select></label><small id="gearResults"></small></div><div id="gearCards" class="gear-cards"></div>
   <p id="treasuryFeedback" aria-live="polite"></p><button class="cta auxBack" type="button">← RETURN TO TITLE MENU</button>
  </div>
  </section>
@@ -265,7 +267,8 @@
     <p class="guide-progress">✦ CHAMPION AWAKENING — Press <strong>Q</strong> on PC or tap the <strong>POWER</strong> rune on iPhone to cast your champion ability. Every ability has its own cooldown. Reach Rank 3 in Bloodsteel Edge, Arcane Barrage or Runic Ward to evolve your weapons and defense.</p>
     <p class="guide-progress">♛ SOVEREIGN LEGACY — Open the Legacy hall from the title menu to claim achievements, view the complete champion model and forge purely cosmetic armor and weapon finishes. Elites and bosses occasionally drop Eclipse Shards, which are banked when a run ends in defeat.</p>
     <p class="guide-progress">✦ CHARACTER ASCENSION — Cast your champion's active ability three times within the same run to awaken its stronger form: Warden Supernova, Sentinel Eternal Winter, or Reaver Dragonfire. Weapon skins are cosmetic; mastery is earned during battle and resets for each new run.</p>
-    <p class="guide-progress">✦ COMBAT SPECTACLE — Realm lighting, drifting mist, spell illumination, animated familiar wings and enhanced boss entrance effects. Cinema adds more visual detail; optional PC camera impact is available in Settings.</p>
+    <p class="guide-progress">✦ SOVEREIGN DOMINION — Richer stone, detailed realm architecture, layered depth and cached lighting. Visual settings persist across restarts. Search, filter and compare gear in the Treasury. Use Auto for adaptive resolution or enable the performance meter in Settings.</p>
+     <p class="guide-progress">✦ COMBAT SPECTACLE — Realm lighting, drifting mist, spell illumination, animated familiar wings and enhanced boss entrance effects. Cinema adds more visual detail; optional PC camera impact is available in Settings.</p>
      <p class="guide-progress">✦ ENEMY REBIRTH — All seven enemies have original illustrations, bosses change appearance when enraged, and champions use alternating leg poses while moving. Lightning, meteors, resurrection, loot and realm scenery have enhanced effects.</p>
      <p class="guide-progress">✦ VISUAL ASCENSION — Four original illustrated champions, cosmetic armor and weapon variants, textured realm floors, soft shadows and directional effects. Existing controls and gameplay remain unchanged.</p>
      <p class="guide-progress">ϟ IMMORTAL ASCENSION — Reach Wave 10 to unlock Storm Herald. Summon storm familiars, call meteors, and survive one lethal blow with Phoenix Pact. Equip three matching or higher rarity gear pieces for a Trinity set bonus.</p>
@@ -284,7 +287,9 @@
     <div class="settings-list">
      <div><span><b>GAME AUDIO</b><small>Original synthesized combat effects. Off by default.</small></span><button id="soundToggle" type="button" aria-pressed="false">♪ Sound Off</button></div>
      <div><span><b>VISUAL QUALITY</b><small>Auto targets smooth display refresh with adaptive mobile resolution. Eco reduces rendering to save battery. Cinema favors detail.</small></span><button id="qualityToggle" type="button">◈ Auto</button></div>
-     <div><span><b>CAMERA IMPACT</b><small>Optional subtle shake on PC during major combat events. Disabled in Eco, touch devices and reduced-motion mode.</small></span><button id="cameraFXToggle" type="button" aria-pressed="false">Impact Off</button></div>
+     <div><span><b>DAMAGE NUMBERS</b><small>Hide floating damage values for a cleaner battlefield.</small></span><button id="damageNumbersToggle" type="button" aria-pressed="true">Numbers On</button></div>
+      <div><span><b>PERFORMANCE METER</b><small>Show estimated refresh/render FPS and pixel scale.</small></span><button id="fpsToggle" type="button" aria-pressed="false">FPS Off</button></div>
+      <div><span><b>CAMERA IMPACT</b><small>Optional subtle shake on PC during major combat events. Disabled in Eco, touch devices and reduced-motion mode.</small></span><button id="cameraFXToggle" type="button" aria-pressed="false">Impact Off</button></div>
       <div><span><b>FULLSCREEN</b><small>Uses your browser's fullscreen support when available.</small></span><button id="fullscreenToggle" type="button">⛶ Fullscreen</button></div>
     </div>
     <p class="archive-note">On iPhone, add the game to your Home Screen for a more app-like display. Your existing PROXIMUS entertainment app remains separate.</p>
@@ -357,5 +362,5 @@
   <div class="warbound-credit" aria-hidden="true">POWERED BY ZEVRO <span>✧</span> PROXIMUS ARCHIVES</div>
  </main>
 </div>
-<script type="module" src="./game.js?v=2.3.2"></script>
+<script type="module" src="./game.js?v=2.4.0"></script>
 </body></html>

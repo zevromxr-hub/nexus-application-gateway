@@ -22,7 +22,7 @@ export function championSVG(id='warden',style='standard',weapon='signature',pose
  '<radialGradient id="gem"><stop stop-color="#ffffff"/><stop offset=".35" stop-color="'+accent+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient></defs>';
  const a=(d,f='url(#steel)',s=light,w=1.5)=>P(d,f,s,w);
  // Curved cape, embroidered folds and weighted hem.
- const step=[0,1,0,-1][pose]||0;
+ const step=[0,1,.45,-1][pose]||0;
  o+='<g transform="translate(160 111) skewX('+(step*2.5)+') translate(-160 -111)">';
  o+=a('M110 111 Q78 117 69 155 C61 191 59 241 34 303 Q66 296 78 324 Q101 306 120 332 Q153 312 172 331 Q202 310 241 322 Q235 293 272 303 C243 256 254 181 222 140 Q203 116 199 109Z','url(#cloak)',dark,2);
  for(const d of ['M94 141 Q86 235 60 300 Q87 286 92 313','M119 135 C111 201 117 273 102 315','M145 141 Q144 231 137 309','M184 137 Q197 235 191 314','M211 139 C218 213 224 271 241 303'])o+=L(d,accent,1.3);
@@ -63,6 +63,8 @@ export function championSVG(id='warden',style='standard',weapon='signature',pose
   if(id==='reaver')o+=L('M47 115 L58 127 L66 115 L76 129',accent,2.5);
   o+='</g>';
  }
+ // Fine etched filigree, baked once into each sprite.
+ for(const side of [-1,1]){o+='<g transform="translate(160 0) scale('+side+' 1)">';o+=L('M22 132 Q34 120 45 133 Q33 142 22 132 M23 151 Q30 145 37 150 M24 155 L38 162 M30 230 Q38 219 46 229 M24 282 Q35 270 42 283',light,1.15);o+=L('M28 134 Q38 129 43 134 M31 233 L41 230 M29 284 L39 279',accent,1.05);o+='</g>'}
  // Distinct helmet silhouettes and recessed luminous visor.
  o+=a('M130 92 Q133 112 160 120 Q187 112 190 92 L185 105 Q160 132 135 105Z','url(#dark)');
  o+=a('M122 55 C126 26 145 19 160 18 C180 19 198 29 200 55 L197 85 Q193 108 160 116 Q127 108 123 85Z','url(#steel)',light,2.2);
@@ -109,7 +111,9 @@ export function realmSVG(id){
   o+='<g transform="translate('+x+' '+y+')">';
   o+=P('M3 8 Q37 2 69 5 L120 3 Q127 38 124 74 L120 122 Q63 127 4 120 Q8 64 3 8Z','url(#stone)',p[1],.9)+E(64,62,58,52,'url(#stain)');
   if(rand(n)>.36){const d='M4 45 L34 60 L49 44 L76 84 L112 105';o+=L(d,'#090a10',3.5)+L(d,p[2],.8);if(id==='ember'||id==='throne')o+=L(d,p[3],1.4)}
-  for(let k=0;k<12;k++)o+=E(10+rand(n*97+k)*107,10+rand(n*51+k+8)*107,1+rand(k+n)*2,.8,p[1]);
+  for(let k=0;k<56;k++){const xx=8+rand(n*97+k)*112,yy=8+rand(n*51+k+8)*112,rr=.45+rand(k+n)*2.6;o+=E(xx,yy,rr,.5+rr*.26,k%3===0?p[2]+'44':k%3===1?'#080b15':'#ffffff12')}
+  for(let k=0;k<6;k++){const xx=12+rand(n*31+k)*93,yy=12+rand(n*71+k)*93;o+=L('M'+xx+' '+yy+' q'+(4+rand(k)*10)+' '+(-2+rand(k+1)*4)+' '+(7+rand(k+2)*14)+' '+(3+rand(k+3)*8),p[2]+'44',.65)}
+  o+=L('M7 9 Q40 5 70 8 L118 7',p[2]+'77',1.7)+L('M120 10 L120 119 Q60 124 8 118','#060910',2.4);
   if(rand(n)>.8)o+=L('M42 49 Q64 25 86 49 L64 82Z M54 60 L74 60',p[2],1);
   o+='</g>';
  }

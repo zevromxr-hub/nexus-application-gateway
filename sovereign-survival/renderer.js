@@ -1,9 +1,10 @@
 /* SOVEREIGN SURVIVAL v1.7 CHARACTER ASCENSION — champion-specific weapon silhouettes and mastery VFX.
  * A single canvas and zero texture downloads keep iPhone CPU/memory bounded.
  */
-import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.3.2';
-import {championArt,motionArt,enemyArt,realmArt,PALETTES,onArtReady,artState,ENEMY_ART_PALETTES} from './visual-art.js?v=2.3.2';
-import {drawAtmosphere,drawCombatLights,drawSpectacle,drawFamiliar} from './spectacle.js?v=2.3.2';
+import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.4.0';
+import {championArt,motionArt,enemyArt,realmArt,PALETTES,onArtReady,artState,ENEMY_ART_PALETTES} from './visual-art.js?v=2.4.0';
+import {drawAtmosphere,drawCombatLights,drawSpectacle,drawFamiliar} from './spectacle.js?v=2.4.0';
+import {cachedGlow,drawContactShadow,drawArchitecture,drawStoneRubble,drawRealmLight,nearestOutside,effectVisible} from './dominion-render.js?v=2.4.0';
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fract=n=>n-Math.floor(n);
@@ -17,6 +18,7 @@ function ring(c,x,y,r,color,width=1){c.beginPath();c.arc(x,y,r,0,TAU);c.lineWidt
 function line(c,pts,stroke,width=1){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
 function polygon(c,pts,fill,stroke){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
 function glow(c,x,y,r,color){
+ if(cachedGlow(c,x,y,r,color))return;
  const g=c.createRadialGradient(x,y,1,x,y,r);
  g.addColorStop(0,color);g.addColorStop(1,'transparent');circle(c,x,y,r,g);
 }
@@ -62,6 +64,7 @@ function floor(c,s,view,quality){
  // Radial cathedral mosaic and gilded rune inlays.
  ring(c,cx,cy,360,rgba(arena.sigil,.32),3);ring(c,cx,cy,368,rgba(arena.glow,.28),8);
  for(let i=0;i<24;i++){const a=i*TAU/24,xx=cx+Math.cos(a)*360,yy=cy+Math.sin(a)*360;c.save();c.translate(xx,yy);c.rotate(a);polygon(c,[[-10,0],[0,-6],[10,0],[0,6]],rgba(arena.sigil,.38),rgba(arena.glow,.6));c.restore()}
+ for(let i=0;i<65;i++){const xx=65+hash(i*137+9)*(WORLD.width-130),yy=65+hash(i*251+3)*(WORLD.height-130);if(xx<x-60||xx>x+w+60||yy<y-60||yy>y+h+60)continue;drawStoneRubble(c,arena.id,xx,yy,.45+hash(i*29)*.55,i*101)}
  // Clearly visible walls at arena boundaries.
  c.strokeStyle=rgba(arena.sigil,.56);c.lineWidth=14;c.strokeRect(8,8,WORLD.width-16,WORLD.height-16);
  c.strokeStyle=rgba(arena.glow,.2);c.lineWidth=3;c.strokeRect(22,22,WORLD.width-44,WORLD.height-44);
@@ -70,14 +73,7 @@ function floor(c,s,view,quality){
   const px=160+hash(i*311+5)*2480,py=160+hash(i*571+3)*1570;
   if(px<x-120||px>x+w+120||py<y-120||py>y+h+120)continue;
   const radius=20+(i%3)*12;
-  c.save();c.translate(px,py);
-  c.beginPath();c.ellipse(10,15,40,18,-.2,0,TAU);c.fillStyle='rgba(0,0,0,.34)';c.fill();
-  const stone=c.createLinearGradient(-24,-20,25,20);stone.addColorStop(0,rgba(arena.sigil,.32));stone.addColorStop(.5,'#202535');stone.addColorStop(1,'#0c111c');
-  c.fillStyle=stone;c.beginPath();c.ellipse(0,11,31,17,0,0,TAU);c.fill();ring(c,0,5,25,rgba(arena.sigil,.24),2);
-  if(arena.id==='sanctum'){c.fillStyle=stone;c.fillRect(-18,-33,36,41);c.fillRect(-23,-36,46,8);c.fillRect(-22,4,44,8);for(let j=-12;j<=12;j+=8)line(c,[[j,-27],[j,1]],rgba(arena.sigil,.2),2);polygon(c,[[-18,-33],[-9,-48],[0,-36],[10,-45],[18,-33]],stone,rgba(arena.sigil,.3))}
-  else if(arena.id==='ember'){for(let j=0;j<5;j++){const a=j*TAU/5;line(c,[[0,0],[Math.cos(a)*22,Math.sin(a)*17],[Math.cos(a)*36,Math.sin(a)*24]],rgba('#ff9659',.55),2)}glow(c,0,-6,28,rgba('#ff7139',.21));polygon(c,[[-15,4],[-8,-27],[0,-15],[8,-33],[15,5]],'#39202a','#ce714f')}
-  else {for(let j=-1;j<=1;j++){const xx=j*13,hh=j===0?46:28;polygon(c,[[xx-9,7],[xx-7,-hh*.6],[xx,-hh],[xx+8,-hh*.57],[xx+10,7]],stone,rgba(arena.sigil,.64));line(c,[[xx,-hh],[xx,4]],rgba(arena.sigil,.72),2)}}
-  c.restore();
+  drawArchitecture(c,arena.id,px,py,i*101+7);
   ring(c,px,py,radius,rgba(arena.sigil,.09),2);
   line(c,[[px-radius*.6,py],[px,py-radius*.9],[px+radius*.6,py],[px,py+radius*.9],[px-radius*.6,py]],
    rgba(arena.glow,.11),2);
@@ -105,12 +101,13 @@ function drawFloor(c,s,view,quality){
   g.scale(scale,scale);floor(g,s,{x:0,y:0,w:WORLD.width,h:WORLD.height},'low');
   floorCache=surface;floorRealm=realm;
  }
- c.drawImage(floorCache,0,0,WORLD.width,WORLD.height);
+ const sx=Math.max(0,view.x),sy=Math.max(0,view.y),ex=Math.min(WORLD.width,view.x+view.w),ey=Math.min(WORLD.height,view.y+view.h);
+ if(ex>sx&&ey>sy){const fx=floorCache.width/WORLD.width,fy=floorCache.height/WORLD.height;c.drawImage(floorCache,sx*fx,sy*fy,(ex-sx)*fx,(ey-sy)*fy,sx,sy,ex-sx,ey-sy)}
 }
 function enemy(c,e,s,quality){
  const model=ENEMY_TYPES[e.kind],r=e.rad,health=e.hp/e.maxHp;
  c.save();c.translate(e.x,e.y);
- circle(c,3,r*.85,r*.88,'rgba(0,0,0,.33)');
+ drawContactShadow(c,2,r*.72,r*1.12,r*.45);
  if(quality!=='low')glow(c,0,-5,r*2.6,e.kind==='monarch'?'rgba(255,79,103,.13)':e.kind==='stalker'?'rgba(55,232,237,.11)':'rgba(168,99,254,.10)');
  const art=enemyArt(e.kind,e.bossPhase);
  if(art){
@@ -422,7 +419,7 @@ function hero(c,p,s,quality='low',portrait=false){
  const moving=clamp(p.moving||0,0,1),swing=clamp(p.attackPulse||0,0,1),dash=p.dashTime>0;
  const bob=portrait?0:Math.sin((p.stride||0)*1.3)*moving*2.8+Math.sin(s.time*2.2)*.7;
  c.save();c.translate(p.x,p.y);
- c.beginPath();c.ellipse(0,45,34,12,0,0,TAU);c.fillStyle='rgba(0,0,0,.54)';c.fill();
+ drawContactShadow(c,0,45,40,13);
  if(quality!=='low')glow(c,0,2,85,rgba(accent,.12));
  if(dash){const a=Math.atan2(p.dashY||0,p.dashX||0);for(let i=2;i>0;i--){c.save();c.globalAlpha=.13/i;c.translate(-Math.cos(a)*i*21,-Math.sin(a)*i*21);c.drawImage(art,-64,-83,128,144);c.restore()}}
  c.save();c.translate(0,bob);if(!portrait&&Math.cos(p.angle)<-.15)c.scale(-1,1);
@@ -701,6 +698,7 @@ export function drawArena(ctx,s,view,quality='auto'){
  ctx.translate(-x,-y);
  drawFloor(ctx,s,view,quality);
  drawAtmosphere(ctx,s,view,arenaForWave(s.wave),quality);drawCombatLights(ctx,s,view,quality);
+ for(let i=0;i<12;i++){const xx=160+hash(i*311+5)*2480,yy=160+hash(i*571+3)*1570;if(xx>x-80&&xx<x+w+80&&yy>y-80&&yy<y+h+80)drawRealmLight(ctx,arenaForWave(s.wave).id,xx,yy,s.time,quality)}
  const realm=arenaForWave(s.wave),sparkCount=quality==='low'?12:30;
  for(let i=0;i<sparkCount;i++){const xx=x+((hash(i*931+17)*w+s.time*(9+i%5))%w),yy=y+((hash(i*413+31)*h+s.time*(5+i%3))%h);circle(ctx,xx,yy,1+(i%3)*.5,rgba(realm.sigil,.23+.15*Math.sin(s.time*1.3+i)))}
  drawExpedition(ctx,s,view,quality);
@@ -719,17 +717,17 @@ export function drawArena(ctx,s,view,quality='auto'){
   if(quality!=='low')glow(ctx,orb.x,orb.y,22,'rgba(108,247,214,.2)');
   circle(ctx,orb.x,orb.y,orb.r,'#80f9cd');ring(ctx,orb.x,orb.y,orb.r+4,'rgba(99,229,218,.4)');
  }
- for(const e of s.enemies)if(e.x>x-90&&e.x<x+w+90&&e.y>y-90&&e.y<y+h+90)enemy(ctx,e,s,quality);
+ const visibleEnemies=s.enemies.filter(e=>e.x>x-120&&e.x<x+w+120&&e.y>y-120&&e.y<y+h+120).sort((a,b)=>a.y-b.y);
+ for(const e of visibleEnemies)if(e.y<=s.player.y)enemy(ctx,e,s,quality);
  // Warnings are tied to locked combat aim angles, not visual guesses:
  // dodging the indicated path now dodges the actual projectile trajectory.
- for(const e of s.enemies){
-  if(e.x>x-620&&e.x<x+w+620&&e.y>y-620&&e.y<y+h+620)
-   warnAttack(ctx,e,quality);
- }
+
  for(const b of s.shots)if(b.x>x-50&&b.x<x+w+50&&b.y>y-50&&b.y<y+h+50)projectile(ctx,b,false,quality);
  for(const b of s.hostile)if(b.x>x-50&&b.x<x+w+50&&b.y>y-50&&b.y<y+h+50)projectile(ctx,b,true,quality);
  let spectacleCount=0;
  for(const fx of s.effects){
+  if(!effectVisible(fx,view))continue;
+  if(fx.kind==='number'&&view.damageNumbers===false)continue;
   if(spectacleCount<(quality==='low'?12:quality==='cinema'?40:24)&&fx.x>x-400&&fx.x<x+w+400&&fx.y>y-400&&fx.y<y+h+400&&['bossEntrance','bossEnrage','ultimate','phoenix','impact','meteor','freeze','nova','cleave','stormcall'].includes(fx.kind)){drawSpectacle(ctx,fx,s,quality);spectacleCount++}
   if(['stormcall','phoenix','meteor'].includes(fx.kind)){
    const t=clamp(fx.t/.65,0,1),rgb=fx.kind==='stormcall'?'105,255,219':'255,174,91';
@@ -797,11 +795,15 @@ export function drawArena(ctx,s,view,quality='auto'){
  }
  if(s.ranks.familiar){const p=s.player;for(let i=0;i<s.ranks.familiar;i++){const a=s.time*1.8+i*TAU/s.ranks.familiar;drawFamiliar(ctx,p.x+Math.cos(a)*72,p.y+Math.sin(a)*72,a,s.time,quality)}}
  hero(ctx,s.player,s,quality);
+ for(const e of visibleEnemies)if(e.y>s.player.y)enemy(ctx,e,s,quality);
+ for(const e of s.enemies){
+  if(e.x>x-620&&e.x<x+w+620&&e.y>y-620&&e.y<y+h+620)
+   warnAttack(ctx,e,quality);
+ }
  ctx.restore();
  drawObjectiveCompass(ctx,s,view);
  // Off-screen enemy direction keeps combat discoverable on large arenas.
- const p=s.player,nears=s.enemies.filter(e=>e.hp>0).sort((a,b)=>
-  ((a.x-p.x)**2+(a.y-p.y)**2)-((b.x-p.x)**2+(b.y-p.y)**2)).slice(0,3);
+ const p=s.player,nears=nearestOutside(s.enemies,p,view,3);
  ctx.save();
  for(const e of nears){
   const px=e.x-x,py=e.y-y;
