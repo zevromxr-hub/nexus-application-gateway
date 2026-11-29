@@ -1,18 +1,19 @@
 /* PROXIMUS | SOVEREIGN SURVIVAL / CHARACTER ASCENSION v1.7
  * One deterministic Canvas2D engine, zero remote services, local record only.
  */
-import {createRun,advance,chooseUpgrade,UPGRADES,ABILITIES,EVOLUTIONS,runSummary,durationLabel,WORLD,arenaForWave,expeditionStatus,isBoss,masteryStatus,MASTERIES,ULTIMATES} from './core.js?v=2.4.0';
-import {drawArena,drawChampionPreview} from './renderer.js?v=2.4.0';
-import {cameraImpulse} from './spectacle.js?v=2.4.0';
-import {onArtReady,preloadArt,preloadEnemies} from './visual-art.js?v=2.4.0';
+import {createRun,advance,chooseUpgrade,UPGRADES,ABILITIES,EVOLUTIONS,runSummary,durationLabel,WORLD,arenaForWave,expeditionStatus,isBoss,masteryStatus,MASTERIES,ULTIMATES} from './core.js?v=2.5.0';
+import {drawArena,drawChampionPreview} from './renderer.js?v=2.5.0';
+import {cameraImpulse} from './spectacle.js?v=2.5.0';
+import {onArtReady,preloadArt,preloadEnemies} from './visual-art.js?v=2.5.0';
 import {PROGRESSION_KEY,CHAMPIONS,RELICS,MAX_RELICS,normalizeProgress,
  championUnlocked,chooseChampion,purchaseRelic,toggleRelic,resolveLoadout,blueprintUnlocked,
- awardRun,DIFFICULTIES,resolveDifficulty} from './progression.js?v=2.4.0';
+ awardRun,DIFFICULTIES,resolveDifficulty} from './progression.js?v=2.5.0';
 import {LEGACY_KEY,ACHIEVEMENTS,REGALIA,normalizeLegacy,achievementProgress,
  claimAchievement,bankRareDrops,styleEligible,unlockRegalia,equipRegalia,resolveRegalia,
- WEAPON_STYLES,weaponEligible,unlockWeapon,equipWeapon,resolveWeapon} from './legacy.js?v=2.4.0';
-import {TREASURY_KEY,GEAR_SLOTS,RARITIES,TALENTS,normalizeTreasury,gearName,gearDescription,gearPower,reforgeCost,salvageValue,bankGear,changeGear,trainTalent,gearLoadout,gearSet} from './treasury.js?v=2.4.0';
-import {frameSteps,adaptiveScale,filterGear} from './dominion-render.js?v=2.4.0';
+ WEAPON_STYLES,weaponEligible,unlockWeapon,equipWeapon,resolveWeapon} from './legacy.js?v=2.5.0';
+import {TREASURY_KEY,GEAR_SLOTS,RARITIES,TALENTS,normalizeTreasury,gearName,gearDescription,gearPower,reforgeCost,salvageValue,bankGear,changeGear,trainTalent,gearLoadout,gearSet} from './treasury.js?v=2.5.0';
+import {frameSteps,adaptiveScale,filterGear} from './dominion-render.js?v=2.5.0';
+import {initializeAtlas,importAtlas,resetAtlas,setRasterMode,rasterMode,rasterStatus,onRasterReady,drawTitleChampion} from './realism-art.js?v=2.5.0';
 const $=id=>document.getElementById(id);
 const canvas=$('arenaCanvas'),frame=$('gameFrame'),ctx=canvas.getContext('2d',{alpha:false});
 const SAVE_KEY='proximus-sovereign-survival-v1';
@@ -59,8 +60,8 @@ function renderRecords(){
 }
 let game=createRun(0x41a2b9),mode='menu',quality='auto',soundOn=false;
 let damageNumbers=true,fpsDisplay=false,gearFilter='all',gearSort='rarity',gearSearch='',fpsSmooth=60;
-try{const q=JSON.parse(localStorage.getItem('proximus-sovereign-visual-settings-v1')||'{}');if(['auto','eco','cinema'].includes(q.quality))quality=q.quality;damageNumbers=q.damageNumbers!==false;fpsDisplay=q.fpsDisplay===true}catch{}
-function saveVisual(){try{localStorage.setItem('proximus-sovereign-visual-settings-v1',JSON.stringify({quality,damageNumbers,fpsDisplay}))}catch{}}
+try{const q=JSON.parse(localStorage.getItem('proximus-sovereign-visual-settings-v1')||'{}');if(['auto','eco','cinema'].includes(q.quality))quality=q.quality;damageNumbers=q.damageNumbers!==false;fpsDisplay=q.fpsDisplay===true;setRasterMode(q.artMode)}catch{}
+function saveVisual(){try{localStorage.setItem('proximus-sovereign-visual-settings-v1',JSON.stringify({quality,damageNumbers,fpsDisplay,artMode:rasterMode()}))}catch{}}
 const coarse=matchMedia('(pointer:coarse)').matches||matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0||/mobile|iphone|ipad|android/i.test(navigator.userAgent);
 const lowPower=coarse||matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderScale=1,renderCost=0,lastAdapt=0,drawDirty=true;
@@ -192,6 +193,7 @@ function armoryNode(tag,className,text){
 function refreshMenuLoadout(){
  const loadout=resolveLoadout(progression,records);
  const champion=CHAMPIONS.find(c=>c.id===loadout.champion)||CHAMPIONS[0];
+ drawTitleChampion($('titleChampionArt'),champion.id);
  const relics=loadout.relics.map(id=>RELICS.find(r=>r.id===id)?.name).filter(Boolean);
  $('menuLoadout').textContent=champion.icon+' '+champion.name.toUpperCase()+
   ' · '+(relics.length?relics.join(' + '):'NO RELICS EQUIPPED');
@@ -784,6 +786,11 @@ $('soundToggle').addEventListener('click',async()=>{
  catch{toast('AUDIO NEEDS A USER TAP ON THIS DEVICE')}
 });
 function syncVisual(){ $('qualityToggle').textContent=quality==='auto'?'◈ Auto':quality==='eco'?'◈ Eco':'✦ Cinema';$('damageNumbersToggle').textContent=damageNumbers?'Numbers On':'Numbers Off';$('damageNumbersToggle').setAttribute('aria-pressed',String(damageNumbers));$('fpsToggle').textContent=fpsDisplay?'FPS On':'FPS Off';$('fpsToggle').setAttribute('aria-pressed',String(fpsDisplay));$('performanceReadout').hidden=!fpsDisplay;drawDirty=true }
+function syncArt(){const b=$('artModeToggle');b.textContent=rasterMode()==='realistic'?'Realistic':'Illustrated';b.setAttribute('aria-pressed',String(rasterMode()==='realistic'));$('atlasStatus').textContent='ART SOURCE · '+rasterStatus().toUpperCase();drawDirty=true;refreshMenuLoadout();refreshCodexChampion();if(auxPage==='armory')renderArmory();if(auxPage==='legacy')renderLegacy()}
+$('artModeToggle').addEventListener('click',()=>{setRasterMode(rasterMode()==='realistic'?'illustrated':'realistic');saveVisual()});
+$('atlasInput').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const result=await importAtlas(file);$('atlasStatus').textContent=result.saved?'HD ATLAS · SAVED ON THIS DEVICE':'HD ATLAS · SESSION ONLY (LOCAL STORAGE UNAVAILABLE)'}catch(err){$('atlasStatus').textContent=err.message}finally{e.target.value=''}});
+$('atlasReset').addEventListener('click',async()=>{const saved=await resetAtlas();$('atlasStatus').textContent=saved?'BUILT-IN ART RESTORED':'ART RESET FOR SESSION · STORAGE UNAVAILABLE'});
+onRasterReady(syncArt);initializeAtlas();
 syncVisual();$('damageNumbersToggle').addEventListener('click',()=>{damageNumbers=!damageNumbers;saveVisual();syncVisual()});$('fpsToggle').addEventListener('click',()=>{fpsDisplay=!fpsDisplay;saveVisual();syncVisual()});
 $('gearFilter').addEventListener('change',e=>{gearFilter=e.target.value;renderTreasury()});$('gearSort').addEventListener('change',e=>{gearSort=e.target.value;renderTreasury()});$('gearSearch').addEventListener('input',e=>{gearSearch=e.target.value;renderTreasury()});
 $('qualityToggle').addEventListener('click',()=>{

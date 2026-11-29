@@ -1,10 +1,11 @@
 /* SOVEREIGN SURVIVAL v1.7 CHARACTER ASCENSION — champion-specific weapon silhouettes and mastery VFX.
  * A single canvas and zero texture downloads keep iPhone CPU/memory bounded.
  */
-import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.4.0';
-import {championArt,motionArt,enemyArt,realmArt,PALETTES,onArtReady,artState,ENEMY_ART_PALETTES} from './visual-art.js?v=2.4.0';
-import {drawAtmosphere,drawCombatLights,drawSpectacle,drawFamiliar} from './spectacle.js?v=2.4.0';
-import {cachedGlow,drawContactShadow,drawArchitecture,drawStoneRubble,drawRealmLight,nearestOutside,effectVisible} from './dominion-render.js?v=2.4.0';
+import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.5.0';
+import {championArt,motionArt,enemyArt,realmArt,PALETTES,onArtReady,artState,ENEMY_ART_PALETTES} from './visual-art.js?v=2.5.0';
+import {drawAtmosphere,drawCombatLights,drawSpectacle,drawFamiliar} from './spectacle.js?v=2.5.0';
+import {cachedGlow,drawContactShadow,drawArchitecture,drawStoneRubble,drawRealmLight,nearestOutside,effectVisible} from './dominion-render.js?v=2.5.0';
+import {rasterAvailable,drawRasterChampion} from './realism-art.js?v=2.5.0';
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fract=n=>n-Math.floor(n);
@@ -411,21 +412,24 @@ function vectorHero(c,p,s,quality='low',portrait=false){
 // One decoded image draw per hero; dynamic combat direction and status effects stay live.
 function hero(c,p,s,quality='low',portrait=false){
  const style=p.modelStyle||'standard',weapon=p.weaponSkin||'signature';
- const base=championArt(p.champion,style,weapon);
+ const raster=rasterAvailable(p.champion);
+ const base=raster?null:championArt(p.champion,style,weapon);
  const pose=!portrait&&p.moving>.12?Math.floor((p.stride||0)*1.3/(Math.PI/2))%4:0;
- const art=pose?motionArt(p.champion,style,weapon,pose)||base:base;
- if(!art){vectorHero(c,p,s,quality,portrait);return}
- const accent=(PALETTES[p.champion]||PALETTES.warden)[4];
+ const art=raster?null:pose?motionArt(p.champion,style,weapon,pose)||base:base;
+ if(!raster&&!art){vectorHero(c,p,s,quality,portrait);return}
+ const paint=()=>{if(raster){drawRasterChampion(c,p.champion,-73,-89,146,146,style,weapon)}else c.drawImage(art,-64,-83,128,144)};
+ const accent=weapon==='astral'?'#bcf6ff':weapon==='dominion'?'#ff9a79':(PALETTES[p.champion]||PALETTES.warden)[4];
  const moving=clamp(p.moving||0,0,1),swing=clamp(p.attackPulse||0,0,1),dash=p.dashTime>0;
  const bob=portrait?0:Math.sin((p.stride||0)*1.3)*moving*2.8+Math.sin(s.time*2.2)*.7;
  c.save();c.translate(p.x,p.y);
  drawContactShadow(c,0,45,40,13);
  if(quality!=='low')glow(c,0,2,85,rgba(accent,.12));
- if(dash){const a=Math.atan2(p.dashY||0,p.dashX||0);for(let i=2;i>0;i--){c.save();c.globalAlpha=.13/i;c.translate(-Math.cos(a)*i*21,-Math.sin(a)*i*21);c.drawImage(art,-64,-83,128,144);c.restore()}}
+ if(dash){const a=Math.atan2(p.dashY||0,p.dashX||0);for(let i=2;i>0;i--){c.save();c.globalAlpha=.13/i;c.translate(-Math.cos(a)*i*21,-Math.sin(a)*i*21);paint();c.restore()}}
  c.save();c.translate(0,bob);if(!portrait&&Math.cos(p.angle)<-.15)c.scale(-1,1);
  c.rotate(portrait?0:Math.sin((p.stride||0)*1.3)*moving*.065+swing*.12*Math.sign(Math.cos(p.angle)||1));
  if(!portrait)c.scale(1+swing*.035,1-swing*.025);
- c.drawImage(art,-64,-83,128,144);c.restore();
+ paint();c.restore();
+ if(raster&&style!=='standard'){ring(c,0,38,29,style==='crowned'?'rgba(255,214,136,.65)':'rgba(191,144,255,.65)',2);ring(c,0,38,35,style==='crowned'?'rgba(255,214,136,.24)':'rgba(191,144,255,.24)',1)}
  if(swing>.08&&!portrait){c.beginPath();c.arc(0,0,48+swing*20,p.angle-.88,p.angle+.88);c.strokeStyle=rgba(accent,swing*.75);c.lineWidth=3+swing*6;c.stroke();c.beginPath();c.arc(0,0,53+swing*20,p.angle-.63,p.angle+.63);c.strokeStyle=rgba('#ffffff',swing*.5);c.lineWidth=1.8;c.stroke()}
  if(p.masteryAwakened){ring(c,0,0,52+Math.sin(s.time*4)*3,rgba(accent,.8),2);if(quality!=='low')ring(c,0,0,60,rgba(accent,.3),1.5)}
  if(p.barrierTime>0){ring(c,0,0,48,rgba('#99efff',.8),3);ring(c,0,0,55,rgba('#99efff',.3),2)}
@@ -462,7 +466,7 @@ export function drawChampionPreview(canvas,champion='warden',style='standard',we
   moving:0,stride:1.2,invulnerable:0,dashTime:0,barrierTime:0,
   aegisCooldown:2}, {time:1.17,evolutions:{}},'high',true);
  ctx.restore();
- if(typeof Image!=='undefined'&&artState(key)==='pending'){
+ if(!rasterAvailable(champion)&&typeof Image!=='undefined'&&artState(key)==='pending'){
   const off=onArtReady((loaded,ok)=>{if(loaded!==key)return;off();previewRequests.delete(canvas);if(ok&&canvas.isConnected!==false)drawChampionPreview(canvas,champion,style,weapon)});previewRequests.set(canvas,off);
  }
 }

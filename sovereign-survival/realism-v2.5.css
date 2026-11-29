@@ -1,0 +1,12 @@
+/* Realism Unleashed: hero-focused presentation. Controls retain their original positions. */
+body.warbound #titleChampionArt{position:absolute;right:1%;top:50%;transform:translateY(-50%);width:min(46vw,600px);height:auto;filter:drop-shadow(0 14px 22px #000b);pointer-events:none}
+body.warbound #titleChampionArt[hidden]{display:none}
+body.warbound .game-wordmark>span{color:#e8dcc9;text-shadow:0 3px 18px #050710}
+body.warbound .game-wordmark em{color:#d8ae78;text-shadow:0 3px 18px #2f170b}
+body.warbound .title-start{background-image:linear-gradient(110deg,#684730,#3b2b2a 46%,#262238)!important;border-color:#d3b17a!important}
+body.warbound .atlas-settings{flex-wrap:wrap}
+body.warbound .atlas-upload{display:inline-flex;align-items:center;position:relative;overflow:hidden;padding:10px;border:1px solid #bba47588;border-radius:6px;cursor:pointer;color:#f0d9ae;font-size:12px;min-height:38px}
+body.warbound .atlas-upload:focus-within{outline:2px solid #e8d2ad}
+body.warbound .atlas-upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+body.warbound #atlasStatus{color:#d4bb89;font-size:10px}
+@media(max-width:680px){body.warbound #titleChampionArt{right:-3%;top:28%;width:75%;opacity:.19;filter:none}body.warbound .atlas-settings>span{flex-basis:100%}}
