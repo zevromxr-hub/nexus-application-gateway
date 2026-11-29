@@ -1,16 +1,17 @@
 /* PROXIMUS | SOVEREIGN SURVIVAL / CHARACTER ASCENSION v1.7
  * One deterministic Canvas2D engine, zero remote services, local record only.
  */
-import {createRun,advance,chooseUpgrade,UPGRADES,ABILITIES,EVOLUTIONS,runSummary,durationLabel,WORLD,arenaForWave,expeditionStatus,isBoss,masteryStatus,MASTERIES,ULTIMATES} from './core.js?v=2.3.1';
-import {drawArena,drawChampionPreview} from './renderer.js?v=2.3.1';
-import {onArtReady,preloadArt,preloadEnemies} from './visual-art.js?v=2.3.1';
+import {createRun,advance,chooseUpgrade,UPGRADES,ABILITIES,EVOLUTIONS,runSummary,durationLabel,WORLD,arenaForWave,expeditionStatus,isBoss,masteryStatus,MASTERIES,ULTIMATES} from './core.js?v=2.3.2';
+import {drawArena,drawChampionPreview} from './renderer.js?v=2.3.2';
+import {cameraImpulse} from './spectacle.js?v=2.3.2';
+import {onArtReady,preloadArt,preloadEnemies} from './visual-art.js?v=2.3.2';
 import {PROGRESSION_KEY,CHAMPIONS,RELICS,MAX_RELICS,normalizeProgress,
  championUnlocked,chooseChampion,purchaseRelic,toggleRelic,resolveLoadout,blueprintUnlocked,
- awardRun,DIFFICULTIES,resolveDifficulty} from './progression.js?v=2.3.1';
+ awardRun,DIFFICULTIES,resolveDifficulty} from './progression.js?v=2.3.2';
 import {LEGACY_KEY,ACHIEVEMENTS,REGALIA,normalizeLegacy,achievementProgress,
  claimAchievement,bankRareDrops,styleEligible,unlockRegalia,equipRegalia,resolveRegalia,
- WEAPON_STYLES,weaponEligible,unlockWeapon,equipWeapon,resolveWeapon} from './legacy.js?v=2.3.1';
-import {TREASURY_KEY,GEAR_SLOTS,RARITIES,TALENTS,normalizeTreasury,gearName,gearDescription,gearPower,reforgeCost,salvageValue,bankGear,changeGear,trainTalent,gearLoadout,gearSet} from './treasury.js?v=2.3.1';
+ WEAPON_STYLES,weaponEligible,unlockWeapon,equipWeapon,resolveWeapon} from './legacy.js?v=2.3.2';
+import {TREASURY_KEY,GEAR_SLOTS,RARITIES,TALENTS,normalizeTreasury,gearName,gearDescription,gearPower,reforgeCost,salvageValue,bankGear,changeGear,trainTalent,gearLoadout,gearSet} from './treasury.js?v=2.3.2';
 const $=id=>document.getElementById(id);
 const canvas=$('arenaCanvas'),frame=$('gameFrame'),ctx=canvas.getContext('2d',{alpha:false});
 const SAVE_KEY='proximus-sovereign-survival-v1';
@@ -59,6 +60,7 @@ let game=createRun(0x41a2b9),mode='menu',quality='auto',soundOn=false;
 const coarse=matchMedia('(pointer:coarse)').matches||matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0||/mobile|iphone|ipad|android/i.test(navigator.userAgent);
 const lowPower=coarse||matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderScale=1,renderCost=0,lastAdapt=0,drawDirty=true;
+let cameraFX=false,visualOffset={x:0,y:0};try{cameraFX=localStorage.getItem('proximus-sovereign-camera-fx')==='on'}catch{}
 onArtReady((key,ok)=>{if(ok)drawDirty=true});preloadArt();preloadEnemies();
 let dpr=1,width=960,height=590,camera={x:0,y:0},lastTime=performance.now(),lastHud=0,lastDraw=0,toastUntil=0;
 document.body.classList.toggle('touch-device',coarse);
@@ -717,8 +719,9 @@ function loop(now){
   const speed=mode==='menu'?1:Math.min(1,drawDt*8);
   camera.x+=(px-camera.x)*speed;camera.y+=(py-camera.y)*speed;
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  drawArena(ctx,game,{x:camera.x,y:camera.y,w:width,h:height},
-    quality==='eco'||quality==='auto'&&lowPower?'low':'high');
+  visualOffset=cameraImpulse(game.effects,game.time,active&&cameraFX&&!lowPower&&quality!=='eco');
+   drawArena(ctx,game,{x:camera.x+visualOffset.x,y:camera.y+visualOffset.y,w:width,h:height},
+    quality==='eco'||quality==='auto'&&lowPower?'low':quality==='cinema'?'cinema':'high');
   if(active&&quality==='auto'&&lowPower){
    renderCost=renderCost*.92+(performance.now()-renderStart)*.08;
    if(now-lastAdapt>1800){lastAdapt=now;
@@ -778,6 +781,8 @@ $('qualityToggle').addEventListener('click',()=>{
  $('qualityToggle').textContent=quality==='auto'?'◈ Auto':quality==='eco'?'◈ Eco':'✦ Cinema';
  renderScale=1;renderCost=0;resize();toast('VISUAL QUALITY · '+quality.toUpperCase(),1400);
 });
+function syncCameraFX(){const b=$('cameraFXToggle');b.textContent=cameraFX?'Impact On':'Impact Off';b.setAttribute('aria-pressed',String(cameraFX))}
+syncCameraFX();$('cameraFXToggle').addEventListener('click',()=>{cameraFX=!cameraFX;try{localStorage.setItem('proximus-sovereign-camera-fx',cameraFX?'on':'off')}catch{}syncCameraFX();drawDirty=true});
 $('fullscreenToggle').addEventListener('click',async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();
  else if(frame.requestFullscreen)await frame.requestFullscreen();
@@ -824,7 +829,7 @@ canvas.addEventListener('pointerup',()=>{manual.active=false});
 canvas.addEventListener('pointercancel',()=>{manual.active=false});
 function updatePointer(e){
  const r=canvas.getBoundingClientRect();
- manual.x=camera.x+e.clientX-r.left;manual.y=camera.y+e.clientY-r.top;
+ manual.x=camera.x+visualOffset.x+e.clientX-r.left;manual.y=camera.y+visualOffset.y+e.clientY-r.top;
 }
 window.addEventListener('resize',resize,{passive:true});
 window.visualViewport?.addEventListener('resize',resize,{passive:true});

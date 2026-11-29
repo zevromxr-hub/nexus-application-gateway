@@ -1,8 +1,9 @@
 /* SOVEREIGN SURVIVAL v1.7 CHARACTER ASCENSION — champion-specific weapon silhouettes and mastery VFX.
  * A single canvas and zero texture downloads keep iPhone CPU/memory bounded.
  */
-import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.3.1';
-import {championArt,motionArt,enemyArt,realmArt,PALETTES,onArtReady,artState,ENEMY_ART_PALETTES} from './visual-art.js?v=2.3.1';
+import {WORLD,ENEMY_TYPES,arenaForWave,isBoss} from './core.js?v=2.3.2';
+import {championArt,motionArt,enemyArt,realmArt,PALETTES,onArtReady,artState,ENEMY_ART_PALETTES} from './visual-art.js?v=2.3.2';
+import {drawAtmosphere,drawCombatLights,drawSpectacle,drawFamiliar} from './spectacle.js?v=2.3.2';
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fract=n=>n-Math.floor(n);
@@ -94,7 +95,7 @@ let floorCache=null,floorRealm=null;
 onArtReady((key,ok)=>{if(ok&&key.startsWith('realm:')){floorCache=null;floorRealm=null}});
 function drawFloor(c,s,view,quality){
  if(typeof document==='undefined'){floor(c,s,view,quality);return}
- const realm=arenaForWave(s.wave).id+'-'+quality;
+ const realm=arenaForWave(s.wave).id+'-'+(quality==='low'?'low':'high');
  if(!floorCache||floorRealm!==realm){
   const scale=quality==='low'?.5:.75;
   const surface=document.createElement('canvas');
@@ -519,11 +520,11 @@ function drawAwakeningEffect(c,fx,quality){
   }
   c.restore();
  }else{
-  const duration=fx.kind==='bossEntrance'?1.45:fx.kind==='evolution'||fx.kind==='masteryAwaken'?1.1:
+  const duration=fx.kind==='bossEntrance'?1.45:fx.kind==='bossEnrage'?1.1:fx.kind==='evolution'||fx.kind==='masteryAwaken'?1.1:
    fx.kind==='aegis'?.85:.35;
   const progress=clamp(1-t/duration,0,1);
   const color=fx.kind==='storm'?'rgba(123,235,255,':
-   fx.kind==='bossEntrance'?'rgba(255,110,151,':'rgba(255,217,151,';
+   (fx.kind==='bossEntrance'||fx.kind==='bossEnrage')?'rgba(255,110,151,':'rgba(255,217,151,';
   ring(c,fx.x,fx.y,24+progress*r,color+((1-progress)*.9)+')',5-progress*2);
   if((fx.kind==='evolution'||fx.kind==='bossEntrance'||fx.kind==='masteryAwaken')&&!small){
    ring(c,fx.x,fx.y,38+progress*r*.6,color+((1-progress)*.58)+')',2.5);
@@ -699,6 +700,7 @@ export function drawArena(ctx,s,view,quality='auto'){
  ctx.fillStyle='#050710';ctx.fillRect(0,0,w,h);
  ctx.translate(-x,-y);
  drawFloor(ctx,s,view,quality);
+ drawAtmosphere(ctx,s,view,arenaForWave(s.wave),quality);drawCombatLights(ctx,s,view,quality);
  const realm=arenaForWave(s.wave),sparkCount=quality==='low'?12:30;
  for(let i=0;i<sparkCount;i++){const xx=x+((hash(i*931+17)*w+s.time*(9+i%5))%w),yy=y+((hash(i*413+31)*h+s.time*(5+i%3))%h);circle(ctx,xx,yy,1+(i%3)*.5,rgba(realm.sigil,.23+.15*Math.sin(s.time*1.3+i)))}
  drawExpedition(ctx,s,view,quality);
@@ -726,7 +728,9 @@ export function drawArena(ctx,s,view,quality='auto'){
  }
  for(const b of s.shots)if(b.x>x-50&&b.x<x+w+50&&b.y>y-50&&b.y<y+h+50)projectile(ctx,b,false,quality);
  for(const b of s.hostile)if(b.x>x-50&&b.x<x+w+50&&b.y>y-50&&b.y<y+h+50)projectile(ctx,b,true,quality);
+ let spectacleCount=0;
  for(const fx of s.effects){
+  if(spectacleCount<(quality==='low'?12:quality==='cinema'?40:24)&&fx.x>x-400&&fx.x<x+w+400&&fx.y>y-400&&fx.y<y+h+400&&['bossEntrance','bossEnrage','ultimate','phoenix','impact','meteor','freeze','nova','cleave','stormcall'].includes(fx.kind)){drawSpectacle(ctx,fx,s,quality);spectacleCount++}
   if(['stormcall','phoenix','meteor'].includes(fx.kind)){
    const t=clamp(fx.t/.65,0,1),rgb=fx.kind==='stormcall'?'105,255,219':'255,174,91';
    ring(ctx,fx.x,fx.y,fx.size*(1-t*.7),'rgba('+rgb+','+t+')',5);ring(ctx,fx.x,fx.y,fx.size*.6,'rgba('+rgb+','+t*.5+')',2);
@@ -791,7 +795,7 @@ export function drawArena(ctx,s,view,quality='auto'){
    polygon(ctx,[[-5,12],[0,-17],[6,12],[0,6]],'#ae9aff','#e9e1ff');ctx.restore();
   }
  }
- if(s.ranks.familiar){const p=s.player;for(let i=0;i<s.ranks.familiar;i++){const a=s.time*1.8+i*TAU/s.ranks.familiar,xx=p.x+Math.cos(a)*72,yy=p.y+Math.sin(a)*72;ctx.save();ctx.translate(xx,yy);ctx.rotate(a+Math.PI/2);polygon(ctx,[[0,-18],[7,-5],[19,5],[5,7],[0,16],[-5,7],[-19,5],[-7,-5]],'#1a5363','#8dffec');circle(ctx,0,-3,4,'#d9fffa');ctx.restore()}}
+ if(s.ranks.familiar){const p=s.player;for(let i=0;i<s.ranks.familiar;i++){const a=s.time*1.8+i*TAU/s.ranks.familiar;drawFamiliar(ctx,p.x+Math.cos(a)*72,p.y+Math.sin(a)*72,a,s.time,quality)}}
  hero(ctx,s.player,s,quality);
  ctx.restore();
  drawObjectiveCompass(ctx,s,view);
