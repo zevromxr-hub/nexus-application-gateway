@@ -1,8 +1,9 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "OBSIDIAN VAULT",
   "release_date": "2026-11-29",
   "features": [
+    "Direct create/unlock action, explicit progress and errors, automatic library reveal and scroll, unlocked status, versioned assets. Existing encrypted database preserved.",
     "AES-256-GCM local encryption",
     "2 MiB chunk import and byte-range streaming",
     "Catalogs, favorites, search, sorting, resume, large covers",

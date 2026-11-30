@@ -1,6 +1,6 @@
 /* Service worker: encrypted range streaming. No persistent decryption key. */
 importScripts('./vault-core.js');
-const V=VaultCore,CACHE='proximus-obsidian-shell-v1',SHELL=['./','./index.html','./vault.css','./vault-core.js','./vault.js','./manifest.webmanifest','./icon.svg','./premiere.json'];
+const V=VaultCore,CACHE='proximus-obsidian-shell-v1.0.1',SHELL=['./','./index.html','./vault.css','./vault.css?v=1.0.1','./vault-core.js','./vault-core.js?v=1.0.1','./vault.js','./vault.js?v=1.0.1','./manifest.webmanifest','./icon.svg','./premiere.json'];
 const revoked=new Set(),streams=new Map();
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('proximus-obsidian-shell-')&&k!==CACHE).map(k=>caches.delete(k))))])));
