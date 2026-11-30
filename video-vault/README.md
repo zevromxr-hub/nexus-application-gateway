@@ -12,3 +12,5 @@ Set premiere.json video to assets/intro.mp4 and add a public, licensed clip at t
 
 ## Tests
 node tests/check.mjs covers range, URL validation and authenticated encryption. Real browser/device playback, multi-gigabyte performance, storage durability and security review remain to be verified.
+## v1.1 Cinema Ascension
+Named playlists are stored inside encrypted preferences. Playlist deletion does not delete media. Play collection queues local videos in current filter order; remote links are never opened automatically. Continue Watching, custom image covers, drag-and-drop import, wide theater, preview length and home video fit. No full backup/restore yet; keep originals. Existing database format unchanged.

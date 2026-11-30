@@ -1,0 +1,9 @@
+/* Pure library and playback helpers. No storage access or network requests. */
+(function(g){'use strict';
+function playlists(value){if(!Array.isArray(value))return [];const used=new Set();return value.filter(p=>p&&typeof p.id==='string'&&/^[a-f0-9]{32}$/.test(p.id)&&typeof p.name==='string'&&p.name.trim()&&!used.has(p.id)&&used.add(p.id)).slice(0,100).map(p=>({id:p.id,name:p.name.trim().slice(0,80),items:[...new Set(Array.isArray(p.items)?p.items.filter(id=>typeof id==='string'&&/^[a-f0-9]{32}$/.test(id)):[])].slice(0,5000)}))}
+function filter(rows,{q='',cat='',sort='new',fav=false,kind='all',playlist=null}={}){const term=q.trim().toLowerCase(),order=playlist?new Map(playlist.items.map((id,i)=>[id,i])):null;return rows.filter(r=>(!cat||r.info.catalog===cat)&&(!fav||r.info.favorite)&&(kind==='all'||r.kind===kind)&&(!order||order.has(r.id))&&(!term||[r.info.title,r.info.catalog,r.info.notes].join(' ').toLowerCase().includes(term))).sort((a,b)=>order?order.get(a.id)-order.get(b.id):sort==='title'?a.info.title.localeCompare(b.info.title):sort==='size'?b.size-a.size:sort==='recent'?(b.info.lastPlayed||0)-(a.info.lastPlayed||0):sort==='duration'?(b.info.duration||0)-(a.info.duration||0):(b.info.created||0)-(a.info.created||0))}
+function continuing(rows){return rows.filter(r=>r.kind==='video'&&Number.isFinite(r.info.resume)&&r.info.resume>2&&(!r.info.duration||r.info.resume<r.info.duration-3)).sort((a,b)=>(b.info.lastPlayed||0)-(a.info.lastPlayed||0)).slice(0,8)}
+function nextId(ids,id,step){const i=ids.indexOf(id);return i<0?null:ids[i+step]||null}
+function coverDimensions(w,h){if(!(w>0&&h>0))return null;const k=Math.min(1,1280/w,720/h);return {w:Math.max(1,Math.round(w*k)),h:Math.max(1,Math.round(h*k))}}
+g.ObsidianCinema={playlists,filter,continuing,nextId,coverDimensions};
+})(globalThis);

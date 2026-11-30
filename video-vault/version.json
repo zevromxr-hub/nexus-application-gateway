@@ -1,8 +1,9 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "name": "OBSIDIAN VAULT",
   "release_date": "2026-11-29",
   "features": [
+    "Encrypted named playlists, ordered playback queues with optional auto-next, Continue Watching, media filters, duration sorting, drag-and-drop import, custom image covers, preview duration, home fit, wide theater and playback shortcuts.",
     "Direct create/unlock action, explicit progress and errors, automatic library reveal and scroll, unlocked status, versioned assets. Existing encrypted database preserved.",
     "AES-256-GCM local encryption",
     "2 MiB chunk import and byte-range streaming",
@@ -12,5 +13,6 @@
     "HTTPS bookmarks and compatible direct playback",
     "PWA shell, quota estimates and auto-lock",
     "Sequential automatic 960×540 cover capture on compatible imports; atomic item and chunk deletion"
-  ]
+  ],
+  "codename": "CINEMA ASCENSION"
 }
