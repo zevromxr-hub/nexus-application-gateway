@@ -33,3 +33,6 @@ Locked emblem artwork is separate and deliberately unencrypted. Copy current ima
 Entrance Director previews only public-safe local entrance media while vault remains unlocked, with separate desktop/phone layout and single shared video. It is an illustrative entrance layout, not a real lock. Lock closes preview and clears media. Locked-only fit, darkness, brightness, duration and hover preference stored locally outside encrypted metadata; manual previews do not stop merely on pointer leave. Actual lock remains separate. Existing encrypted database unchanged. Browser validation pending.
 
 Snow rendering uses paced frame scheduling instead of checking every display refresh. The preview window suspends snowfall and main background playback to keep resource use low; snowfall remains on actual locked/unlocked screens.
+
+## v1.7 Dominion
+Discovery is local; custom catalog art and banner references live in encrypted preferences. Frame picker saves only when editor is saved. Storage inspection and sequential authenticated block verification are read-only. No database migration. Browser testing pending; keep originals. Catalog/banner visual preferences are not restored automatically by archive restore.
