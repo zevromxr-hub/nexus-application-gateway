@@ -42,3 +42,8 @@ Tags are encrypted per item. Smart collection rules and catalog descriptions use
 
 ## v2.0 Transcendence
 Cinema OS routes between existing sections without changing URL/origin or storage. Dashboard uses encrypted last-played metadata, not a full event log. Mobile dock and private density/corner/opacity settings. Adaptive profile limits automatic hover and snowfall on touch devices; battery saver pauses background. Recovery 2.0 merges smart rules and optionally replaces supported private visual preferences with remapped restored media references. Archive format unchanged; locked entrance media and local atmospheric preferences excluded. Browser fallback remains 128 MiB; large backups require supported direct-to-disk desktop browser. No database migration. Device verification pending.
+
+## v2.1 Infinity
+CSS playback picture tuning (not transcoding), session-only scene loops, on-demand seek frame preview pauses main playback; favorites showcase rotates stills only, optional single animation. Themes affect appearance only. Four ambient effects retain existing resource caps. Device tests pending.
+
+Read-only storage scan verifies completed, readable local video records and reports failed encrypted blocks; unreadable metadata/incomplete records remain listed separately. Duplicate detection compares same-size plaintext videos with sequential SHA-256 block-chain fingerprints (not standard whole-file SHA-256). No automatic removal. Cancellation and locking stop new block reads. Recovery recognizes Crimson and cover size. No import resumption or new bulk metadata editor in this release.
