@@ -14,3 +14,8 @@ Set premiere.json video to assets/intro.mp4 and add a public, licensed clip at t
 node tests/check.mjs covers range, URL validation and authenticated encryption. Real browser/device playback, multi-gigabyte performance, storage durability and security review remain to be verified.
 ## v1.1 Cinema Ascension
 Named playlists are stored inside encrypted preferences. Playlist deletion does not delete media. Play collection queues local videos in current filter order; remote links are never opened automatically. Continue Watching, custom image covers, drag-and-drop import, wide theater, preview length and home video fit. No full backup/restore yet; keep originals. Existing database format unchanged.
+
+## v1.2 Obsidian Infinity
+Authenticated .obsidian archive includes encrypted manifest and original encrypted chunks. Restore adds copies encrypted with current vault key; original backup password required. Original items never replaced. Handled failure attempts rollback of newly restored items; abrupt termination may leave partial items. Current visual settings preserved, optional playlist recovery. Direct-to-disk large exports where supported, otherwise 128 MiB cap. Close other tabs, test on nonessential files, keep originals. No independent audit.
+
+Video Master cover preview/reset and individual hover start; independent premiere brightness/saturation. Bulk catalog/favorite updates. Duplicate candidates match title and byte size only; never automatically delete.
