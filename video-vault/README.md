@@ -22,3 +22,6 @@ Video Master cover preview/reset and individual hover start; independent premier
 
 ## v1.3 Elite
 Appearance Studio supports encrypted home backgrounds and independent cover clips. Locked entrance artwork is intentionally unencrypted in a separate local database, with explicit consent. Use only non-sensitive clips; up to 128 MiB each, not included in encrypted backups. Local entrance artwork does not publish to visitors. No developer clip supplied. Existing encrypted database unchanged. Device tests pending.
+
+## v1.5 Sovereign Cinema
+Custom hero emblem is separate from background and card covers. Private images live in encrypted preferences; private videos are encrypted media references. Locked images/videos use the existing unencrypted entrance-art store and are excluded from backups. Only use non-sensitive clips. Emblem preview is muted and bounded, suspending background playback. Featured catalog, recent rail, quick filters, wall focus and accent choices. Theater shows available resolution and browser-reported dropped frames, not a benchmark. Current preferences are not automatically restored from backup; reselect emblem after restore. No DB migration. Device testing pending.
