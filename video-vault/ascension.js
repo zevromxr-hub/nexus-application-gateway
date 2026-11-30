@@ -1,0 +1,10 @@
+/* Encrypted metadata rules and bounded thumbnail repair. */
+(function(g){'use strict';
+function tags(v){const a=Array.isArray(v)?v:typeof v==='string'?v.split(','):[];return [...new Set(a.filter(x=>typeof x==='string').map(x=>x.trim().toLowerCase().slice(0,40)).filter(Boolean))].slice(0,24)}
+function rule(r={}){return {tag:tags(r.tag)[0]||'',watch:['all','unwatched','progress','finished','bookmarked'].includes(r.watch)?r.watch:'all',length:['all','short','long'].includes(r.length)?r.length:'all',fav:!!r.fav,catalog:typeof r.catalog==='string'?r.catalog.slice(0,80):''}}
+function collections(a){if(!Array.isArray(a))return [];const seen=new Set();return a.filter(r=>r&&/^[a-f0-9]{32}$/.test(r.id)&&typeof r.name==='string'&&r.name.trim()&&!seen.has(r.id)&&seen.add(r.id)).slice(0,60).map(r=>({id:r.id,name:r.name.trim().slice(0,80),...rule(r)}))}
+function matches(r,c){const i=r.info||{};return (!c.tag||tags(i.tags).includes(c.tag))&&(!c.catalog||i.catalog===c.catalog)&&(!c.fav||i.favorite===true)&&(c.watch==='all'||c.watch==='finished'&&r.kind==='video'&&i.watched===true||c.watch==='progress'&&r.kind==='video'&&!i.watched&&i.resume>2||c.watch==='unwatched'&&r.kind==='video'&&!i.watched&&!(i.resume>2)||c.watch==='bookmarked'&&Array.isArray(i.moments)&&i.moments.length>0)&&(c.length==='all'||r.kind==='video'&&(c.length==='short'&&i.duration>0&&i.duration<=600||c.length==='long'&&i.duration>=1800))}
+function missing(rows,selected){return rows.filter(r=>r.kind==='video'&&r.complete&&!r.info.poster&&!r.info.previewVideoId&&(!selected||selected.has(r.id)))}
+function notes(a){return Array.isArray(a)?a.filter(x=>x&&typeof x.name==='string'&&typeof x.text==='string').slice(0,200).map(x=>({name:x.name.slice(0,80),text:x.text.slice(0,240)})):[]}
+g.ObsidianAscension={tags,rule,collections,matches,missing,notes};
+})(globalThis);

@@ -36,3 +36,6 @@ Snow rendering uses paced frame scheduling instead of checking every display ref
 
 ## v1.7 Dominion
 Discovery is local; custom catalog art and banner references live in encrypted preferences. Frame picker saves only when editor is saved. Storage inspection and sequential authenticated block verification are read-only. No database migration. Browser testing pending; keep originals. Catalog/banner visual preferences are not restored automatically by archive restore.
+
+## v1.8 Ascension
+Tags are encrypted per item. Smart collection rules and catalog descriptions use encrypted preferences. Smart rules save tag, catalog, watch state, duration and favorite filters, not search or playlists. Recovery creates missing covers only, skips custom animated artwork, handles one video at a time and supports cancellation; completed repairs remain saved. Show more appends cards without rebuilding the existing gallery. Existing encryption schema unchanged. Browser/device tests pending; smart collection and catalog preferences not automatically restored by archive restore.
