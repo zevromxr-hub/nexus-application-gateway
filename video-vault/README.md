@@ -19,3 +19,6 @@ Named playlists are stored inside encrypted preferences. Playlist deletion does 
 Authenticated .obsidian archive includes encrypted manifest and original encrypted chunks. Restore adds copies encrypted with current vault key; original backup password required. Original items never replaced. Handled failure attempts rollback of newly restored items; abrupt termination may leave partial items. Current visual settings preserved, optional playlist recovery. Direct-to-disk large exports where supported, otherwise 128 MiB cap. Close other tabs, test on nonessential files, keep originals. No independent audit.
 
 Video Master cover preview/reset and individual hover start; independent premiere brightness/saturation. Bulk catalog/favorite updates. Duplicate candidates match title and byte size only; never automatically delete.
+
+## v1.3 Elite
+Appearance Studio supports encrypted home backgrounds and independent cover clips. Locked entrance artwork is intentionally unencrypted in a separate local database, with explicit consent. Use only non-sensitive clips; up to 128 MiB each, not included in encrypted backups. Local entrance artwork does not publish to visitors. No developer clip supplied. Existing encrypted database unchanged. Device tests pending.

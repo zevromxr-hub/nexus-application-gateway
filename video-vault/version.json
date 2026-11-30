@@ -1,8 +1,9 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "name": "OBSIDIAN VAULT",
   "release_date": "2026-11-29",
   "features": [
+    "Appearance Studio, full-page video backgrounds, independent encrypted video covers, local non-secret entrance artwork, 96-item pages and cinematic layouts.",
     "Video Master cover preview and reset, individual preview start, independent premiere brightness/saturation, multi-select catalog and favorites, possible duplicate review.",
     "Encrypted portable archive export and additive restore, optional playlist recovery, bounded download fallback.",
     "Encrypted named playlists, ordered playback queues with optional auto-next, Continue Watching, media filters, duration sorting, drag-and-drop import, custom image covers, preview duration, home fit, wide theater and playback shortcuts.",
@@ -16,5 +17,5 @@
     "PWA shell, quota estimates and auto-lock",
     "Sequential automatic 960×540 cover capture on compatible imports; atomic item and chunk deletion"
   ],
-  "codename": "OBSIDIAN INFINITY"
+  "codename": "OBSIDIAN ELITE"
 }

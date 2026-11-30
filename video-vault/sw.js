@@ -1,6 +1,6 @@
 /* Service worker: encrypted range streaming. No persistent decryption key. */
 importScripts('./vault-core.js');
-const V=VaultCore,CACHE='proximus-obsidian-shell-v1.2.0',SHELL=['./','./index.html','./vault.css','./vault.css?v=1.2.0','./vault-core.js','./vault-core.js?v=1.2.0','./vault.js','./vault.js?v=1.2.0','./cinema.js','./cinema.js?v=1.2.0','./infinity.js','./infinity.js?v=1.2.0','./manifest.webmanifest','./icon.svg','./premiere.json'];
+const V=VaultCore,CACHE='proximus-obsidian-shell-v1.3.0',SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./premiere.json","./vault.css","./vault.css?v=1.3.0","./vault.css?v=1.2.0","./vault-core.js","./vault-core.js?v=1.3.0","./vault-core.js?v=1.2.0","./cinema.js","./cinema.js?v=1.3.0","./cinema.js?v=1.2.0","./infinity.js","./infinity.js?v=1.3.0","./infinity.js?v=1.2.0","./vault.js","./vault.js?v=1.3.0","./vault.js?v=1.2.0","./appearance.js","./appearance.js?v=1.3.0"];
 const revoked=new Set(),streams=new Map();
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('proximus-obsidian-shell-')&&k!==CACHE).map(k=>caches.delete(k))))])));
