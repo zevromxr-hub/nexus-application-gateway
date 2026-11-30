@@ -1,8 +1,9 @@
 {
-  "version": "2.2.0",
+  "version": "3.0.0",
   "name": "OBSIDIAN VAULT",
   "release_date": "2026-11-30",
   "features": [
+    "Sovereign Cinema Rooms, independent background and atmosphere, Motion Gallery with sequential previews, layered atmospheric effects, Theater Ultra scene navigation and sleep timer, temporary queues, picture presets, separate identities and saved appearance profiles.",
     "Bulk encrypted metadata director, interrupted import source validation and non-destructive restart, adjustable hover delay and persistent manual previews, artwork-first gallery.",
     "Read-only complete-library encrypted integrity scan and same-size content fingerprint duplicate detection with cancellation.",
     "Cinema Engine picture controls, A–B loops, on-demand timeline frames, focus mode; favorite showcase, larger covers, four ambient effects and theme presets.",
@@ -27,5 +28,5 @@
     "PWA shell, quota estimates and auto-lock",
     "Sequential automatic 960×540 cover capture on compatible imports; atomic item and chunk deletion"
   ],
-  "codename": "OBSIDIAN APEX"
+  "codename": "OBSIDIAN SOVEREIGN"
 }
