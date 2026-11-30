@@ -1,8 +1,9 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "name": "OBSIDIAN VAULT",
   "release_date": "2026-11-30",
   "features": [
+    "Explicit locked emblem image copy with consent, locked artwork status and preview, corrected release asset versions, adjustable snow on both screens with bounded canvas resolution and frame rate, battery saver, lazy async thumbnail decoding and longer hover delay.",
     "Separate locked and unlocked custom circular emblem artwork, private encrypted image or video reference, independent entrance image/video, muted hover/tap badge previews, featured catalog/recent rail, immersive wall, quick watch filters, accent colors and theater playback diagnostics.",
     "Encrypted playback moments, watch states, shuffle, library runtime insights, clean gallery, optional artwork hiding, background pause and direct appearance controls.",
     "Appearance Studio, full-page video backgrounds, independent encrypted video covers, local non-secret entrance artwork, 96-item pages and cinematic layouts.",
@@ -19,5 +20,5 @@
     "PWA shell, quota estimates and auto-lock",
     "Sequential automatic 960×540 cover capture on compatible imports; atomic item and chunk deletion"
   ],
-  "codename": "SOVEREIGN CINEMA"
+  "codename": "WINTER CINEMA"
 }

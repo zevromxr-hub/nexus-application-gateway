@@ -25,3 +25,6 @@ Appearance Studio supports encrypted home backgrounds and independent cover clip
 
 ## v1.5 Sovereign Cinema
 Custom hero emblem is separate from background and card covers. Private images live in encrypted preferences; private videos are encrypted media references. Locked images/videos use the existing unencrypted entrance-art store and are excluded from backups. Only use non-sensitive clips. Emblem preview is muted and bounded, suspending background playback. Featured catalog, recent rail, quick filters, wall focus and accent choices. Theater shows available resolution and browser-reported dropped frames, not a benchmark. Current preferences are not automatically restored from backup; reselect emblem after restore. No DB migration. Device testing pending.
+
+## v1.5.1 Winter Cinema
+Locked emblem artwork is separate and deliberately unencrypted. Copy current image requires explicit consent; video posters copy as still images, not video bytes. Upload locked video separately. Snow and motion budget are nonsensitive local preferences shared across access states, default soft. Canvas limited to approximately one million pixels, 15/24 fps, 10–44 flakes; suspended during playback, previews, imports, dialogs, hidden tabs and reduced motion. Eco disables automatic previews and snow. No database or encryption migration. Browser/device tests pending.
