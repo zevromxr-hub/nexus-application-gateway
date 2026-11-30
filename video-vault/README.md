@@ -28,3 +28,8 @@ Custom hero emblem is separate from background and card covers. Private images l
 
 ## v1.5.1 Winter Cinema
 Locked emblem artwork is separate and deliberately unencrypted. Copy current image requires explicit consent; video posters copy as still images, not video bytes. Upload locked video separately. Snow and motion budget are nonsensitive local preferences shared across access states, default soft. Canvas limited to approximately one million pixels, 15/24 fps, 10–44 flakes; suspended during playback, previews, imports, dialogs, hidden tabs and reduced motion. Eco disables automatic previews and snow. No database or encryption migration. Browser/device tests pending.
+
+## v1.6 Eclipse
+Entrance Director previews only public-safe local entrance media while vault remains unlocked, with separate desktop/phone layout and single shared video. It is an illustrative entrance layout, not a real lock. Lock closes preview and clears media. Locked-only fit, darkness, brightness, duration and hover preference stored locally outside encrypted metadata; manual previews do not stop merely on pointer leave. Actual lock remains separate. Existing encrypted database unchanged. Browser validation pending.
+
+Snow rendering uses paced frame scheduling instead of checking every display refresh. The preview window suspends snowfall and main background playback to keep resource use low; snowfall remains on actual locked/unlocked screens.

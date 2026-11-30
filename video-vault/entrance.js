@@ -1,0 +1,4 @@
+/* Non-secret entrance preferences and source selection. No access to vault keys or private rows. */
+(function(g){'use strict';function normalize(x={}){x=x||{};return {fit:x.fit==='contain'?'contain':'cover',shade:Math.max(15,Math.min(90,Number(x.shade)||55)),brightness:Math.max(35,Math.min(125,Number(x.brightness)||100)),duration:[5,10,20].includes(Number(x.duration))?Number(x.duration):10,hover:x.hover!=='off'?'on':'off'}}
+function source(slot,assets,urls,developer){if(!['background','emblem','cover1','cover2','cover3'].includes(slot))return {poster:'',video:''};const a=assets[slot],u=urls[slot]||'',image=a?.file?.type?.startsWith('image/');return {poster:typeof a?.poster==='string'&&a.poster.startsWith('data:image/jpeg;base64,')?a.poster:image?u:'',video:a?.file&&!image?u:slot==='background'?developer||'':''}}
+g.ObsidianEntrance={normalize,source}})(globalThis);

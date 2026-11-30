@@ -1,8 +1,9 @@
 {
-  "version": "1.5.1",
+  "version": "1.6.0",
   "name": "OBSIDIAN VAULT",
   "release_date": "2026-11-30",
   "features": [
+    "Live locked entrance preview with desktop/phone layout, individual background/emblem/cover playback, persistent locked-only fit, shade, brightness and preview duration, improved tap preview ownership and automatic motion suspension.",
     "Explicit locked emblem image copy with consent, locked artwork status and preview, corrected release asset versions, adjustable snow on both screens with bounded canvas resolution and frame rate, battery saver, lazy async thumbnail decoding and longer hover delay.",
     "Separate locked and unlocked custom circular emblem artwork, private encrypted image or video reference, independent entrance image/video, muted hover/tap badge previews, featured catalog/recent rail, immersive wall, quick watch filters, accent colors and theater playback diagnostics.",
     "Encrypted playback moments, watch states, shuffle, library runtime insights, clean gallery, optional artwork hiding, background pause and direct appearance controls.",
@@ -20,5 +21,5 @@
     "PWA shell, quota estimates and auto-lock",
     "Sequential automatic 960×540 cover capture on compatible imports; atomic item and chunk deletion"
   ],
-  "codename": "WINTER CINEMA"
+  "codename": "OBSIDIAN ECLIPSE"
 }
