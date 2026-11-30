@@ -1,0 +1,18 @@
+{
+  "name": "PROXIMUS | OBSIDIAN VAULT",
+  "short_name": "OBSIDIAN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0912",
+  "theme_color": "#100d1d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

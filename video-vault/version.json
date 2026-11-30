@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "name": "OBSIDIAN VAULT",
+  "release_date": "2026-11-29",
+  "features": [
+    "AES-256-GCM local encryption",
+    "2 MiB chunk import and byte-range streaming",
+    "Catalogs, favorites, search, sorting, resume, large covers",
+    "Hover/tap previews and encrypted frame covers",
+    "Developer and private premiere configuration",
+    "HTTPS bookmarks and compatible direct playback",
+    "PWA shell, quota estimates and auto-lock",
+    "Sequential automatic 960×540 cover capture on compatible imports; atomic item and chunk deletion"
+  ]
+}
