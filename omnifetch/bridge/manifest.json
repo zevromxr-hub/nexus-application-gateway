@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "PROXIMUS OMNIFETCH Bridge",
+  "version": "1.0.0",
+  "description": "Discover and save authorized media exposed by the active tab.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
