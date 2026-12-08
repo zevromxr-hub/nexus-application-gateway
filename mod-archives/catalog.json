@@ -5,6 +5,69 @@
   "target": "Offline solo SPT 4.1.6",
   "releases": [
     {
+      "name": "Sentinel Genesis",
+      "version": "0.1.0",
+      "category": "Powers",
+      "description": "Deploy an original, four-rotor autonomous escort drone with smooth shoulder formations, position hold, obstacle-aware flight and optional Guardian damage interception. Built as an isolated offline client module with a compact energy display and animated mechanical components.",
+      "status": "Pilot release",
+      "requires": "",
+      "component": "Client",
+      "compatibility": "Standalone for the audited offline solo SPT 4.1.6 / EFT 1.3.5.0.48914 build. No AI slots, native bot allocations, save-item registration, raid time, or movement changes. Guardian uses the remaining local damage after Aegis and Divinity; test each separately first. No Fika or live EFT.",
+      "tutorial": [
+        "Close SPT; install the ZIP using INSTALL.cmd; start an offline raid. Ctrl+Alt+N deploys or recalls Sentinel.",
+        "Ctrl+Alt+, cycles right/left/front; front formation faces the player for inspection. Ctrl+Alt+. holds position or resumes following.",
+        "Ctrl+Alt+M enables Guardian: default 600 energy, absorbs 85% of eligible remaining local bullet/sniper/blunt health damage within 7 m and clear path; recharges after 4 seconds. Starts passive.",
+        "Configure hotkeys, modifier requirement, flight speed, energy and HUD through F12 if ConfigurationManager is installed, or edit BepInEx/config/com.zevro.proximus.sentinel.cfg with the game closed."
+      ],
+      "troubleshooting": "If deployment is blocked, move away from walls and retry; the drone stops if no clear route exists and recalls when 24 m away. Check BepInEx/LogOutput.log for SENTINEL READY, DEPLOYED, FIRST INTERCEPT and RAID END. This is the initial pilot: the original mesh and archive were validated; local compilation and raid testing are pending.",
+      "commands": [
+        "INSTALL.cmd",
+        "DISABLE.cmd"
+      ],
+      "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
+      "installer": "INSTALL.cmd",
+      "rollback": "Close SPT. Run DISABLE.cmd to archive only the Sentinel DLL, or restore the prior Sentinel backup from C:/SPT/Proximus. No custom save items to remove.",
+      "note": "One complete source-built pilot ZIP; includes custom embedded drone mesh and original model generation source. Local installer only deploys after a successful build.",
+      "filename": "PROXIMUS-SENTINEL-v0.1.0-GENESIS.zip",
+      "bytes": 471666,
+      "sha256": "a76960684175adc6b1cc886e95a8982ed7202c3fef49b6e1ae37a0ba8a38ca85",
+      "history": [],
+      "changes": [
+        "Original ceramic and titanium four-rotor model",
+        "Animated propulsion and Guardian status lights",
+        "Configurable follow, hold and alternate formations",
+        "Obstacle checks and safe range recall",
+        "Optional local Guardian energy interception"
+      ],
+      "new": true,
+      "files": [
+        "BepInEx/plugins/Proximus.Sentinel.dll",
+        "BepInEx/config/com.zevro.proximus.sentinel.cfg (generated on launch)"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "sentinel",
+        "drone",
+        "guardian",
+        "escort",
+        "companion",
+        "genesis",
+        "rotor",
+        "follow",
+        "hold"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
+        "Download the single Genesis ZIP and extract it outside your SPT directory. Open START-HERE.txt.",
+        "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
+        "Wait for SENTINEL 0.1.0 GENESIS installed. Restart SPT and deploy in an open area."
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/sentinel-genesis.webp",
+      "artKind": "model",
+      "artCaption": "Studio render of the actual original Sentinel mesh included in Genesis. In-game lighting and materials may differ."
+    },
+    {
       "name": "Spectral Velocity",
       "version": "0.5.0",
       "category": "Powers",
