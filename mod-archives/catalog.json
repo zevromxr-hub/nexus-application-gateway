@@ -6,38 +6,47 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "Powers",
-      "description": "Deploy an original, four-rotor autonomous escort drone with smooth shoulder formations, position hold, obstacle-aware flight and optional Guardian damage interception. Built as an isolated offline client module with a compact energy display and animated mechanical components.",
-      "status": "Pilot release",
+      "description": "COMBAT ASCENSION upgrades Sentinel Genesis into a powerful autonomous escort with twin rotating ion cannons, three selectable hostile-AI engagement modes, energy pulses and hit/kill telemetry. The creator-tested follow and recall foundation is retained; combat is opt-in and designed for elite enemies.",
+      "status": "Creator-tested flight / new combat",
       "requires": "",
       "component": "Client",
-      "compatibility": "Standalone for the audited offline solo SPT 4.1.6 / EFT 1.3.5.0.48914 build. No AI slots, native bot allocations, save-item registration, raid time, or movement changes. Guardian uses the remaining local damage after Aegis and Divinity; test each separately first. No Fika or live EFT.",
+      "compatibility": "Standalone client for audited offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No bot slots, bot profile changes, save items, movement changes or raid timer modifications. Uses native health damage and requires native hostile relation and clear line of sight. Guardian remains independent; isolate Aegis and Divinity for defensive tests. No Fika or live EFT.",
       "tutorial": [
-        "Close SPT; install the ZIP using INSTALL.cmd; start an offline raid. Ctrl+Alt+N deploys or recalls Sentinel.",
-        "Ctrl+Alt+, cycles right/left/front; front formation faces the player for inspection. Ctrl+Alt+. holds position or resumes following.",
-        "Ctrl+Alt+M enables Guardian: default 600 energy, absorbs 85% of eligible remaining local bullet/sniper/blunt health damage within 7 m and clear path; recharges after 4 seconds. Starts passive.",
-        "Configure hotkeys, modifier requirement, flight speed, energy and HUD through F12 if ConfigurationManager is installed, or edit BepInEx/config/com.zevro.proximus.sentinel.cfg with the game closed."
+        "Ctrl+Alt+N deploys or recalls; start in an open area. Ctrl+Alt+, cycles right/left/front; Ctrl+Alt+. toggles position hold.",
+        "Ctrl+Alt+PageUp cycles Passive, Interceptor (retaliates against a recent incoming hostile attacker), Assault (nearest visible hostile AI), Overlord (up to four visible hostile AI with 1.5× damage each, minimum 2.5 seconds between salvos).",
+        "Ctrl+Alt+M independently enables Guardian energy interception. The 600 energy default absorbs 85% of eligible remaining incoming damage within 7 m and clear path.",
+        "F12 > 05 | Combat: Range defaults to 80 m (10–150); PulseDamage defaults to 450 (10–1500), PulseInterval to .65 seconds (.30–5). Actual damage depends on native health and resistance mods. Test regular AI before Juggernauts.",
+        "F12 or closed-game BepInEx/config/com.zevro.proximus.sentinel.cfg customizes binds, modifier requirement, flight speed, combat and energy. Recall cancels combat. Every new deployment starts passive."
       ],
-      "troubleshooting": "If deployment is blocked, move away from walls and retry; the drone stops if no clear route exists and recalls when 24 m away. Check BepInEx/LogOutput.log for SENTINEL READY, DEPLOYED, FIRST INTERCEPT and RAID END. This is the initial pilot: the original mesh and archive were validated; local compilation and raid testing are pending.",
+      "troubleshooting": "Start in an open area. Ctrl+Alt+PgUp twice selects Assault; test against a regular hostile first. If SCANNING persists, native hostility or sight may be unresolved. If DAMAGE RESISTED, adjust PulseDamage. Check BepInEx/LogOutput.log for COMBAT CONTRACT READY, FIRST COMBAT HIT, COMBAT ELIMINATION and COMBAT ERROR. Follow/recall were creator-tested; new combat requires local compile and raid acceptance.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd"
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Close SPT. Run DISABLE.cmd to archive only the Sentinel DLL, or restore the prior Sentinel backup from C:/SPT/Proximus. No custom save items to remove.",
-      "note": "One complete source-built pilot ZIP; includes custom embedded drone mesh and original model generation source. Local installer only deploys after a successful build.",
-      "filename": "PROXIMUS-SENTINEL-v0.1.0-GENESIS.zip",
-      "bytes": 471666,
-      "sha256": "a76960684175adc6b1cc886e95a8982ed7202c3fef49b6e1ae37a0ba8a38ca85",
-      "history": [],
+      "rollback": "Close SPT. Reinstall the archived Genesis ZIP, restore a prior Sentinel backup from C:/SPT/Proximus, or run DISABLE.cmd to archive only Sentinel. No custom save items.",
+      "note": "One complete ZIP replaces the previous Sentinel DLL only; Genesis is retained under previous releases. No separate foundation to install.",
+      "filename": "PROXIMUS-SENTINEL-v0.2.0-COMBAT-ASCENSION.zip",
+      "bytes": 556550,
+      "sha256": "65971dea6aa5933cef9dc13122ea8e81def3c78736501e4aaea38b873e8496a9",
+      "history": [
+        {
+          "version": "0.1.0",
+          "filename": "PROXIMUS-SENTINEL-v0.1.0-GENESIS.zip",
+          "bytes": 471666,
+          "sha256": "a76960684175adc6b1cc886e95a8982ed7202c3fef49b6e1ae37a0ba8a38ca85"
+        }
+      ],
       "changes": [
-        "Original ceramic and titanium four-rotor model",
-        "Animated propulsion and Guardian status lights",
-        "Configurable follow, hold and alternate formations",
-        "Obstacle checks and safe range recall",
-        "Optional local Guardian energy interception"
+        "Retained creator-tested follow and recall foundation",
+        "Twin animated ion cannon mounts and energy pulse effects",
+        "Interceptor, Assault and Overlord combat modes",
+        "Native hostile-only targeting; line-of-sight revalidation",
+        "Configurable 450 default damage, up to 1500; bounded engagement",
+        "Hit and kill HUD telemetry; independent Guardian"
       ],
       "new": true,
       "files": [
@@ -54,18 +63,24 @@
         "genesis",
         "rotor",
         "follow",
-        "hold"
+        "hold",
+        "combat ascension",
+        "assault",
+        "interceptor",
+        "overlord",
+        "juggernaut",
+        "ion cannon"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Genesis ZIP and extract it outside your SPT directory. Open START-HERE.txt.",
+        "Download the single Combat Ascension ZIP and extract outside the SPT directory. Open START-HERE.txt; no Genesis prerequisite.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.1.0 GENESIS installed. Restart SPT and deploy in an open area."
+        "Wait for SENTINEL 0.2.0 COMBAT ASCENSION installed. Restart SPT and deploy in open terrain; test Assault on ordinary hostile AI before fighting a boss."
       ],
       "releaseStatus": "up-to-date",
-      "art": "art/sentinel-genesis.webp",
+      "art": "art/sentinel-combat.webp",
       "artKind": "model",
-      "artCaption": "Studio render of the actual original Sentinel mesh included in Genesis. In-game lighting and materials may differ."
+      "artCaption": "Studio render of the actual original Combat Ascension mesh with twin ion cannons. In-game lighting and materials may differ."
     },
     {
       "name": "Spectral Velocity",
