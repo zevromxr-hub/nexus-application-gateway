@@ -78,7 +78,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-01.webp",
+      "artKind": "concept",
+      "artCaption": "Plasma wake and accelerated movement in a cinematic concept scene."
     },
     {
       "name": "Godslayer Arsenal",
@@ -148,7 +152,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-02.webp",
+      "artKind": "concept",
+      "artCaption": "The black-and-gold Divine Judgment blade with its celestial energy signature."
     },
     {
       "name": "Ascendant Aegis",
@@ -205,7 +213,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-03.webp",
+      "artKind": "concept",
+      "artCaption": "An energy barrier surrounding its operator, illustrating the shield visual."
     },
     {
       "name": "Vision Omega",
@@ -271,7 +283,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-04.webp",
+      "artKind": "concept",
+      "artCaption": "Tactical visual intelligence with a skeletal overlay concept."
     },
     {
       "name": "Quest Command",
@@ -330,7 +346,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-05.webp",
+      "artKind": "concept",
+      "artCaption": "A marked objective and map-based quest navigation concept."
     },
     {
       "name": "Medical Ascension",
@@ -373,7 +393,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-06.webp",
+      "artKind": "concept",
+      "artCaption": "A golden serum injector representing full-body restoration."
     },
     {
       "name": "Eternal Sustenance",
@@ -416,7 +440,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-07.webp",
+      "artKind": "concept",
+      "artCaption": "A reusable flask representing energy and hydration recovery."
     },
     {
       "name": "Divinity",
@@ -458,7 +486,13 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-08.webp",
+      "artKind": "concept",
+      "artCaption": "A celestial golden injector representing the Apotheosis transformation.",
+      "originalArt": "art/original-08.webp",
+      "originalCaption": "Original Divinity inventory artwork from the latest available package."
     },
     {
       "name": "Eternity",
@@ -505,7 +539,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-09.webp",
+      "artKind": "concept",
+      "artCaption": "A secluded private sanctuary with media displays and armory space."
     },
     {
       "name": "Dominion Broadcast",
@@ -549,7 +587,13 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-10.webp",
+      "artKind": "concept",
+      "artCaption": "A monumental digital broadcast surface in a tactical environment.",
+      "originalArt": "art/original-10.webp",
+      "originalCaption": "Original Dominion Broadcast demonstration artwork."
     },
     {
       "name": "Native Gallery",
@@ -594,7 +638,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-11.webp",
+      "artKind": "concept",
+      "artCaption": "Personal photography displayed in the game environment."
     },
     {
       "name": "Sound Forge",
@@ -638,7 +686,11 @@
         "Run the included DISABLE.cmd first when upgrading this module.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-12.webp",
+      "artKind": "concept",
+      "artCaption": "A personal soundtrack studio and menu audio concept."
     },
     {
       "name": "Raid Theatre",
@@ -682,7 +734,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-13.webp",
+      "artKind": "concept",
+      "artCaption": "A cinematic replay workstation representing recorded raid review."
     },
     {
       "name": "Relic Foundry — foundation",
@@ -725,7 +781,13 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-14.webp",
+      "artKind": "concept",
+      "artCaption": "A crystalline collectible representing the Living Relic foundation.",
+      "originalArt": "art/original-14.webp",
+      "originalCaption": "Original Living Relic starter artwork from the mod package."
     },
     {
       "name": "Relic Foundry — visual update",
@@ -770,7 +832,13 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-15.webp",
+      "artKind": "concept",
+      "artCaption": "A living collectible card framed in radiant gold.",
+      "originalArt": "art/original-15.webp",
+      "originalCaption": "Original Living Relic artwork supplied with the visual update."
     },
     {
       "name": "Extinction Protocol",
@@ -814,7 +882,11 @@
         "Run the included DISABLE.cmd first when upgrading this module.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-16.webp",
+      "artKind": "concept",
+      "artCaption": "Concept of the heavily armored Dreadnought encounter."
     },
     {
       "name": "AI Reserve",
@@ -858,7 +930,11 @@
         "Run the included DISABLE.cmd first when upgrading this module.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-17.webp",
+      "artKind": "concept",
+      "artCaption": "An illustration of reserve capacity for infected encounters."
     },
     {
       "name": "Forbidden Relics",
@@ -900,7 +976,13 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-18.webp",
+      "artKind": "concept",
+      "artCaption": "An impression of the forbidden relic and its guardians.",
+      "originalArt": "art/original-18.webp",
+      "originalCaption": "Original Forbidden Relics poster artwork from the package."
     },
     {
       "name": "Monument Guard",
@@ -946,7 +1028,11 @@
         "Fresh setup: install Forbidden Relics; set GuardsEnabled=false in stronghold.json if present. Extract and install the seven numbered foundation steps in order, then install this release.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-19.webp",
+      "artKind": "concept",
+      "artCaption": "An elite guard detail defending a monument."
     },
     {
       "name": "Warden Kit Deployment",
@@ -991,7 +1077,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-20.webp",
+      "artKind": "concept",
+      "artCaption": "An armory of equipment for the Warden formation."
     },
     {
       "name": "Legendary Archives",
@@ -1034,7 +1124,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-21.webp",
+      "artKind": "concept",
+      "artCaption": "A treasure vault inspired by the collection of legendary loot."
     },
     {
       "name": "Vision Atelier / Keystone",
@@ -1080,7 +1174,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-22.webp",
+      "artKind": "concept",
+      "artCaption": "A visual concept of the premium tactical interface."
     },
     {
       "name": "Keystone Catalog Repair",
@@ -1123,7 +1221,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run REPAIR-CATALOG.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for CATALOG REPAIRED. The utility exports the local key catalog to the configuration path below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-23.webp",
+      "artKind": "concept",
+      "artCaption": "Key and door catalog discovery illustrated through a blueprint."
     },
     {
       "name": "Phantom Stability",
@@ -1166,7 +1268,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-24.webp",
+      "artKind": "concept",
+      "artCaption": "An engineering concept for weapon stability in solo raids."
     },
     {
       "name": "Phantom Horizon",
@@ -1211,7 +1317,11 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-25.webp",
+      "artKind": "concept",
+      "artCaption": "A long-distance optics concept in a mountainous setting."
     },
     {
       "name": "Warden Kit Forge",
@@ -1254,10 +1364,14 @@
         "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
         "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
         "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
-      ]
+      ],
+      "releaseStatus": "up-to-date",
+      "art": "art/module-26.webp",
+      "artKind": "concept",
+      "artCaption": "A Warden outfitting station with tactical armor and equipment."
     }
   ],
-  "edition": "Ascension / Oracle",
+  "edition": "Frostbound / Collection 005",
   "dependencyCatalog": [
     {
       "id": "vision",
@@ -1288,5 +1402,6 @@
       "name": "Dominion / Phantom equipment stack",
       "description": "Requires the matching creator weapon and ammunition templates. Obtain the exact Dominion/Ascendancy equipment release from ZevRo before installing Horizon; retain the existing equipment installation."
     }
-  ]
+  ],
+  "releaseStatusPolicy": "Manually maintained by ZevRo. Up to date means the archive-listed build is the current designated release for that entry. It is not an automatic version or compatibility check."
 }

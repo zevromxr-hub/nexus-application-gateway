@@ -165,3 +165,43 @@ html{scroll-padding-top:90px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .manual-tabs{margin:0;flex-wrap:nowrap;align-self:stretch;max-width:none;min-height:0}
 @media(max-width:700px){.manual-tabs{align-items:center}}
+
+/* FROSTBOUND / 005 — art-led editorial identity */
+:root{--bg:#080d15;--gold:#e9c68d;--text:#f3f5f8;--muted:#b8c5d1;--line:#30404e;--cyan:#b2dce8}
+body{background:#080d15;font-family:Inter,Segoe UI,system-ui,sans-serif}
+header{background:#0a1018f4;border-bottom:1px solid #ffffff12;backdrop-filter:blur(18px)}
+nav{gap:14px}nav .brand{font-weight:850}nav button{font-size:12px}nav>a:not(.brand){font-size:11px}
+#snowfield{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;opacity:.76}
+#snowfield[hidden]{display:none}.snow-toggle{border-color:#526471;color:#bed9e7;white-space:nowrap}
+.hero{border:1px solid #ffffff22;border-radius:17px;min-height:600px;padding:75px 48px 35px;box-shadow:0 16px 60px #0005}
+.hero-art{background:linear-gradient(90deg,#080e18f7 2%,#080e18dc 27%,#080e1867 60%,#080e1829 85%),linear-gradient(0deg,#080e18c9,transparent 45%),url(art/hero.webp) center/cover}
+.hero:after,.spotlight:after{inset:12px;border-color:#ffffff11;border-radius:9px}
+.hero .kicker,.kicker{letter-spacing:.15em}.hero h1{font-weight:850;letter-spacing:-.07em}.hero-label{color:#d3dce5}
+.stamp{border:1px solid #a9c4d331;border-radius:12px;background:linear-gradient(145deg,#12212bdc,#0b111be8);box-shadow:0 8px 35px #0004}
+.stamp-status{margin-top:11px;color:#8ce6b2;font-size:12px;font-weight:650}
+.creator-note{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:34px 0;padding:26px 30px;border:1px solid #ffffff16;border-radius:12px;background:linear-gradient(110deg,#14212b,#0e1720)}
+.creator-note h2{font-size:clamp(24px,3vw,36px);margin:8px 0 6px;letter-spacing:-.04em}.creator-note p{margin:0;color:var(--muted);max-width:690px}
+.creator-signature{min-width:204px;padding-left:24px;border-left:1px solid #ffffff1f;text-align:right}.creator-signature strong{display:block;font-size:40px;font-weight:850;letter-spacing:-.08em;line-height:1.15}.creator-signature strong span{color:var(--gold)}.creator-signature span,.creator-signature small{font-size:9px;letter-spacing:.12em;color:var(--gold)}
+.spotlight{border-radius:14px;border-color:#ffffff22;min-height:340px;box-shadow:0 12px 35px #0004}.feature-art{background:linear-gradient(90deg,#080e18fc 0%,#080e18ed 40%,#080e1830 75%),url(art/module-01.webp) right center/auto 120% no-repeat}
+.release-tile{border-radius:10px;min-height:190px;border-color:#ffffff23}.release-tile .release-status{margin-top:9px;font-size:9px;padding:4px 7px}
+.release-status{display:inline-flex;align-items:center;gap:5px;font:650 11px/1.1 Segoe UI,system-ui,sans-serif;white-space:nowrap;border-radius:100px;padding:6px 9px;border:1px solid #657680;color:#d1dce5;background:#1c2934}
+.release-status.up-to-date{color:#a1f4c5;background:#133b2d;border-color:#34875e;box-shadow:0 0 12px #4dd88a12}
+.release-status.update-available{color:#ffdc94;background:#45341d;border-color:#907144}.release-status.archived{color:#c3c9d0;background:#30363d}.release-status.review{color:#ffd1a0;background:#463020}
+.status-legend{font-size:12px;color:#9fb0be;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 20px}.status-legend>span:last-child{color:#8395a6}
+.grid{gap:22px}.mod{border-radius:13px;border-color:#ffffff1b;background:linear-gradient(145deg,#16212c,#0e1720);box-shadow:0 10px 25px #0003;overflow:hidden}.mod:hover{border-color:#9dc2d16b;transform:translateY(-2px)}
+.thumb{aspect-ratio:16/9;border-bottom:1px solid #ffffff12;background-image:linear-gradient(0deg,#070e18b0,transparent 65%),var(--art);padding:17px}.thumb:after{background:linear-gradient(0deg,#070d16e0,transparent 55%)}
+.thumb-mark{font-size:clamp(23px,2.2vw,33px);font-weight:790;max-width:78%;letter-spacing:-.035em;text-transform:none}.cover-index{color:#e1e9ef;text-shadow:0 1px 4px #000;background:#07101ac7;padding:5px 7px;border-radius:4px;top:12px;left:12px}.cover-version{color:#d5e8ee}.new-flag{background:#dfc08a;color:#1e1608;border-radius:5px}
+.mod-body{padding:20px 19px 18px}.mod h3{font-size:23px;font-weight:750;letter-spacing:-.035em}.mod .desc{color:#becbd6}.meta{gap:6px}.tag{border-color:#ffffff21;background:#0b121a99;color:#bfccd8}.tested{color:#9ed8bb}.experimental{color:#edcb99}
+button,.button{border-radius:8px}.primary{background:linear-gradient(110deg,#f0d6a4,#d2ad72);box-shadow:none;color:#171208}.primary:hover{background:#f2dba6}.toolbar,.guide article,.notice,.dependency-card,.directory-entry{border-radius:10px;border-color:#ffffff1d;background:#111c27}.notice{border-left:2px solid var(--gold)}
+.category-chip[aria-pressed=true]{background:#d7e5ed;color:#0d1822;border-color:#d7e5ed}
+#manual,#oracle,#studio{border:1px solid #788e9c6b;border-radius:18px;background:#0e1721;box-shadow:0 26px 100px #000c}
+.manual-hero{min-height:210px;background:linear-gradient(90deg,#0b131ef7 0%,#0b131edb 48%,#0b131e4a 87%),var(--art,url(assets/hero.svg)) right center/cover;border-color:#ffffff20}.manual-hero-copy{max-width:800px}.manual-tabs{background:#101b25;border-color:#ffffff14}.manual-tabs button{border-radius:8px}.manual-tabs button[aria-current=true]{background:#22343e;color:#f1d4a2;border-color:#c3a57460}.manual-panel{background:#0d1620}
+.module-preview{margin:0;border:1px solid #ffffff22;overflow:hidden;border-radius:10px;background:#0b111a}.module-preview img{display:block;width:100%;max-height:320px;object-fit:contain;background:#070d15}.module-preview figcaption{padding:12px 15px;background:#16222d}.module-preview figcaption p{margin:4px 0 0;font-size:13px;color:#bfccd7}.preview-type{font-size:9px;letter-spacing:.15em;font-weight:700;color:#e5c489}
+.manual-section{border-color:#ffffff12}.manual-footer{background:#131e28}.support-hero{border-radius:14px;background:linear-gradient(90deg,#111e2bf9,#111e2bd9 54%,#111e2b26),url(art/oracle.webp) right center/cover;border:1px solid #ffffff29}.oracle-mark{width:160px;min-height:140px;border:none;background:transparent;box-shadow:none}
+.oracle-icon,.oracle-avatar{background:url(art/oracle.webp) center/cover;border:1px solid #c2aa7f80;border-radius:12px;width:56px;height:56px;flex-shrink:0;box-shadow:0 5px 24px #0005}
+#oracle-float{background:linear-gradient(125deg,#182b37,#0e1722);border:1px solid #e0c48b80;border-radius:14px;padding:8px 13px;color:#f0dbb5}#oracle-float .oracle-avatar{width:43px;height:43px}
+.oracle-header{background:linear-gradient(100deg,#1c2e39,#111923);border-color:#ffffff1b}.oracle-header .kicker{color:#dfc48e}.oracle-header h2{letter-spacing:.07em}.oracle-identity{display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:.13em;color:#a3e2cb;margin:0 0 12px}.oracle-identity button{font-size:11px;padding:5px 8px;color:#bfcfd9}.oracle-identity .signal-dot{margin-right:7px}.oracle-suggestions button{background:#1a2934;border-color:#ffffff20;border-radius:7px;color:#d6e2eb}.chat-message{background:#17242f;border-color:#ffffff15;border-radius:13px}.chat-message.user{background:#263a42;border-color:#ffffff21}.chat-message .kicker{color:#e3c793}.oracle-release{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #ffffff13}.oracle-release button{margin-left:auto}
+@media(max-width:920px){.hero{min-height:520px;padding:48px 30px 24px}.creator-note{padding:22px}.creator-signature{min-width:150px}.release-tile{min-height:170px}}
+@media(max-width:720px){.hero{min-height:unset;padding:36px 19px 22px}.hero-art{background:linear-gradient(90deg,#090f19e8,#090f1966),linear-gradient(0deg,#080e18c9,transparent 45%),url(art/hero.webp) center/cover}.creator-note{align-items:start;flex-direction:column;gap:14px;margin:22px 0}.creator-signature{border-left:0;border-top:1px solid #ffffff1f;padding:12px 0 0;text-align:left}.creator-signature strong{font-size:30px}.spotlight{min-height:320px;padding:25px 20px}.feature-art{background:linear-gradient(90deg,#080e18ee,#080e1899),url(art/module-01.webp) center/cover}.manual-hero{min-height:unset}.manual-hero-copy{padding:20px 40px 18px 16px}.module-preview img{max-height:220px}.oracle-icon{width:42px;height:42px}.status-legend{gap:6px}.directory-entry summary .release-status{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#snowfield{display:none}button:hover,.button:hover,.mod:hover{transform:none}}
+.module-preview+.module-preview{margin-top:16px}
