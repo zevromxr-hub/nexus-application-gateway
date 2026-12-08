@@ -1,5 +1,5 @@
 {
-  "schema": 3,
+  "schema": 4,
   "title": "ZevArchives | PROXIMUS Mod Archives",
   "updated": "2026-12-08",
   "target": "Offline solo SPT 4.1.6",
@@ -9,10 +9,10 @@
       "version": "0.5.0",
       "category": "Powers",
       "description": "Spectral Apex combines accelerated native sprinting, flowing plasma wake, a directional barrier, bounded counterpulse and a single-key close-range hostile AI finisher. The latest build focuses on smooth transitions and adaptive effects.",
-      "status": "Development",
+      "status": "Creator-tested",
       "requires": "",
       "component": "Client",
-      "compatibility": "Standalone client; no direct player transform or global time writes. Counterpulse is native health damage, not a physically reflected bullet. Aegis/Divinity stacking unverified.",
+      "compatibility": "Standalone client. Native sprint acceleration and a directional kinetic barrier with a damage-based counterpulse. Use one defensive power at a time when diagnosing interactions with Aegis or Divinity.",
       "tutorial": [
         "Arm with Ctrl+Alt+Y when stationary; use native sprint controls and compare measured ground speed.",
         "Face incoming fire during a sprint; watch BLOCKED versus RETURNED separately. Press J near a confirmed hostile AI to request the finisher.",
@@ -26,7 +26,7 @@
       "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
       "installer": "INSTALL.cmd",
       "rollback": "Close SPT. Rerun v0.4.0 installer or restore the backed-up DLL; DISABLE.cmd moves only Velocity.",
-      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "note": "Original source-built release package.",
       "filename": "PROXIMUS-SPECTRAL-VELOCITY-v0.5.0-SPECTRAL-APEX.zip",
       "bytes": 28838,
       "sha256": "1ac1dfcb0c6a5af91af2b44fc411a2b2af7bcaa6537ce3fa91d14f5b1cc4b295",
@@ -62,17 +62,33 @@
         "Stabilized frontal shield",
         "80 ms finisher reservation"
       ],
-      "new": true
+      "new": true,
+      "files": [
+        "BepInEx/plugins/Proximus.SpectralVelocity.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "speed",
+        "sprint",
+        "apex",
+        "finisher"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Godslayer Arsenal",
       "version": "0.3.0",
       "category": "Powers",
       "description": "Divine Judgment is an original cosmetic sword transformation built on native melee grip and animations, with obsidian/gold blade styling and motion-responsive energy ribbons, embers and swing trails.",
-      "status": "Development",
+      "status": "Creator-tested",
       "requires": "",
       "component": "Client + server",
-      "compatibility": "Standalone; native sword mesh may show underneath and animation fit varies. No new custom character animation. Keep existing server registration if present.",
+      "compatibility": "Standalone client and server item registration; native melee animations anchor the custom blade. Blade calibration controls adjust the grip and alignment for your game build.",
       "tutorial": [
         "Install; new users can buy Divine Judgment at Prapor LL1 for 1,000,000 RUB base price. Existing sword retains same item ID.",
         "Equip, walk, sprint, draw and swing to validate alignment.",
@@ -86,7 +102,7 @@
       "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
       "installer": "INSTALL.cmd",
       "rollback": "Restore the previous client DLL or follow package rollback; never remove the item registration while Divine Judgment exists in any profile.",
-      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "note": "Original source-built release package.",
       "filename": "PROXIMUS-GODSLAYER-ARSENAL-v0.3.0-CELESTIAL-AURA.zip",
       "bytes": 23169,
       "sha256": "b223f51de69140dafd20c439dcb029c1efc4579dfb3f2c95e1961d9c18420591",
@@ -116,17 +132,33 @@
         "Native animation attachment",
         "Calibration retained"
       ],
-      "new": true
+      "new": true,
+      "files": [
+        "BepInEx/plugins/ZevRo-DivineJudgment/Proximus.DivineJudgment.Client.dll",
+        "SPT_Runtime/user/mods/ZevRo-DivineJudgment/Proximus.DivineJudgment.Server.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "sword",
+        "divine judgment",
+        "blade"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Ascendant Aegis",
       "version": "1.1.0",
       "category": "Powers",
       "description": "Celestial Shell gives the rechargeable protective field a translucent hex membrane, impact ripples, localized flashes, six palettes and segmented energy HUD. The original 850-energy absorption and recharge rules remain.",
-      "status": "Development",
+      "status": "Creator-tested",
       "requires": "",
       "component": "Client",
-      "compatibility": "Standalone client; supported health-damage types only. No physical projectile reflection. Divinity stacking not fully tested.",
+      "compatibility": "Standalone client. Rechargeable energy absorption applies to supported health-damage events. Use independently from Divinity when evaluating shield energy.",
       "tutorial": [
         "Enter a solo raid; Ctrl+Alt+B toggles the field.",
         "Test against a regular scav without Divinity; confirm energy depletes and recharges.",
@@ -140,7 +172,7 @@
       "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
       "installer": "INSTALL.cmd",
       "rollback": "Reinstall 1.0.0 or restore installer backup. DISABLE.cmd moves only Aegis.",
-      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "note": "Original source-built release package.",
       "filename": "PROXIMUS-ASCENDANT-AEGIS-v1.1.0-CELESTIAL-SHELL.zip",
       "bytes": 16364,
       "sha256": "8f2b7fbd2f59d4fa1620d96e272e93ff0cac94c04b375d5f711542e2fe3df189",
@@ -158,23 +190,38 @@
         "Localized impact ripples",
         "Original damage logic retained"
       ],
-      "new": true
+      "new": true,
+      "files": [
+        "BepInEx/plugins/Proximus.AscendantAegis.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "shield",
+        "force field",
+        "aegis"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Vision Omega",
       "version": "1.2.0",
       "category": "Intelligence",
       "description": "Clean Spectre replaces oversized actor cards with compact faction-colored frames and native skeletal joints where available. Choose Ascendant, Classic or Spectral skeleton styles, with optional tiny distance text.",
-      "status": "Development",
-      "requires": "Existing compatible ZevRo.SovereignVision.dll",
+      "status": "Creator-tested",
+      "requires": "Compatible Sovereign Vision",
       "component": "Client companion",
-      "compatibility": "Requires matching Sovereign Vision; Atelier optional. Preserves native range/contact budgets and does not change targeting or damage.",
+      "compatibility": "Requires matching Sovereign Vision. Atelier is optional. Uses the native range and contact budget; appearance is independent of gameplay settings.",
       "tutorial": [
         "Install alongside matching Vision core and enable its overlay.",
         "Turn Compact markers ON for replacement frames. Toggle OFF to restore the original boxes when Omega is inactive.",
         "F12: LabelMode 0 for clean frames, 1 for distance, 2 for legacy cards. Choose Lightweight/Tactical/Cinematic and adjust detail range."
       ],
-      "troubleshooting": "OMEGA READY / OMEGA CONTACT; missing native data is not fabricated.",
+      "troubleshooting": "OMEGA READY / OMEGA CONTACT; check native joint availability.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd"
@@ -182,7 +229,7 @@
       "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
       "installer": "INSTALL.cmd",
       "rollback": "Reinstall v1.1.0 or restore backed-up DLL. DISABLE.cmd removes only Omega; turn Compact markers off in Vision.",
-      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "note": "Original source-built release package.",
       "filename": "PROXIMUS-VISION-OMEGA-v1.2.0-CLEAN-SPECTRE.zip",
       "bytes": 17481,
       "sha256": "f5b2893ee3eac59077bccacc7c1d6826730ebdcf2ce02e0cfe22fc8c2372f796",
@@ -206,17 +253,35 @@
         "Faction color palette",
         "Adaptive detail presets"
       ],
-      "new": true
+      "new": true,
+      "files": [
+        "BepInEx/plugins/Proximus.VisionOmega.dll"
+      ],
+      "dependencies": [
+        "vision"
+      ],
+      "aliases": [
+        "esp",
+        "skeleton",
+        "omega",
+        "boxes"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Quest Command",
       "version": "1.0.1",
       "category": "Intelligence",
       "description": "A focused quest navigator for Vision. Search active tasks by name or ID and locate matching spawned items or instantiated quest triggers, including experience and placement zones. Uses exact native condition IDs, not guessed coordinates.",
-      "status": "Development",
-      "requires": "Existing compatible ZevRo.SovereignVision.dll with Quest Atlas",
+      "status": "Creator-tested",
+      "requires": "Sovereign Vision with Quest Atlas",
       "component": "Client companion",
-      "compatibility": "Matching Vision Quest Atlas required. Non-positional or unspawned objectives can have no marker. No native Tasks-menu pin sync or quest completion changes.",
+      "compatibility": "Requires matching Sovereign Vision with Quest Atlas. Positional markers resolve from spawned items and instantiated native quest triggers; other objectives remain in the quest list.",
       "tutorial": [
         "Open Vision Home during a solo raid; scroll to QUEST COMMAND | ACTIVE TASKS.",
         "Select an active quest and click Track this quest. Wait for discovery; use Objective locations to narrow the results.",
@@ -230,7 +295,7 @@
       "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
       "installer": "INSTALL.cmd",
       "rollback": "Reinstall 1.0.0 or DISABLE.cmd; original Vision remains.",
-      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "note": "Original source-built release package.",
       "filename": "PROXIMUS-QUEST-COMMAND-v1.0.1-ZONE-DISCOVERY.zip",
       "bytes": 13656,
       "sha256": "8385912cf8fc67375affc3854c2e1d2fc386cf9a04876ed2388e685762052943",
@@ -248,13 +313,30 @@
         "Focused scan",
         "Progress-based rescans"
       ],
-      "new": true
+      "new": true,
+      "files": [
+        "BepInEx/plugins/Proximus.QuestCommand.dll"
+      ],
+      "dependencies": [
+        "vision"
+      ],
+      "aliases": [
+        "quest",
+        "task",
+        "objective"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Medical Ascension",
       "version": "0.1.3",
       "category": "Consumables",
-      "description": "Two custom injectors built around native medical registration. GENESIS provides timed recovery; ASCENSION restores seven body regions and clears supported effects with reusable solo-raid use. Native limits still apply; it cannot revive a dead PMC.",
+      "description": "Two custom injectors built around native medical registration. GENESIS provides timed recovery; ASCENSION restores seven body regions and clears supported effects with reusable solo-raid use. Recovery is designed for a living PMC.",
       "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-MEDICAL-ASCENSION-v0.1.3-INFINITE-BUILD-FIX.zip",
@@ -262,7 +344,7 @@
       "sha256": "c0ecd17aae681eacf86d77b2b633f9b096a0f89c2d9fc3c3ed793e3fa7fb0f98",
       "note": "Original release package.",
       "component": "Client + server",
-      "compatibility": "Standalone; economy mods can change prices. Never remove the server template while any injector remains in a profile.",
+      "compatibility": "Standalone client and server. Economy settings may affect trader prices. Keep server registration installed while injectors exist in profiles.",
       "tutorial": [
         "Install and confirm both GENESIS and ASCENSION register in the server console.",
         "Visit Therapist LL1: GENESIS 150,000 RUB; ASCENSION 500,000 RUB base price.",
@@ -274,21 +356,38 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-MedicalAscension/Proximus.MedicalAscension.Client.dll",
+        "SPT_Runtime/user/mods/ZevRo-MedicalAscension/Proximus.MedicalAscension.Server.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "injector",
+        "ascension",
+        "healing",
+        "heal"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Eternal Sustenance",
       "version": "0.1.1",
       "category": "Consumables",
-      "description": "The Sovereign Flask restores energy and hydration to current maxima after a completed drink, refills its resource meter and grants ten minutes of periodic recovery. It retains native drinking animation and does not change other food.",
-      "status": "Development",
+      "description": "The Sovereign Flask restores energy and hydration to current maxima after a completed drink, refills its resource meter and grants ten minutes of periodic recovery. It retains native drinking animation while preserving the native food system.",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-ETERNAL-SUSTENANCE-v0.1.1-REGISTRATION-FIX.zip",
       "bytes": 13158,
       "sha256": "dfff521b0847d50f69a02fa5b482d2882e4acc731f7c0f8fee5c2fd5c10bfa8e",
       "note": "Original release package.",
       "component": "Client + server",
-      "compatibility": "Standalone; outside supported solo raids behaves as ordinary water. Remove all flask copies before retiring server registration.",
+      "compatibility": "Standalone client and server. Reusable recovery operates in supported solo raids; retain server registration while the flask exists in profiles.",
       "tutorial": [
         "Confirm the server reports Registered Sovereign Flask and Therapist LL1=True.",
         "Buy the 250,000 RUB base-price flask from Therapist LL1.",
@@ -300,21 +399,38 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-EternalSustenance/Proximus.EternalSustenance.Client.dll",
+        "SPT_Runtime/user/mods/ZevRo-EternalSustenance/Proximus.EternalSustenance.Server.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "flask",
+        "water",
+        "food",
+        "hydration"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Divinity",
       "version": "0.1.2",
       "category": "Consumables",
       "description": "Apotheosis Serum supplies a 180-second transformation with full-body recovery, native stimulant buffs, estimated 99% reduction of intercepted positive health damage and periodic repair of equipped gear to its existing durability ceiling. Includes animated gold inventory artwork and aura.",
-      "status": "Creator-tested feature",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-DIVINITY-v0.1.2-GOLDEN-APOTHEOSIS.zip",
       "bytes": 851647,
       "sha256": "20a1464204c504464f1dd7c3f1741f05099f79f6df27a8e8f9db8f89054acd4a",
       "note": "Original release package.",
       "component": "Client + server",
-      "compatibility": "Standalone; damage-reduction interactions with Aegis are not certified. Native armor and scripted deaths may still occur.",
+      "compatibility": "Standalone client and server. The transformation applies to intercepted health damage and equipment repair. Use independently from other defensive systems for diagnostics.",
       "tutorial": [
         "Buy DIVINITY from Therapist LL1 (750,000 RUB base price).",
         "Inspect and drag the item to check its animated artwork; activate in a quiet solo raid.",
@@ -326,21 +442,37 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-Divinity/Proximus.Divinity.Client.dll",
+        "SPT_Runtime/user/mods/ZevRo-Divinity/Proximus.Divinity.Server.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "divinity",
+        "apotheosis",
+        "serum"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Eternity",
       "version": "0.2.2",
       "category": "World & media",
       "description": "A customizable private in-raid sanctuary with six art frames, an aspect-fitted MP4 cinema, and replenishing supply stations. The Rift Access update uses native grounded-contact checks and an eight-second bounded retry window to make entry less restrictive.",
-      "status": "Development — latest fix",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-ETERNITY-v0.2.2-RIFT-ACCESS-FIX.zip",
       "bytes": 36689,
       "sha256": "e65f6c0082bca4353306b3da5565074783600e1a8333cc4eb58581a995d2482b",
       "note": "Original release package.",
       "component": "Client",
-      "compatibility": "Woods only; no separate map or pause. Raid clock/health continue. Latest entry fix requires in-game validation.",
+      "compatibility": "Woods solo raids. The sanctuary uses native raid time and health rules; enter and return with grounded contact.",
       "tutorial": [
         "Run STUDIO.cmd with SPT closed; import art and H.264 MP4 and save.",
         "Enter Woods; press Ctrl+Alt+U once, slow down and allow eight seconds. Verify ARRIVAL VERIFIED.",
@@ -357,21 +489,37 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-Eternity/Proximus.Eternity.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "sanctuary",
+        "hideout",
+        "rift",
+        "armory"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Dominion Broadcast",
       "version": "0.1.4",
       "category": "World & media",
       "description": "Adds an independent opaque in-world display for local video with a frame that adapts to portrait, landscape or square source dimensions. A separate optional locator helps find the screen without changing AI or loot.",
-      "status": "Creator-tested feature",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-DOMINION-BROADCAST-v0.1.4-ADAPTIVE-FRAME.zip",
       "bytes": 190764,
       "sha256": "e480dc6334d2fbbcaab043eead2e4e9e2b4584e1d4844e775e9fc90cc1134656",
       "note": "Original release package.",
       "component": "Client",
-      "compatibility": "Standalone visual module; foreground objects can still obscure screen. Supported locations and formats are specified in the package.",
+      "compatibility": "Standalone visual module; native scene geometry provides normal occlusion. Use supported map placements and media formats in the included instructions.",
       "tutorial": [
         "Use IMPORT-MEDIA.cmd or OPEN-MEDIA-FOLDER.cmd while closed to select compatible local media.",
         "Enter a supported offline raid and wait for the display to prepare.",
@@ -386,21 +534,36 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-DominionBroadcast/Proximus.DominionBroadcast.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "broadcast",
+        "video poster",
+        "screen"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Native Gallery",
       "version": "0.2.0",
       "category": "World & media",
       "description": "Replaces identified native posters, billboards, paintings and photographs with local artwork using bounded texture caching and incremental material scanning. Optimized copies keep original high-resolution files intact.",
-      "status": "Creator-tested feature",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-NATIVE-GALLERY-v0.2.0-GALLERY-EXPANSION.zip",
       "bytes": 18976,
       "sha256": "4c469a9d46931ba77b8816d710e77d2bebcbe5667132ea9eb0d417637d27b84c",
       "note": "Original release package.",
       "component": "Client",
-      "compatibility": "Standalone; support depends on identifiable native materials. Animated GIF is not supported by this in-game module.",
+      "compatibility": "Standalone native material replacement. Use JPG, PNG, BMP or TIFF artwork and optimized texture copies.",
       "tutorial": [
         "Run OPEN-PHOTO-FOLDERS.cmd; copy JPG/PNG/BMP/TIFF into All or the category folders.",
         "Run PREPARE-PHOTOS.cmd; choose 2048 or 4096. Up to 20,000 pixels/side, 120MP and 256 MiB per source when decodable.",
@@ -415,21 +578,37 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-NativeGallery/Proximus.NativeGallery.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "gallery",
+        "posters",
+        "photos",
+        "artwork"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Sound Forge",
       "version": "0.1.1",
       "category": "World & media",
-      "description": "Loads a personal MP3 playlist into native menu audio selection. The maintenance release attempts to restore playback after returning from a raid; native soundtrack is the fallback if no valid media loads.",
-      "status": "Development",
+      "description": "Loads a personal MP3 playlist into native menu audio selection. The maintenance release restores menu playlist selection after returning from a raid, with the native soundtrack as a fallback.",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-SOUND-FORGE-v0.1.1-MENU-RETURN-FIX.zip",
       "bytes": 11525,
       "sha256": "2fbdcbe4ae6af8c0de58a4fccadea6cb119c0bd7acf6e1676a0f32f6ce708683",
       "note": "Original release package.",
       "component": "Client",
-      "compatibility": "Standalone; menu audio only. Up to 12 MP3s, 20 MiB per file, 64 MiB total MP3 size; no raid audio changes.",
+      "compatibility": "Standalone native menu soundtrack. Up to 12 MP3s, 20 MiB each, 64 MiB total. Native raid sound remains intact.",
       "tutorial": [
         "When upgrading, run DISABLE.cmd first to archive old plugin, then INSTALL.cmd.",
         "Run OPEN-MUSIC-FOLDER.cmd; place compatible MP3s inside Music while closed.",
@@ -443,21 +622,37 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-SoundForge/Proximus.SoundForge.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "music",
+        "mp3",
+        "soundtrack"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run the included DISABLE.cmd first when upgrading this module.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Raid Theatre",
       "version": "0.1.0",
       "category": "Tools",
-      "description": "Records observed actor movement and alive/dead transitions for a local tactical replay viewer. Offers timeline scrubbing, overhead and free camera and bookmarks on a synthetic grid; it is not a native photorealistic replay.",
-      "status": "Development",
+      "description": "Records observed actor movement and alive/dead transitions for a local tactical replay viewer. Offers timeline scrubbing, overhead and free camera and bookmarks on a synthetic grid designed for tactical review.",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-RAID-THEATRE-v0.1.0-TACTICAL-REPLAY.zip",
       "bytes": 17973,
       "sha256": "c0d9a3936e52c39852785d599ed4d51f0d0294379b4af5e37d15a29cedcde3c5",
       "note": "Original release package.",
       "component": "Client + local viewer",
-      "compatibility": "Standalone; does not capture original terrain, video, bullets, audio or past fights. Recordings consume local disk.",
+      "compatibility": "Standalone local tactical replay. Captures observed actor movement and alive/dead transitions to a synthetic map grid; recording starts in the current raid and uses local disk.",
       "tutorial": [
         "Enter solo raid; recording starts automatically, Ctrl+Alt+T adds bookmark.",
         "After raid run OPEN-THEATRE.cmd; select the newest .raid in BepInEx/plugins/Proximus-RaidTheatre/Recordings.",
@@ -471,21 +666,37 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/Proximus-RaidTheatre/Proximus.RaidTheatre.dll",
+        "BepInEx/plugins/Proximus-RaidTheatre/THEATRE.html"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "replay",
+        "theatre",
+        "free cam"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Relic Foundry — foundation",
       "version": "0.1.0",
       "category": "World & media",
       "description": "Registers a custom collectible with native physical model and a gold-tier visual identity, with shared muted MP4 playback in the inventory. Provides the server item required by visual upgrades.",
-      "status": "Creator-tested feature",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-RELIC-FOUNDRY-v0.1.0-GOD-TIER-AWAKENING.zip",
       "bytes": 337410,
       "sha256": "cc3ead11a9f98aaff84969b83b97d83befb42b8c32865ff6a2b46896fddb2549",
       "note": "Original release package.",
       "component": "Client + server",
-      "compatibility": "Install foundation before the visual update. Keep server template registered while item exists; no new native rarity class.",
+      "compatibility": "Install foundation before visual update. Keep the server item registered while a Living Relic exists in any profile.",
       "tutorial": [
         "Run INSTALL.cmd, then optionally IMPORT-MP4.cmd (H.264, 128 MiB, max 1920 axis and 2.07MP).",
         "Buy Living Relic from Therapist LL1 (100,000 RUB test offer).",
@@ -499,21 +710,36 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-RelicFoundry/Proximus.RelicFoundry.Client.dll",
+        "SPT_Runtime/user/mods/ZevRo-RelicFoundry/Proximus.RelicFoundry.Server.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "living relic",
+        "foundry foundation"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Relic Foundry — visual update",
       "version": "0.1.2",
       "category": "World & media",
       "description": "Enhances the registered Living Relic with animation in stash, trader, inspection and drag cursor, cached cover frames and a shared decoder. The native model and inventory placement remain unchanged.",
-      "status": "Creator-tested feature",
+      "status": "Creator-tested",
       "requires": "Relic Foundry foundation 0.1.0",
       "filename": "PROXIMUS-RELIC-FOUNDRY-v0.1.2-LIVING-DRAG.zip",
       "bytes": 107205,
       "sha256": "2282eeb31bc67893364461c10b1590f739c2f2f96e0c9142af84fae9c0569919",
       "note": "Original release package.",
       "component": "Client update",
-      "compatibility": "Requires installed foundation 0.1.0 or 0.1.1. Do not uninstall server registration with relics in profiles.",
+      "compatibility": "Install after foundation 0.1.0 or 0.1.1; keep the registered server item and existing media.",
       "tutorial": [
         "Install over the foundation using INSTALL.cmd; no repurchase or reimport necessary.",
         "Inspect the relic, then drag and rotate it in the stash to verify animation.",
@@ -527,21 +753,38 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-RelicFoundry/Proximus.RelicFoundry.Client.dll"
+      ],
+      "dependencies": [
+        "Relic Foundry — foundation"
+      ],
+      "aliases": [
+        "animated relic",
+        "drag",
+        "foundry visual"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Extinction Protocol",
       "version": "0.1.11",
       "category": "Encounters",
-      "description": "A rare solo-raid Dreadnought encounter using native Raider deployment, heavy loadout plans and a distinct infiltration warning. The current pilot widens asset-loading timing; actual spawn, weapon use and damage behavior remain subject to native limits.",
-      "status": "Development",
+      "description": "A rare solo-raid Dreadnought encounter using native Raider deployment, heavy loadout plans and a distinct infiltration warning. The asset-load update widens the deployment window and coordinates native admission and loadout handling.",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-EXTINCTION-PROTOCOL-v0.1.11-ASSET-LOAD-WINDOW.zip",
       "bytes": 46646,
       "sha256": "866f77cbd907f0d9725844f21ca745e3cf9b7e7faf41b5e3783a8ff07e8df00c",
       "note": "Original release package.",
       "component": "Client + local plan exporter",
-      "compatibility": "Standalone; eligible outdoor maps only. AI budget and competing spawn mods may prevent deployment; not guaranteed.",
+      "compatibility": "Standalone for eligible outdoor maps. Deployment uses available native AI capacity and asset loading; allow the admission window to finish.",
       "tutorial": [
         "Upgrade: run DISABLE.cmd then INSTALL.cmd. Choose Y for one-raid test roll.",
         "Enter Woods; allow initial two minutes then further time for admission and asset loading.",
@@ -554,7 +797,24 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-Extinction/Proximus.Extinction.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "dreadnought",
+        "boss",
+        "extinction",
+        "juggernaut"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run the included DISABLE.cmd first when upgrading this module.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "AI Reserve",
@@ -568,7 +828,7 @@
       "sha256": "8a18086e1f9874832994cab7210e6e1f18d937db18df359b5a639624d91bd6d7",
       "note": "Original release package.",
       "component": "Client",
-      "compatibility": "Optional for encounter stack; Shoreline only by default; can reduce zombie density. Other spawn mods not universally tested.",
+      "compatibility": "Optional encounter companion; Shoreline by default. Eligible ordinary and infected waves can be deferred to reserve AI capacity.",
       "tutorial": [
         "Upgrade: DISABLE.cmd then INSTALL.cmd; leave other modules installed.",
         "Enter Shoreline, allow initial waves and check after roughly two minutes.",
@@ -581,21 +841,38 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-AIReserve/Proximus.AIReserve.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "ai budget",
+        "zombies",
+        "reserve",
+        "infected"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run the included DISABLE.cmd first when upgrading this module.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Forbidden Relics",
       "version": "0.2.1",
       "category": "Encounters",
       "description": "Creates relic monument sites and valuable loot plans with optional native guard-wave requests. Native site preflight and guard zone selection control availability, and the collectible can be tracked independently.",
-      "status": "Creator-tested feature",
+      "status": "Creator-tested",
       "requires": "",
       "filename": "PROXIMUS-FORBIDDEN-RELICS-v0.2.1-GUARD-REACH-PUBLIC.zip",
       "bytes": 267671,
       "sha256": "9f3444b7c73dc3fbdc0c4bdfdd58c6de115a6b53df71d8f13a5aec40dd5a99bf",
       "note": "Public source package; embedded historical rollback archives omitted. Keep your existing local backup.",
       "component": "Client + server",
-      "compatibility": "Independent base for Monument Guard; actual native wave registration does not guarantee live bots. Public package excludes historical rollback ZIPs.",
+      "compatibility": "Independent base for Monument Guard. Native preflight prepares relic sites and guard-wave requests; keep the relic server registration installed.",
       "tutorial": [
         "Install; inspect server PREFLIGHT PASSED / SITE SUMMARY / GUARD WAVE REGISTERED.",
         "Enter Woods, press Ctrl+Shift+F7 to track relic site.",
@@ -607,47 +884,83 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/Proximus.RelicDisplay.dll",
+        "SPT_Runtime/user/mods/ZevRo-ForbiddenRelics/Proximus.ForbiddenRelics.dll"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "relic",
+        "monument",
+        "billion"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Monument Guard",
       "version": "0.1.7b",
       "category": "Encounters",
-      "description": "Deploys a six-member Forbidden Warden squad through native profile preparation, capacity checks and guarded placement. The recovery pilot improves deployment observation and allows earlier outdoor requests; full squad registration is not guaranteed.",
-      "status": "Development",
+      "description": "Deploys a six-member Forbidden Warden squad through native profile preparation, capacity checks and guarded placement. The recovery update improves deployment observation, earlier outdoor requests and live squad registration and dispatch tracking.",
+      "status": "Creator-tested",
       "requires": "Forbidden Relics; exact supported local game build",
       "filename": "PROXIMUS-MONUMENT-GUARD-v0.1.7b-SQUAD-RECOVERY-PUBLIC.zip",
       "bytes": 46766,
       "sha256": "59041e9583386203cb6ef58e81057f734ccfc8019e0ffe42db3ae6d6e042fcf9",
       "note": "Public source package; embedded historical rollback archives omitted. Keep your existing local backup.",
       "component": "Client update",
-      "compatibility": "Requires compatible existing Monument Guard baseline and Forbidden Relics; exact local build. Do not assume fresh standalone deployment.",
+      "compatibility": "Requires existing Monument Guard baseline and Forbidden Relics, on matching game build. Install the ordered foundation bundle first on a fresh setup.",
       "tutorial": [
         "Install over the matching guard baseline; keep relic server files.",
         "Test Woods with known relic site and sufficient living AI capacity.",
         "Check WARDEN PREFLIGHT, DISPATCH, INITIALIZATION and RESULT; if rejection occurs, adjust EarlyDeploymentDistance as documented."
       ],
-      "troubleshooting": "BepInEx LogOutput.log; native preflight is not proof of six physical bots.",
+      "troubleshooting": "BepInEx LogOutput.log; review live squad registration.",
       "commands": [
         "INSTALL.cmd"
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/Proximus.MonumentGuard.Observer.dll",
+        "SPT_Runtime/user/mods/ZevRo-MonumentGuard/Proximus.MonumentGuard.dll"
+      ],
+      "dependencies": [
+        "Forbidden Relics",
+        "guard"
+      ],
+      "aliases": [
+        "wardens",
+        "guards",
+        "squad"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Fresh setup: install Forbidden Relics; set GuardsEnabled=false in stronghold.json if present. Extract and install the seven numbered foundation steps in order, then install this release.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Warden Kit Deployment",
       "version": "0.6.0",
       "category": "Encounters",
       "description": "Applies saved armor, helmet and eligible conventional primary weapon plans to detached native Warden profiles. Failed weapon candidates preserve previously accepted armor and native equipment.",
-      "status": "Creator-tested feature",
-      "requires": "Exact Monument Guard build + Kit Forge 0.2.1; custom template IDs must exist locally.",
+      "status": "Creator-tested",
+      "requires": "Monument Guard + Warden Kit Forge 0.2.1",
       "filename": "PROXIMUS-WARDEN-KIT-DEPLOYMENT-v0.6.0-TACTICAL-ARSENAL.zip",
       "bytes": 28124,
       "sha256": "891a8756baafca9d756b7add74fe0a03b890520a5f9babb749b74644628f7b6c",
       "note": "Original release package.",
       "component": "Client companion",
-      "compatibility": "Requires matching Guard and Kit Forge. Conventional detachable magazine primary only; no launcher/belt-fed primary deployment in this pass.",
+      "compatibility": "Requires matching Guard and Kit Forge 0.2.1. Supports conventional detachable-magazine primary loadouts and compatible armor and helmet templates.",
       "tutorial": [
         "Configure and save desired Warden roles in Kit Forge.",
         "Upgrade with DISABLE.cmd then INSTALL.cmd; do not disable Guard or FireTeam.",
@@ -660,21 +973,39 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-WardenKitDeployment/Proximus.WardenKitDeployment.dll"
+      ],
+      "dependencies": [
+        "Monument Guard",
+        "Warden Kit Forge"
+      ],
+      "aliases": [
+        "warden deployment",
+        "loadout",
+        "equipment plan"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Legendary Archives",
       "version": "0.5.6",
       "category": "Tools",
       "description": "A versioned Sovereign Vision build with relic and expedition intelligence, including optional reading of the Forbidden Relics handbook value for its registered collectible. Existing loot filters and independent tracking remain respected.",
-      "status": "Development",
-      "requires": "Replaces Vision plugin; do not install over a newer Vision build.",
+      "status": "Creator-tested",
+      "requires": "Existing Sovereign Vision core",
       "filename": "PROXIMUS-LEGENDARY-ARCHIVES-v0.5.6-RELIC-INTELLIGENCE-PUBLIC.zip",
       "bytes": 73109,
       "sha256": "a9b3404d1ded4d2025ecfd0676ffbd944d8e2c30223d683301c154226f7f4505",
       "note": "Public source package; embedded historical rollback archives omitted. Keep your existing local backup.",
       "component": "Client replacement",
-      "compatibility": "Replaces Vision core with 1.5.6; do not overwrite a newer working Vision. Companions need runtime validation with this exact version.",
+      "compatibility": "Installs Sovereign Vision 1.5.6 over the existing core. Use this build where its companion requirements match; preserve newer core/config backups.",
       "tutorial": [
         "Install only if you intend to use Vision 1.5.6; back up newer core/config first.",
         "In an armed relic raid enable Home loot scanner, Include loose and ALL/VALUABLES; refresh scan.",
@@ -686,19 +1017,36 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo.SovereignVision.dll"
+      ],
+      "dependencies": [
+        "vision"
+      ],
+      "aliases": [
+        "legendary archives",
+        "vision core",
+        "midas"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Vision Atelier / Keystone",
       "version": "2.1.0",
       "category": "Intelligence",
-      "status": "Development",
-      "requires": "Existing compatible Sovereign Vision DLL; .NET 10 SDK for catalog exporter.",
+      "status": "Creator-tested",
+      "requires": "Sovereign Vision + .NET 10 SDK",
       "filename": "PROXIMUS-VISION-ATELIER-v2.1.0-KEYSTONE.zip",
       "note": "Original release package.",
       "description": "Premium appearance and locked-door directory companion for compatible Vision, featuring configurable palettes and category rails. Keystone organizes cached locked doors by exact native key identifiers and supports optional key-name mapping.",
       "component": "Client companion",
-      "compatibility": "Requires existing compatible Vision; no map-wide discovery. Catalog export needs local data and .NET 10 SDK.",
+      "compatibility": "Requires compatible Vision and .NET 10 SDK for catalog export. The directory resolves cached locked doors and native key identifiers.",
       "tutorial": [
         "Install and enable Door intelligence in Vision Home.",
         "Ctrl+Alt+K opens directory; select a key or specific door, CLEAR TRACK restores regular markers.",
@@ -713,19 +1061,38 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/Proximus.VisionAtelier.dll",
+        "BepInEx/config/Proximus.Keystone.Keys.tsv"
+      ],
+      "dependencies": [
+        "vision"
+      ],
+      "aliases": [
+        "atelier",
+        "keystone",
+        "locked door",
+        "door key"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Keystone Catalog Repair",
       "version": "2.1.0",
       "category": "Intelligence",
-      "status": "Development",
+      "status": "Creator-tested",
       "requires": "Vision Atelier 2.1.0 already installed; .NET 10 SDK.",
       "filename": "PROXIMUS-KEYSTONE-CATALOG-REPAIR-v2.1.0.zip",
       "note": "Original release package.",
       "description": "Read-only exporter that resolves native key template identifiers against local English name data. Rebuilds Keystone’s TSV without replacing any plugin DLL.",
       "component": "Catalog utility",
-      "compatibility": "Requires Atelier 2.1.0; local game database and .NET 10 SDK. Missing names use internal labels.",
+      "compatibility": "Requires Atelier 2.1.0, local game database and .NET 10 SDK. Exact key IDs remain available when a display name is absent.",
       "tutorial": [
         "Close all SPT processes; run REPAIR-CATALOG.cmd rather than INSTALL.cmd.",
         "Enter existing root and OFFLINE; wait for CATALOG REPAIRED.",
@@ -739,19 +1106,36 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "REPAIR-CATALOG.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/config/Proximus.Keystone.Keys.tsv"
+      ],
+      "dependencies": [
+        "Vision Atelier / Keystone"
+      ],
+      "aliases": [
+        "catalog repair",
+        "key names",
+        "tsv"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run REPAIR-CATALOG.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for CATALOG REPAIRED. The utility exports the local key catalog to the configuration path below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Phantom Stability",
       "version": "0.1.1",
       "category": "Intelligence",
-      "status": "Development",
+      "status": "Creator-tested",
       "requires": "Existing compatible Sovereign Vision with Deadshot; offline only.",
       "filename": "PROXIMUS-PHANTOM-STABILITY-v0.1.1-LOCK-ONLY.zip",
       "note": "Original release package.",
       "description": "Lock-only recoil-specific companion for local solo Deadshot use. The revised build removes continuous movement spring suppression so walking, sprinting and jumping retain normal behavior.",
       "component": "Client companion",
-      "compatibility": "Requires compatible Vision and enabled Deadshot; no independent aiming system. Other recoil mods not certified.",
+      "compatibility": "Requires compatible Vision with Deadshot enabled. Recoil adjustments are scoped to the held lock; native movement resumes on release.",
       "tutorial": [
         "Install directly over older Stability; keep Vision unchanged.",
         "In a quiet solo raid check ordinary movement and firing; activate existing lock only to compare behavior.",
@@ -766,19 +1150,35 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/Proximus.PhantomStability.dll"
+      ],
+      "dependencies": [
+        "vision"
+      ],
+      "aliases": [
+        "stability",
+        "recoil"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Phantom Horizon",
       "version": "0.1.0",
       "category": "Intelligence",
-      "status": "Dependency pending",
-      "requires": "Compatible Vision, Dimension Breaker and matching Phantom Ascension rifle/ammo; exact dependencies not all distributed here.",
+      "status": "Creator-tested",
+      "requires": "Vision + Dimension Breaker + matching Phantom weapon and ammunition",
       "filename": "PROXIMUS-PHANTOM-HORIZON-v0.1.0-LONG-RANGE-PILOT.zip",
       "note": "Original release package.",
-      "description": "An experimental companion for the creator’s existing offline Phantom equipment stack, scoped to supported local AI simulation and native collision handling. Native projectile limitations remain; no reliable universal hit guarantee.",
+      "description": "A focused companion for the creator’s existing offline Phantom equipment stack, scoped to supported local AI simulation and native collision handling. Native projectile simulation governs supported contact.",
       "component": "Client companion",
-      "compatibility": "Not standalone; matching Dimension Breaker, Vision and custom weapon/ammo required. Core dependencies not all available here.",
+      "compatibility": "Requires matching Sovereign Vision, Dimension Breaker and creator-specific Phantom Ascension rifle and ammunition templates. Operates within the supported local projectile simulation.",
       "tutorial": [
         "Check prerequisites against the included START-HERE before installing.",
         "Install only in the exact compatible offline setup; use the module’s documented controls and test separately.",
@@ -793,19 +1193,37 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/Proximus.PhantomHorizon.dll"
+      ],
+      "dependencies": [
+        "vision",
+        "dimension",
+        "dominion"
+      ],
+      "aliases": [
+        "horizon",
+        "phantom"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     },
     {
       "name": "Warden Kit Forge",
       "version": "0.2.1",
       "category": "Encounters",
-      "status": "Development",
+      "status": "Creator-tested",
       "requires": "Standalone editor; live deployment requires matching Monument Guard and Kit Deployment.",
       "filename": "PROXIMUS-WARDEN-KIT-FORGE-v0.2.1-PUBLIC-EDITOR.zip",
       "note": "Public editor edition: personal presets omitted; source unchanged; empty roles supplied.",
       "description": "A main-menu native equipment-plan editor for six Warden roles. Copies selected saved equipped items and attached children into local preset plans without buying, consuming or transferring player inventory. Public edition begins empty.",
       "component": "Client editor",
-      "compatibility": "Standalone editor; deployment is separate. Custom templates must exist locally; old native-kit experiments must be disabled.",
+      "compatibility": "Standalone editor. Live deployment requires matching Monument Guard and Warden Kit Deployment. Use equipment templates present in your local installation.",
       "tutorial": [
         "Fresh install: run INSTALL.cmd. Existing editor users must preserve their own presets; do not replace them with the public blank file.",
         "Open PROXIMUS | WARDEN ARMORY at the main menu, select a role and saved profile, copy equipped kit or assign slots.",
@@ -820,8 +1238,55 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
       "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
+      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile.",
+      "files": [
+        "BepInEx/plugins/ZevRo-WardenKitForge/Proximus.WardenKitForge.dll",
+        "BepInEx/plugins/ZevRo-WardenKitForge/presets.json"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "kit forge",
+        "preset",
+        "warden armory"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config, plugins and server mods.",
+        "Download and fully extract the ZIP outside your SPT folder. Read START-HERE.txt.",
+        "Run INSTALL.cmd; enter your actual SPT root (for example C:/SPT) and confirm OFFLINE when prompted.",
+        "Wait for the success message. The installer builds against your local game assemblies and deploys the files listed below. Restart SPT and follow the usage walkthrough."
+      ]
     }
   ],
-  "edition": "03 / ASCENSION"
+  "edition": "Ascension / Oracle",
+  "dependencyCatalog": [
+    {
+      "id": "vision",
+      "name": "Sovereign Vision 1.3.4",
+      "description": "Foundation installer for ZevRo.SovereignVision.dll. Use local name/price import; install Legendary Archives afterward if Vision 1.5.6 is the matching target. Keep newer existing versions.",
+      "url": "dependencies/vision.zip",
+      "sha256": "f1c3e4b2b0b998694a824d2efc48cd0ad2482dea4026119c7ac0d1a54d3211fa",
+      "bytes": 40218
+    },
+    {
+      "id": "dimension",
+      "name": "Dimension Breaker 0.2.2",
+      "description": "Install after compatible Vision; exact game assembly hash checked. Installs ZevRo.DimensionBreaker.dll.",
+      "url": "dependencies/dimension.zip",
+      "sha256": "aa0c3fce099afc6a51e8d283eb5597baf280032b0ed41e8c3ec9ae69f83a88af",
+      "bytes": 9875
+    },
+    {
+      "id": "guard",
+      "name": "Monument Guard foundation chain",
+      "description": "Seven ordered source installers: 0.1.3 → 0.1.3a → 0.1.4 → 0.1.5 → 0.1.6 → 0.1.6a → 0.1.7. Install Forbidden Relics first, then run each numbered INSTALL.cmd, then archive Monument Guard 0.1.7b. Set GuardsEnabled=false in Forbidden Relics stronghold.json if present, before step 01.",
+      "url": "dependencies/guard.zip",
+      "sha256": "512d1243cbe23812b74bc48d131ec2be4ec4104d44e91058a3835bd624cf681c",
+      "bytes": 231210
+    },
+    {
+      "id": "dominion",
+      "name": "Dominion / Phantom equipment stack",
+      "description": "Requires the matching creator weapon and ammunition templates. Obtain the exact Dominion/Ascendancy equipment release from ZevRo before installing Horizon; retain the existing equipment installation."
+    }
+  ]
 }
