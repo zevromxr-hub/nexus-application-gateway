@@ -1,9 +1,255 @@
 {
-  "schema": 2,
+  "schema": 3,
   "title": "ZevArchives | PROXIMUS Mod Archives",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "target": "Offline solo SPT 4.1.6",
   "releases": [
+    {
+      "name": "Spectral Velocity",
+      "version": "0.5.0",
+      "category": "Powers",
+      "description": "Spectral Apex combines accelerated native sprinting, flowing plasma wake, a directional barrier, bounded counterpulse and a single-key close-range hostile AI finisher. The latest build focuses on smooth transitions and adaptive effects.",
+      "status": "Development",
+      "requires": "",
+      "component": "Client",
+      "compatibility": "Standalone client; no direct player transform or global time writes. Counterpulse is native health damage, not a physically reflected bullet. Aegis/Divinity stacking unverified.",
+      "tutorial": [
+        "Arm with Ctrl+Alt+Y when stationary; use native sprint controls and compare measured ground speed.",
+        "Face incoming fire during a sprint; watch BLOCKED versus RETURNED separately. Press J near a confirmed hostile AI to request the finisher.",
+        "F12: RampSeconds, Quality, Palette, GroundStrideMultiplier; use 1.0 stride if motion stutters."
+      ],
+      "troubleshooting": "VELOCITY, KINETIC, FINISHER log entries. If v0.5 fails, retain v0.4.",
+      "commands": [
+        "INSTALL.cmd",
+        "DISABLE.cmd"
+      ],
+      "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
+      "installer": "INSTALL.cmd",
+      "rollback": "Close SPT. Rerun v0.4.0 installer or restore the backed-up DLL; DISABLE.cmd moves only Velocity.",
+      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "filename": "PROXIMUS-SPECTRAL-VELOCITY-v0.5.0-SPECTRAL-APEX.zip",
+      "bytes": 28838,
+      "sha256": "1ac1dfcb0c6a5af91af2b44fc411a2b2af7bcaa6537ce3fa91d14f5b1cc4b295",
+      "history": [
+        {
+          "version": "0.4.0",
+          "filename": "PROXIMUS-SPECTRAL-VELOCITY-v0.4.0-SPECTRAL-RETRIBUTION.zip",
+          "bytes": 26626,
+          "sha256": "70a31079aabfe6033d6ba73e3cfecf30f9f7922e85365e5bb55663a4bc9599ac"
+        },
+        {
+          "version": "0.3.0",
+          "filename": "PROXIMUS-SPECTRAL-VELOCITY-v0.3.0-KINETIC-DOMINION.zip",
+          "bytes": 21626,
+          "sha256": "3c110ea912e081af0eed31d079620768659082453e8883d66fb30864c20119e3"
+        },
+        {
+          "version": "0.2.0",
+          "filename": "PROXIMUS-SPECTRAL-VELOCITY-v0.2.0-CHRONO-ASCENSION.zip",
+          "bytes": 15315,
+          "sha256": "7324ab24b448e88cbba9401e3242cc000f27783b424b9f06f86b067f01d628a7"
+        },
+        {
+          "version": "0.1.0",
+          "filename": "PROXIMUS-SPECTRAL-VELOCITY-v0.1.0-TIME-RUNNING.zip",
+          "bytes": 12448,
+          "sha256": "345c9b4d13dfa11e60bb41a2c1a6213ba4d37473dd75976c2ab7eb786fadb254"
+        }
+      ],
+      "changes": [
+        "Smooth native stride ramp",
+        "Adaptive 15/24/30 Hz effects",
+        "Stabilized frontal shield",
+        "80 ms finisher reservation"
+      ],
+      "new": true
+    },
+    {
+      "name": "Godslayer Arsenal",
+      "version": "0.3.0",
+      "category": "Powers",
+      "description": "Divine Judgment is an original cosmetic sword transformation built on native melee grip and animations, with obsidian/gold blade styling and motion-responsive energy ribbons, embers and swing trails.",
+      "status": "Development",
+      "requires": "",
+      "component": "Client + server",
+      "compatibility": "Standalone; native sword mesh may show underneath and animation fit varies. No new custom character animation. Keep existing server registration if present.",
+      "tutorial": [
+        "Install; new users can buy Divine Judgment at Prapor LL1 for 1,000,000 RUB base price. Existing sword retains same item ID.",
+        "Equip, walk, sprint, draw and swing to validate alignment.",
+        "Edit client config with game closed: CelestialAura Style, intensity, spread, frequency; use ReverseBlade or RollDegrees for calibration, one at a time."
+      ],
+      "troubleshooting": "JUDGMENT-REPORT.txt and screenshots if alignment is wrong.",
+      "commands": [
+        "INSTALL.cmd",
+        "DISABLE-VISUAL.cmd"
+      ],
+      "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
+      "installer": "INSTALL.cmd",
+      "rollback": "Restore the previous client DLL or follow package rollback; never remove the item registration while Divine Judgment exists in any profile.",
+      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "filename": "PROXIMUS-GODSLAYER-ARSENAL-v0.3.0-CELESTIAL-AURA.zip",
+      "bytes": 23169,
+      "sha256": "b223f51de69140dafd20c439dcb029c1efc4579dfb3f2c95e1961d9c18420591",
+      "history": [
+        {
+          "version": "0.2.1",
+          "filename": "PROXIMUS-GODSLAYER-ARSENAL-v0.2.1-BLADE-ALIGNMENT.zip",
+          "bytes": 19016,
+          "sha256": "370f2f647a4d5f037dbcfcafb2174760ad87b751a2df33b852bb492be3ea530f"
+        },
+        {
+          "version": "0.2.0",
+          "filename": "PROXIMUS-GODSLAYER-ARSENAL-v0.2.0-OBSIDIAN-AWAKENING.zip",
+          "bytes": 18045,
+          "sha256": "897c1caf7c264e442f006a4eeea85bad5c21237680e8c44bb7b2dcac96049d44"
+        },
+        {
+          "version": "0.1.0",
+          "filename": "PROXIMUS-GODSLAYER-ARSENAL-v0.1.0-DIVINE-JUDGMENT.zip",
+          "bytes": 14737,
+          "sha256": "f83092b70fa108c3669d531fc4f5191d7947799f333b272b9ca0c44548d91a07"
+        }
+      ],
+      "changes": [
+        "Motion-reactive energy ribbons",
+        "Four aura styles",
+        "Native animation attachment",
+        "Calibration retained"
+      ],
+      "new": true
+    },
+    {
+      "name": "Ascendant Aegis",
+      "version": "1.1.0",
+      "category": "Powers",
+      "description": "Celestial Shell gives the rechargeable protective field a translucent hex membrane, impact ripples, localized flashes, six palettes and segmented energy HUD. The original 850-energy absorption and recharge rules remain.",
+      "status": "Development",
+      "requires": "",
+      "component": "Client",
+      "compatibility": "Standalone client; supported health-damage types only. No physical projectile reflection. Divinity stacking not fully tested.",
+      "tutorial": [
+        "Enter a solo raid; Ctrl+Alt+B toggles the field.",
+        "Test against a regular scav without Divinity; confirm energy depletes and recharges.",
+        "F12: choose FieldStyle, ShellOpacity, Palette and SurfacePulse; disable WorldEffects for HUD-only."
+      ],
+      "troubleshooting": "AEGIS READY / ARMED / FIRST CONTACT / RAID END.",
+      "commands": [
+        "INSTALL.cmd",
+        "DISABLE.cmd"
+      ],
+      "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
+      "installer": "INSTALL.cmd",
+      "rollback": "Reinstall 1.0.0 or restore installer backup. DISABLE.cmd moves only Aegis.",
+      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "filename": "PROXIMUS-ASCENDANT-AEGIS-v1.1.0-CELESTIAL-SHELL.zip",
+      "bytes": 16364,
+      "sha256": "8f2b7fbd2f59d4fa1620d96e272e93ff0cac94c04b375d5f711542e2fe3df189",
+      "history": [
+        {
+          "version": "1.0.0",
+          "filename": "PROXIMUS-ASCENDANT-AEGIS-v1.0.0.zip",
+          "bytes": 11643,
+          "sha256": "cd89a83e142cc68725d5b58148e0565fbd7455b74b0e283b20234ac586d04854"
+        }
+      ],
+      "changes": [
+        "Hex-cell membrane",
+        "Six palettes",
+        "Localized impact ripples",
+        "Original damage logic retained"
+      ],
+      "new": true
+    },
+    {
+      "name": "Vision Omega",
+      "version": "1.2.0",
+      "category": "Intelligence",
+      "description": "Clean Spectre replaces oversized actor cards with compact faction-colored frames and native skeletal joints where available. Choose Ascendant, Classic or Spectral skeleton styles, with optional tiny distance text.",
+      "status": "Development",
+      "requires": "Existing compatible ZevRo.SovereignVision.dll",
+      "component": "Client companion",
+      "compatibility": "Requires matching Sovereign Vision; Atelier optional. Preserves native range/contact budgets and does not change targeting or damage.",
+      "tutorial": [
+        "Install alongside matching Vision core and enable its overlay.",
+        "Turn Compact markers ON for replacement frames. Toggle OFF to restore the original boxes when Omega is inactive.",
+        "F12: LabelMode 0 for clean frames, 1 for distance, 2 for legacy cards. Choose Lightweight/Tactical/Cinematic and adjust detail range."
+      ],
+      "troubleshooting": "OMEGA READY / OMEGA CONTACT; missing native data is not fabricated.",
+      "commands": [
+        "INSTALL.cmd",
+        "DISABLE.cmd"
+      ],
+      "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
+      "installer": "INSTALL.cmd",
+      "rollback": "Reinstall v1.1.0 or restore backed-up DLL. DISABLE.cmd removes only Omega; turn Compact markers off in Vision.",
+      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "filename": "PROXIMUS-VISION-OMEGA-v1.2.0-CLEAN-SPECTRE.zip",
+      "bytes": 17481,
+      "sha256": "f5b2893ee3eac59077bccacc7c1d6826730ebdcf2ce02e0cfe22fc8c2372f796",
+      "history": [
+        {
+          "version": "1.1.0",
+          "filename": "PROXIMUS-VISION-OMEGA-v1.1.0-SKELETAL-ASCENSION.zip",
+          "bytes": 16075,
+          "sha256": "cc98cee52f220825494a2a2c51a980ac7dcdfcfae91e51769847c600c69d63d3"
+        },
+        {
+          "version": "1.0.0",
+          "filename": "PROXIMUS-VISION-OMEGA-v1.0.0.zip",
+          "bytes": 13201,
+          "sha256": "8c181eb85c369678a186fad3e31e568f6a36e0d733842e6f3e0981b3df94fb9d"
+        }
+      ],
+      "changes": [
+        "Clean frame-first mode",
+        "Three skeleton styles",
+        "Faction color palette",
+        "Adaptive detail presets"
+      ],
+      "new": true
+    },
+    {
+      "name": "Quest Command",
+      "version": "1.0.1",
+      "category": "Intelligence",
+      "description": "A focused quest navigator for Vision. Search active tasks by name or ID and locate matching spawned items or instantiated quest triggers, including experience and placement zones. Uses exact native condition IDs, not guessed coordinates.",
+      "status": "Development",
+      "requires": "Existing compatible ZevRo.SovereignVision.dll with Quest Atlas",
+      "component": "Client companion",
+      "compatibility": "Matching Vision Quest Atlas required. Non-positional or unspawned objectives can have no marker. No native Tasks-menu pin sync or quest completion changes.",
+      "tutorial": [
+        "Open Vision Home during a solo raid; scroll to QUEST COMMAND | ACTIVE TASKS.",
+        "Select an active quest and click Track this quest. Wait for discovery; use Objective locations to narrow the results.",
+        "Refresh focused scan after pickup; Scan all active restores broader scanning, Normal loot / exit restores usual loot mode."
+      ],
+      "troubleshooting": "QUEST COMMAND REQUEST / ZONE MATCH / ZONE NOT FOUND / ZONE SUMMARY.",
+      "commands": [
+        "INSTALL.cmd",
+        "DISABLE.cmd"
+      ],
+      "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • BepInEx + Harmony • PowerShell • .NET SDK (10 for server builds) • run installer against local assemblies.",
+      "installer": "INSTALL.cmd",
+      "rollback": "Reinstall 1.0.0 or DISABLE.cmd; original Vision remains.",
+      "note": "Original source-built package; latest runtime acceptance not independently verified.",
+      "filename": "PROXIMUS-QUEST-COMMAND-v1.0.1-ZONE-DISCOVERY.zip",
+      "bytes": 13656,
+      "sha256": "8385912cf8fc67375affc3854c2e1d2fc386cf9a04876ed2388e685762052943",
+      "history": [
+        {
+          "version": "1.0.0",
+          "filename": "PROXIMUS-QUEST-COMMAND-v1.0.0.zip",
+          "bytes": 12301,
+          "sha256": "570999cf8038c06e27e160d74bab6caca5cbd420e9be6568c2a5a5f7c9a25104"
+        }
+      ],
+      "changes": [
+        "Exact condition matching",
+        "ExperienceTrigger support",
+        "Focused scan",
+        "Progress-based rescans"
+      ],
+      "new": true
+    },
     {
       "name": "Medical Ascension",
       "version": "0.1.3",
@@ -443,33 +689,6 @@
       "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
     },
     {
-      "name": "Ascendant Aegis",
-      "version": "1.0.0",
-      "category": "Powers",
-      "status": "Development",
-      "requires": "",
-      "filename": "PROXIMUS-ASCENDANT-AEGIS-v1.0.0.zip",
-      "note": "Original release package.",
-      "description": "A rechargeable personal energy field with animated rings, impact ripples and projected deflection streaks. Absorbs supported native incoming health damage up to available charge; it does not redirect physical bullets or deal ricochet damage.",
-      "component": "Client",
-      "compatibility": "Standalone; no server changes. Divinity stacking is experimental; does not protect against every damage type.",
-      "tutorial": [
-        "Install separately; enter solo raid with field initially in standby.",
-        "Ctrl+Alt+B toggles the field. Observe charge on supported hits and recharge after delay.",
-        "F12 adjusts capacity, recharge, palette and effects; test without Divinity first."
-      ],
-      "troubleshooting": "BepInEx log: AEGIS READY / ARMED / FIRST CONTACT / RAID END.",
-      "bytes": 11643,
-      "sha256": "cd89a83e142cc68725d5b58148e0565fbd7455b74b0e283b20234ac586d04854",
-      "commands": [
-        "INSTALL.cmd",
-        "DISABLE.cmd"
-      ],
-      "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
-      "installer": "INSTALL.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
-    },
-    {
       "name": "Vision Atelier / Keystone",
       "version": "2.1.0",
       "category": "Intelligence",
@@ -520,33 +739,6 @@
       ],
       "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK 10 • exact local game assembly where installer checks it.",
       "installer": "REPAIR-CATALOG.cmd",
-      "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
-    },
-    {
-      "name": "Vision Omega",
-      "version": "1.0.0",
-      "category": "Intelligence",
-      "status": "Development",
-      "requires": "Existing compatible Sovereign Vision DLL; Atelier is optional.",
-      "filename": "PROXIMUS-VISION-OMEGA-v1.0.0.zip",
-      "note": "Original release package.",
-      "description": "Visual companion with customizable actor frames, native skeletal detail when available, faction palettes, health and optional resolved weapon labels. Uses existing Vision contact and budget data without changing core behavior.",
-      "component": "Client companion",
-      "compatibility": "Requires one existing compatible Vision core. Atelier optional; no guarantee of all bones/names; performance varies.",
-      "tutorial": [
-        "Install, enable existing Vision overlay.",
-        "Use Compact markers for Omega-only frames; turn Compact off to restore native boxes when Omega inactive.",
-        "F12 choose Lightweight, Tactical or Cinematic and tune DetailRange."
-      ],
-      "troubleshooting": "BepInEx log: OMEGA READY / OMEGA CONTACT; absent detail is not fabricated.",
-      "bytes": 13201,
-      "sha256": "8c181eb85c369678a186fad3e31e568f6a36e0d733842e6f3e0981b3df94fb9d",
-      "commands": [
-        "INSTALL.cmd",
-        "DISABLE.cmd"
-      ],
-      "requirements": "Windows desktop • legally acquired game + separate offline SPT 4.1.6 • BepInEx • PowerShell • .NET SDK • exact local game assembly where installer checks it.",
-      "installer": "INSTALL.cmd",
       "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
     },
     {
@@ -631,5 +823,5 @@
       "rollback": "Use the module-specific instructions and printed backups, with all SPT processes closed. Never delete registered custom-item server mods before removing their items from every profile."
     }
   ],
-  "edition": "02 / Ascendant Collection"
+  "edition": "03 / ASCENSION"
 }
