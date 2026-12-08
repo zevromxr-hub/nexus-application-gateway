@@ -205,3 +205,5 @@ button,.button{border-radius:8px}.primary{background:linear-gradient(110deg,#f0d
 @media(max-width:720px){.hero{min-height:unset;padding:36px 19px 22px}.hero-art{background:linear-gradient(90deg,#090f19e8,#090f1966),linear-gradient(0deg,#080e18c9,transparent 45%),url(art/hero.webp) center/cover}.creator-note{align-items:start;flex-direction:column;gap:14px;margin:22px 0}.creator-signature{border-left:0;border-top:1px solid #ffffff1f;padding:12px 0 0;text-align:left}.creator-signature strong{font-size:30px}.spotlight{min-height:320px;padding:25px 20px}.feature-art{background:linear-gradient(90deg,#080e18ee,#080e1899),url(art/module-01.webp) center/cover}.manual-hero{min-height:unset}.manual-hero-copy{padding:20px 40px 18px 16px}.module-preview img{max-height:220px}.oracle-icon{width:42px;height:42px}.status-legend{gap:6px}.directory-entry summary .release-status{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#snowfield{display:none}button:hover,.button:hover,.mod:hover{transform:none}}
 .module-preview+.module-preview{margin-top:16px}
+
+.tag.complete-package{color:#86efd1;border-color:#3f927c;background:#0d2e2c;font-weight:700}
