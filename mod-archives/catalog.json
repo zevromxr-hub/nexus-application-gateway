@@ -6,21 +6,22 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "category": "Powers",
-      "description": "COMMAND STABILITY retains the original creator-tested flying escort and independent Guardian while improving combat command reliability, diagnostics and fault isolation. Twin rotating ion cannons, selectable Interceptor, Assault and Overlord modes, energy pulse effects and hit/kill telemetry remain available when the native combat contract is ready.",
-      "status": "Creator-tested flight / stability patch",
+      "description": "HUNTER PROTOCOL upgrades the creator-tested Sentinel escort into a reactive combat companion. Twin articulated six-barrel rotary cannons, incoming-fire detection, independent pursuit, obstacle-aware flank attempts, alternating timed bursts, short moving tracers, muzzle flashes and spatial firing audio. Returns to formation after contact.",
+      "status": "Creator-tested foundation / Hunter upgrade",
       "requires": "",
       "component": "Client",
-      "compatibility": "Standalone client for audited offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No bot slots, bot profile changes, save items, movement changes or raid timer modifications. Uses native health damage and requires native hostile relation and clear line of sight. Guardian remains independent; isolate Aegis and Divinity for defensive tests. No Fika or live EFT.",
+      "compatibility": "Standalone client for matching offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Native hostility and unobstructed line required for damage. Guardian remains independent and operates within 7 m; no Fika or live EFT.",
       "tutorial": [
-        "Ctrl+Alt+N deploys or recalls; start in an open area. Ctrl+Alt+, cycles right/left/front; Ctrl+Alt+. toggles position hold.",
-        "Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive, Interceptor (recent incoming hostile attacker), Assault (nearest visible hostile AI), Overlord (up to four visible hostile AI, 1.5× damage each, 2.5-second minimum salvo interval). F12 > 05 | Combat > ModeSelector selects a mode directly while deployed if ConfigurationManager is installed.",
-        "Ctrl+Alt+M independently enables Guardian energy interception. The 600 energy default absorbs 85% of eligible remaining incoming damage within 7 m and clear path.",
-        "F12 > 05 | Combat: Range defaults to 80 m (10–150); PulseDamage defaults to 450 (10–1500), PulseInterval to .65 seconds (.30–5). Actual damage depends on native health and resistance mods. Test regular AI before Juggernauts.",
-        "F12 or closed-game BepInEx/config/com.zevro.proximus.sentinel.cfg customizes binds, modifier requirement, flight speed, combat and energy. Recall cancels combat. Every new deployment starts passive."
+        "Ctrl+Alt+N deploys or recalls; starts passive. Ctrl+Alt+, cycles formation; Ctrl+Alt+. holds position or resumes follow.",
+        "Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive, Interceptor (responds to incoming fire), Assault (incoming attackers or visible hostile AI), and Overlord (18-round bursts and 25% more per-round damage). F12 > 05 | Combat > ModeSelector directly selects a mode.",
+        "In Interceptor, incoming hostile shot trajectories trigger pursuit even on some misses; if the native shot hook is unavailable, incoming damage is the fallback. The drone attempts a clear stand-off firing position, then returns to escort.",
+        "Ctrl+Alt+M enables Guardian, 600 energy and 85% of eligible remaining damage by default; works within 7 m with clear path. Guardian is out of range during long pursuits.",
+        "F12 > 05 | Combat: Range 80 m default (10–150); PursuitRange 45 m (10–60); EngagementDistance 8 m (4–15); PursuitSpeed 22 m/s (4–40); ShotDamage 14 (2–35); CombinedRPM 960 (120–1200); BurstRest 0.40s (0.15–3); ShotVolume 0.45 (0–1). Old pulse settings no longer control damage.",
+        "The HUD reports individual rounds, hits, kills, sensor mode and flight state. Timed native health requests are not full native projectile/armor simulation; actual damage depends on native resistance. Test ordinary AI before bosses."
       ],
-      "troubleshooting": "Deploy in open space; use Ctrl+Alt+Insert twice or select Assault in F12. The HUD shows mode, engagement readiness, no nearby AI, unknown hostile relation, obstructed line of sight, missing native bridge or resisted damage. Run DIAGNOSTICS.cmd after the raid for a Sentinel-only log excerpt. Command Stability is a source-checked corrective release; native combat acceptance still needs a local raid test.",
+      "troubleshooting": "Deploy in open terrain and select Interceptor with one Insert chord. Check sensor status, attacker lock, hunting/flanking, rotary bursts and return. Run DIAGNOSTICS.cmd for Sentinel-only logs. If the native shot observer reports zero paths, damage fallback remains available. Source and mesh validation completed; install compiles against the exact target game build.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd",
@@ -28,12 +29,18 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Close SPT. Reinstall the archived Genesis ZIP, restore a prior Sentinel backup from C:/SPT/Proximus, or run DISABLE.cmd to archive only Sentinel. No custom save items.",
-      "note": "One complete ZIP upgrades only the Sentinel DLL. Genesis and Combat Ascension remain available in previous releases; no prerequisite package.",
-      "filename": "PROXIMUS-SENTINEL-v0.2.1-COMMAND-STABILITY.zip",
-      "bytes": 550495,
-      "sha256": "7f9cf903becbe8eb0cad7e28724ea95dd6177c2f041d74d90de6586ba2fa895e",
+      "rollback": "Close SPT. Reinstall archived Command Stability 0.2.1, restore the automatically backed-up DLL from C:/SPT/Proximus, or DISABLE.cmd to archive Sentinel only.",
+      "note": "One complete ZIP upgrades Sentinel only. No prerequisite Sentinel package. Command Stability remains available as rollback.",
+      "filename": "PROXIMUS-SENTINEL-v0.3.0-HUNTER-PROTOCOL.zip",
+      "bytes": 1002064,
+      "sha256": "5be84666570d714143e4b7d57058f83f385305f325128d7bd20d820d36a0a6be",
       "history": [
+        {
+          "version": "0.2.1",
+          "filename": "PROXIMUS-SENTINEL-v0.2.1-COMMAND-STABILITY.zip",
+          "bytes": 550495,
+          "sha256": "7f9cf903becbe8eb0cad7e28724ea95dd6177c2f041d74d90de6586ba2fa895e"
+        },
         {
           "version": "0.2.0",
           "filename": "PROXIMUS-SENTINEL-v0.2.0-COMBAT-ASCENSION.zip",
@@ -48,12 +55,12 @@
         }
       ],
       "changes": [
-        "Independent Insert backup bind and complete-chord input detection",
-        "Direct F12 combat mode selection and passive deployment reset",
-        "Mode status visible even when native combat unavailable",
-        "Combat fault isolation, cooldown retry and cached reflection",
-        "Per-actor scan isolation and explicit engagement diagnostics",
-        "Unchanged original flight, model, Guardian and previous-build rollback"
+        "Native incoming shot observation with damage fallback",
+        "Autonomous bounded pursuit, flank attempts and formation return",
+        "Twin six-barrel independently articulated rotary clusters",
+        "12-round alternating bursts; 18-round Overlord bursts",
+        "Short moving tracers, muzzle flashes and spatial audio",
+        "Individual round/hit/kill telemetry and configurable tether, cadence and power"
       ],
       "new": true,
       "files": [
@@ -79,18 +86,23 @@
         "ion cannon",
         "command stability",
         "insert",
-        "diagnostics"
+        "diagnostics",
+        "hunter protocol",
+        "rotary cannon",
+        "pursuit",
+        "incoming fire",
+        "flanking"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Command Stability ZIP and extract outside SPT. Open START-HERE.txt; no previous Sentinel version required.",
+        "Download the single Hunter Protocol ZIP; extract outside SPT and open START-HERE.txt. No earlier package is required.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.2.1 COMMAND STABILITY installed. Restart SPT, deploy in open terrain and test Assault on ordinary hostile AI before a boss. If needed, run DIAGNOSTICS.cmd."
+        "Wait for SENTINEL 0.3.0 HUNTER PROTOCOL installed. Restart SPT, deploy in open terrain, and test Interceptor on ordinary hostile AI before a boss. Run DIAGNOSTICS.cmd if needed."
       ],
       "releaseStatus": "up-to-date",
-      "art": "art/sentinel-combat.webp",
+      "art": "art/sentinel-hunter.webp",
       "artKind": "model",
-      "artCaption": "Studio render of the actual original Combat Ascension mesh with twin ion cannons. In-game lighting and materials may differ."
+      "artCaption": "Studio render of the actual Hunter Protocol twin six-barrel cannon mesh. In-game lighting and materials may differ."
     },
     {
       "name": "Spectral Velocity",
