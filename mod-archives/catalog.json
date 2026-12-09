@@ -6,26 +6,26 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "category": "Powers",
-      "description": "Thunderstrike brings a cinematic rotary cannon to Raven: a real configurable barrel wind-up, heavy original explosive reports, a rising motor whine, report-gated low rotary growl and layered soft-edged muzzle flashes. The stabilized flight, cyan nonlethal suppression, and Overlord balance remain intact.",
-      "status": "Creator-tested Raven foundation / Thunderstrike audio and visual upgrade",
+      "description": "Hellfire redesigns the rotary cannon with fine feathered moving tracers, warm textured flame flashes, a pronounced mechanical wind-up, aggressive original heavy reports and rotary roar. Escort and return navigation use clearance-checked player breadcrumbs, close formation and persistent detours.",
+      "status": "Creator-tested Raven and Thunderstrike foundation / Hellfire refinement",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone client for matching offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Native hostility and unobstructed line required for damage. Guardian remains independent and operates within 7 m; no Fika or live EFT. Suppression uses the audited native BotMemory.SetUnderFire(IPlayer), ShootData.EndShoot and BlockFor(float) responses; AI overhaul behavior may differ. No new dependency or health damage in Suppressor.",
       "tutorial": [
         "Ctrl+Alt+N deploys or recalls; starts passive. Ctrl+Alt+, cycles formation; Ctrl+Alt+. holds position or resumes follow.",
         "Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor → Passive. F12 > 05 | Combat > ModeSelector directly selects a mode.",
-        "Choose Suppressor for nonlethal support: cyan tracers and a 0.65s native firing delay at burst onset, no more often than once per 2.5s. SUP / SIGNAL / WINDOW counters distinguish rounds, under-fire calls and delay calls. AI overhaul behavior can differ. SupportOnly=true limits modes to Passive and Suppressor.",
-        "Interceptor responds to incoming hostile shot trajectories, with damage fallback. The drone holds a clear firing perch using distance hysteresis, persistent waypoints and calmer banking, then returns to escort.",
-        "The gun barrels wind up before their first round; watch ROTARY / WINDING UP. Once spinning, uninterrupted bursts do not repeat a full wind-up. All active combat modes use the new effects.",
+        "Choose Suppressor for nonlethal support: pale blue-white tracers and a 0.65s native firing delay at burst onset, no more often than once per 2.5s. SUP / SIGNAL / WINDOW counters distinguish rounds, under-fire calls and delay calls. AI overhaul behavior can differ. SupportOnly=true limits modes to Passive and Suppressor.",
+        "Interceptor responds to incoming hostile shot trajectories with damage fallback. Combat firing perch remains; escort and return now use recent player breadcrumbs, close trailing formation and committed detours.",
+        "After alignment and clear line, a 1.45-second mechanical wind-up accelerates both barrels. HUD displays ROTARY / WIND-UP percentage; uninterrupted bursts retain spin.",
         "Ctrl+Alt+M enables Guardian, 600 energy and 85% of eligible remaining damage by default; works within 7 m with clear path. Guardian is out of range during long pursuits.",
         "F12 > 05 | Combat: Range 80 m default (10–150); PursuitRange 45 m (10–60); EngagementDistance 8 m (4–15); PursuitSpeed 22 m/s (4–40); ShotDamage 14 (2–35); CombinedRPM 960 (120–1200); BurstRest 0.40s (0.15–3); ShotVolume 0.45 (0–1). Old pulse settings no longer control damage.",
-        "F12 > 06 | Thunderstrike: ReportGain 1.65 (0.5–2, capped at unity); SpinUpSeconds 0.85 (0.4–2); MuzzleFlashScale 1.0 (0.3–1.6); RumbleVolume 0.38 (0–1). Existing ShotVolume and SpoolVolume retained; ShotVolume zero mutes all gun audio.",
+        "F12 > 07 | Hellfire: ReportGain 2.5 (0.5–3, capped at unity); SpinUpSeconds 1.45 (0.6–2.5); MuzzleFlashScale 1.0 (0.3–1.6); RumbleVolume 0.85 (0–1). Existing ShotVolume and SpoolVolume retained; ShotVolume zero mutes all gun audio.",
         "The HUD reports individual rounds, hits, kills, sensor mode and flight state. Timed native health requests are not full native projectile/armor simulation; actual damage depends on native resistance. Test ordinary AI before bosses.",
         "Overlord balance: default 14 HP requested per round (previously 17.5), max 26 (previously 35). Interceptor and Assault are unchanged."
       ],
-      "troubleshooting": "Check blue tracers, FIRING PERCH and the SUP / SIGNAL / WINDOW counters. If WINDOW remains zero or tracers are absent, run DIAGNOSTICS.cmd for native contract and tracer shader messages. AI overhaul reactions may differ. For sound or muzzle issues, check ShotVolume, ReportGain, SpoolVolume, RumbleVolume and MuzzleFlashScale; DIAGNOSTICS.cmd captures isolated audio and shader errors.",
+      "troubleshooting": "Test Passive escort around corners and stairways, then Suppressor. HUD states CLOSE, BREADCRUMB and DETOUR indicate routing; physically narrow passages may still require recall and redeploy. For tracer or audio issues run DIAGNOSTICS.cmd; adjust 07 | Hellfire and 05 | Combat audio settings. Suppressor SUP / SIGNAL / WINDOW counters distinguish rounds, under-fire and native delay calls.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd",
@@ -33,12 +33,18 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Close SPT. Reinstall archived Raven Stabilization 0.4.1, Raven Protocol 0.4.0 or Rotary Thunder 0.3.1, or restore the automatically backed-up Sentinel DLL. DISABLE.cmd archives Sentinel only.",
+      "rollback": "Close SPT. Reinstall archived Thunderstrike 0.4.2 or Raven Stabilization 0.4.1, or restore the automatically backed-up Sentinel DLL. DISABLE.cmd archives Sentinel only.",
       "note": "Complete standalone release. No previous package required. SupportOnly is optional and defaults off; deployment always starts Passive.",
-      "filename": "PROXIMUS-SENTINEL-v0.4.2-THUNDERSTRIKE.zip",
-      "bytes": 1838904,
-      "sha256": "64eba3b183f870677d3a6c0b84453388be12142d2e1a4332c1048d813a841ee7",
+      "filename": "PROXIMUS-SENTINEL-v0.4.3-HELLFIRE.zip",
+      "bytes": 1260833,
+      "sha256": "ac306da456a2575b801a768bb3408053c9152ba85f03d6d7ce2de2c69233f1cf",
       "history": [
+        {
+          "version": "0.4.2",
+          "filename": "PROXIMUS-SENTINEL-v0.4.2-THUNDERSTRIKE.zip",
+          "bytes": 1838904,
+          "sha256": "64eba3b183f870677d3a6c0b84453388be12142d2e1a4332c1048d813a841ee7"
+        },
         {
           "version": "0.4.1",
           "filename": "PROXIMUS-SENTINEL-v0.4.1-RAVEN-STABILIZATION.zip",
@@ -83,10 +89,11 @@
         }
       ],
       "changes": [
-        "AUDIO • Four original heavy rotary reports, stronger spatial presence and a continuous low growl gated by actual shots.",
-        "ANIMATION • 0.85-second default physical spin-up before opening fire; adjustable in F12.",
-        "VISUAL • Broad muzzle bloom, white-hot core and transverse flare on each barrel.",
-        "RETAINED • 0.4.1 flight stabilization, nonlethal Suppressor, Overlord damage balance, original mesh and Guardian."
+        "VFX • Fine feathered tracers, warm textured flame plume and fast soft bloom; removes opaque wedges and lingering cyan bars.",
+        "AUDIO • Rebuilt explosive reports, rough rotary roar, gear-tooth mechanical motor and stronger spatial presence.",
+        "ANIMATION • Aligned 1.45s default wind-up, HUD spin percentage, reset on new target.",
+        "FLIGHT • Clearance-checked breadcrumbs, close centerline formation and committed detours for escort and return.",
+        "RETAINED • Native Suppressor zero damage, Overlord balance, original drone mesh and independent Guardian."
       ],
       "new": true,
       "files": [
@@ -139,13 +146,17 @@
         "muzzle flash",
         "wind up",
         "spin up",
-        "rotary growl"
+        "rotary growl",
+        "hellfire",
+        "breadcrumb",
+        "escort routing",
+        "mechanical windup"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Thunderstrike ZIP; extract outside SPT and open START-HERE.txt. No earlier package is required.",
+        "Download the single Hellfire ZIP; extract outside SPT and open START-HERE.txt. No previous package is required.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.4.2 THUNDERSTRIKE installed. Restart SPT and test on ordinary hostile AI. Listen for spin-up and rotary reports, observe the larger muzzle flash and cyan tracers; adjust F12 settings as needed."
+        "Wait for SENTINEL 0.4.3 HELLFIRE installed. Restart SPT; test Passive navigation then Suppressor. Adjust 07 | Hellfire settings if desired."
       ],
       "releaseStatus": "up-to-date",
       "art": "art/sentinel-raven.webp",
@@ -1824,6 +1835,21 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.4.3",
+        "date": "2026-12-08",
+        "title": "HELLFIRE",
+        "kind": "Audio + VFX + Flight",
+        "summary": "Hellfire redesigns the rotary cannon with fine feathered moving tracers, warm textured flame flashes, a pronounced mechanical wind-up, aggressive original heavy reports and rotary roar. Escort and return navigation use clearance-checked player breadcrumbs, close formation and persistent detours.",
+        "changes": [
+          "VFX • Fine feathered tracers, warm textured flame plume and fast soft bloom; removes opaque wedges and lingering cyan bars.",
+          "AUDIO • Rebuilt explosive reports, rough rotary roar, gear-tooth mechanical motor and stronger spatial presence.",
+          "ANIMATION • Aligned 1.45s default wind-up, HUD spin percentage, reset on new target.",
+          "FLIGHT • Clearance-checked breadcrumbs, close centerline formation and committed detours for escort and return.",
+          "RETAINED • Native Suppressor zero damage, Overlord balance, original drone mesh and independent Guardian."
+        ]
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.4.2",
