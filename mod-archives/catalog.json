@@ -348,13 +348,13 @@
         "Nonlethal Suppressor and independent Guardian"
       ],
       "voiceShowcase": {
-        "title": "Machina Onslaught",
-        "version": "0.10.5",
+        "title": "Machina Resolve",
+        "version": "0.10.6",
         "label": "Creator edition · private",
         "publicVersion": "0.10.0",
-        "summary": "Sentinel’s 31 recorded machine voice cues now support encounter continuity. The first contact announcement completes before pursuit; subsequent eligible contacts in the same encounter reuse that authorization. A short clearance scan bridges target changes before returning to formation. Overlord retains its rotary-first missile sequence.",
+        "summary": "Sentinel’s 31 recorded cues use stable encounter commitment. An opening announcement is reserved before pursuit and survives brief contact loss. The current contact is retained through short range or visibility interruptions, and follow-up contacts continue the same encounter.",
         "art": "art/sentinel-dreadwing.webp",
-        "artCaption": "Dreadwing studio model — Onslaught refines encounter continuity, not the warframe.",
+        "artCaption": "Dreadwing studio model — Resolve updates encounter continuity, not the warframe.",
         "stats": [
           {
             "value": "31",
@@ -424,10 +424,10 @@
         ],
         "profiles": [
           {
-            "version": "0.10.5",
-            "name": "Machina Ascendant / Onslaught",
+            "version": "0.10.6",
+            "name": "Machina Ascendant / Resolve",
             "availability": "Private creator edition",
-            "detail": "The same 31 recorded cues, no additional processing. Onslaught adds continuous encounter handling; v0.10.4 remains the private rollback."
+            "detail": "The same 31 recorded cues, unchanged audio. Resolve stabilizes contact continuity; v0.10.5 remains the private rollback."
           },
           {
             "version": "0.10.1",
@@ -450,9 +450,10 @@
           "Custom voice WAVs take precedence. Back up existing overrides outside BepInEx/config/Proximus/Sentinel to hear the embedded profile. Use your own or appropriately licensed recordings.",
           "Private Command only: F12 > 20 | Combat Commitment > VoiceBeforeWeapons (default on). The combat cue finishes before the first rotary burst; Overlord then announces a missile and waits for that cue to finish before launching, provided its live target and clear path remain valid. Set false to restore the previous sequence.",
           "Private Vanguard only: F12 > 20 | Combat Commitment > VoiceBeforePursuit (default on). A new contact is tracked while the drone remains in its normal escort/patrol; pursuit starts after mode and contact speech completes. Set false for v0.10.3 approach timing. The existing VoiceBeforeWeapons setting still controls firing sequence.",
-          "Private Onslaught only: F12 > 20 | Combat Commitment > ContinuousEncounter (default on), EncounterClearSeconds (default 3, range 1–8). An opening cue authorizes the encounter; subsequent target locks continue without repeating that cue. After the uninterrupted clearance window, the drone returns. Disable ContinuousEncounter for v0.10.4 timing."
+          "Private Onslaught only: F12 > 20 | Combat Commitment > ContinuousEncounter (default on), EncounterClearSeconds (default 3, range 1–8). An opening cue authorizes the encounter; subsequent target locks continue without repeating that cue. After the uninterrupted clearance window, the drone returns. Disable ContinuousEncounter for v0.10.4 timing.",
+          "Private Resolve: existing F12 Combat Commitment switches remain supported. Temporary range holds preserve the current contact while keeping actual weapon range and clearance unchanged. The opening encounter cue does not restart on brief target gaps."
         ],
-        "compatibility": "Same standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914 target. Encounter continuity uses existing target acquisition, line checks, mode restrictions, range and tether. No changes to damage, models, movement settings or recordings. Private local compilation and raid testing remain necessary.",
+        "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. Existing mode restrictions, actual weapon range, line checks, tether, damage, assets, and recordings retained. Private local compilation and raid testing remain necessary.",
         "privacy": "Creator edition documentation only. No private recordings, downloadable private ZIPs or private file links are hosted here."
       }
     },
@@ -2126,6 +2127,22 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.10.6",
+        "date": "2026-12-09",
+        "title": "MACHINA RESOLVE",
+        "kind": "Creator edition / stable encounter commitment",
+        "summary": "Retained contact identity and encounter-level announcement continuity reduce repeated target selection and voice resets. Public download remains v0.10.0.",
+        "changes": [
+          "STABILITY • Brief range excursions retain the current contact without extending the actual weapon range.",
+          "CONTINUITY • A temporary loss of contact does not replay the encounter’s opening announcement.",
+          "FLOW • Competing contacts do not preempt a valid lock; persistent obstruction or a completed contact permits the next selection.",
+          "PRESENTATION • Brief alignment interruptions retain wind-up; cancelled missile announcements have a retry cooldown.",
+          "AVAILABILITY • Creator edition documentation only; public download unchanged."
+        ],
+        "private": true
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.10.5",
