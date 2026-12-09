@@ -6,10 +6,10 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "category": "Powers",
-      "description": "Hellstorm adds two three-cell dorsal rocket pods to Overlord, with visible ammunition, moving projectiles, smoke and spatial audio, and bounded hostile-only explosion effects. Resonance rotary audio, Guardian, flight and nonlethal Suppressor remain unchanged.",
-      "status": "Creator-tested foundation / Hellstorm first release",
+      "description": "Inferno rebuilds the Overlord missile experience with a clearly visible accelerating rocket, ignition flash, lingering textured smoke, large layered fireballs, embers and a heavy spatial explosion with a reflection tail. Rocket damage is reduced and timed after the initial explosion; the drone briefly pauses new rotary rounds to let the missile take center stage. Guardian, escort and nonlethal Suppressor remain intact.",
+      "status": "Creator-tested Hellstorm foundation / Inferno presentation upgrade",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone client for exact offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Guardian remains independent within 7 m. Suppressor requests native BotSteering.LookToPoint(Vector3) and a brief native firing delay. Sentinel is not a native enemy target; bots may override the look request. No Fika or live EFT. No extra dependencies; Suppressor makes zero health damage requests. Hellstorm is optional, Overlord-only; requires no extra DLL or server mod. The rocket effect uses native explosion-type health requests, not native grenade physics.",
@@ -27,11 +27,13 @@
         "After alignment and wind-up, continuous spatial rotary audio starts on the first accepted round and stops with a short release; no per-round overlapping audio sources. Existing shot cadence and burst logic remain.",
         "F12 > 10 | Resonance: TailMix 0.65; LoopPitch 1.0 (0.75–1.25). ShotVolume, ReportGain and RotaryMix retain their meaning; RumbleVolume now controls release ambience.",
         "Optional custom audio: place canonical 48 kHz mono 16-bit PCM WAV, max 10 seconds, under BepInEx/config/Proximus/Sentinel: rotary-loop.wav, rotary-tail.wav, windup.wav. Use your own or licensed recordings. Loaded on deploy; invalid files fall back.",
-        "F12 > 11 | Hellstorm: Enabled (true), LaunchInterval (5 seconds), ReloadSeconds (24 seconds), BlastDamage (115), BlastRadius (3.5 m), RocketVolume (0.65 relative to ShotVolume).",
         "Deploy on open terrain and choose Overlord. Watch the six visible rocket cells and HELLSTORM FIRE / HIT counters. Rockets need a stable aligned firing perch, clear path, overhead clearance and separation from the owner. One projectile at a time; target point sampled at launch.",
-        "A rocket stops on detected solid geometry and uses a bounded clear-line hostile-only explosion effect. Suppressor, Assault, Interceptor and Passive cannot launch rockets. Switch mode or recall to cancel an in-flight rocket."
+        "A rocket stops on detected solid geometry and uses a bounded clear-line hostile-only explosion effect. Suppressor, Assault, Interceptor and Passive cannot launch rockets. Switch mode or recall to cancel an in-flight rocket.",
+        "F12 > 11 | Hellstorm: Enabled (true); LaunchInterval 5s; ReloadSeconds 24s; CinematicBlastDamage 45 (15–65; replaces old BlastDamage); BlastRadius 3.5m; RocketVolume 0.65 (independent of cannon volume, ShotVolume zero mutes everything).",
+        "Inferno has nominal unobstructed flight of 0.78–1.85 seconds; new rotary rounds pause during flight and the 0.12s impact delay. Already queued rounds can still resolve. Watch for the bright flash, layered explosion and smoke; wounded AI may still die.",
+        "Optional canonical mono 48 kHz 16-bit WAV overrides: rocket-launch.wav, rocket-flight.wav, rocket-impact.wav. All three default sounds are embedded."
       ],
-      "troubleshooting": "Test Passive at open doors and stairs, check COMPACT then full size. Closed or blocked doors remain impassable. DRONE-LINE indicates sampled clear trajectories, not native target or hit. DIAGNOSTICS.cmd gathers logs; zero count is inconclusive. Tune RotaryMix and CadenceMultiplier in F12. If custom audio is rejected, verify its canonical PCM header. For quiet bursts increase RotaryMix slightly; the default 0.46 trim remains. For Hellstorm, test Woods or Shoreline first. WAIT PERCH, WAIT ALIGN, OPEN SPACE ONLY and OWNER NEAR indicate intentional gates. Disable 11 | Hellstorm > Enabled for rotary-only Overlord. DIAGNOSTICS.cmd captures launch and positive health receipt counts.",
+      "troubleshooting": "Test Passive at open doors and stairs, check COMPACT then full size. Closed or blocked doors remain impassable. DRONE-LINE indicates sampled clear trajectories, not native target or hit. DIAGNOSTICS.cmd gathers logs; zero count is inconclusive. Tune RotaryMix and CadenceMultiplier in F12. If custom audio is rejected, verify its canonical PCM header. For quiet bursts increase RotaryMix slightly; the default 0.46 trim remains. For Hellstorm, test Woods or Shoreline first. WAIT PERCH, WAIT ALIGN, OPEN SPACE ONLY and OWNER NEAR indicate intentional gates. Disable 11 | Hellstorm > Enabled for rotary-only Overlord. DIAGNOSTICS.cmd captures launch and positive health receipt counts. For quiet missile effects, check RocketVolume and that ShotVolume is not zero. Look for three SENTINEL ROCKET AUDIO READY entries, HELLSTORM LAUNCH and IMPACT in diagnostics. If needed, disable Hellstorm.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd",
@@ -39,12 +41,18 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Reinstall archived Resonance 0.4.6 or restore automatically backed-up Sentinel DLL with SPT closed. DISABLE.cmd archives Sentinel only.",
-      "note": "Complete standalone release. No previous package required. SupportOnly remains optional; deployment always starts Passive. New rocket pilot has source/package validation; in-raid acceptance is the next test.",
-      "filename": "PROXIMUS-SENTINEL-v0.5.0-HELLSTORM.zip",
-      "bytes": 1548594,
-      "sha256": "16e3cbbdaac1826071211e11624e8b45283fd5e197535f2999022ac256e00343",
+      "rollback": "Reinstall archived Hellstorm 0.5.0 or restore automatically backed-up Sentinel DLL with SPT closed. DISABLE.cmd archives Sentinel only.",
+      "note": "Complete standalone release. No previous package required. SupportOnly remains optional; deployment always starts Passive. Inferno source/package checks passed; target installer builds against the local game.",
+      "filename": "PROXIMUS-SENTINEL-v0.5.1-INFERNO.zip",
+      "bytes": 1867309,
+      "sha256": "f5a8e5b1ce5f2d8a0ac1dea4b47093938a7d9b10d1ed821c75d4563be98edfb0",
       "history": [
+        {
+          "version": "0.5.0",
+          "filename": "PROXIMUS-SENTINEL-v0.5.0-HELLSTORM.zip",
+          "bytes": 1548594,
+          "sha256": "16e3cbbdaac1826071211e11624e8b45283fd5e197535f2999022ac256e00343"
+        },
         {
           "version": "0.4.6",
           "filename": "PROXIMUS-SENTINEL-v0.4.6-RESONANCE.zip",
@@ -119,10 +127,10 @@
         }
       ],
       "changes": [
-        "OVERLORD • Six visible dorsal rocket cells with independently timed replenishment, and a single pooled moving projectile.",
-        "EFFECTS • Soft exhaust and impact smoke/flash, original spatial launch and impact sounds, optional WAV overrides.",
-        "BALANCE • Clear-path, open-space and owner-distance gates. Bounded explosion-type health requests for confirmed hostile AI only.",
-        "RETAINED • No edits to rotary firing logic, Suppressor, Guardian, flight, AI budgets or other mods; optional Hellstorm toggle."
+        "VISUALS • Enlarged moving missile, ignition flash, white-hot motor, textured smoke, expanding layered fireballs, embers and lingering smoke using a bounded sprite pool.",
+        "AUDIO • Three original spatial launch, exhaust and impact samples; separate gain and audio diagnostics.",
+        "BALANCE • Reduced default blast damage from 115 to 45; damage follows the first visible explosion; new rotary rounds pause briefly during the missile sequence.",
+        "RETAINED • Six-cell pods, clearance gates, escort, flight, Guardian, nonlethal Suppressor and other mods."
       ],
       "new": true,
       "files": [
@@ -197,13 +205,18 @@
         "explosion",
         "blast damage",
         "rocket cooldown",
-        "rocket volume"
+        "rocket volume",
+        "inferno",
+        "missile launch",
+        "fireball",
+        "rocket audio",
+        "cinematic blast damage"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Hellstorm ZIP; extract outside SPT and read START-HERE.txt. No earlier package required.",
+        "Download the single Inferno ZIP; extract outside SPT and read START-HERE.txt. No earlier package required.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.5.0 HELLSTORM installed. Restart SPT, deploy, then test Overlord in open terrain from cover and monitor the Hellstorm HUD."
+        "Wait for SENTINEL 0.5.1 INFERNO installed. Restart SPT, deploy, then test Overlord in open terrain from cover and monitor the Hellstorm HUD."
       ],
       "releaseStatus": "up-to-date",
       "art": "art/sentinel-raven.webp",
@@ -1882,6 +1895,20 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.5.1",
+        "date": "2026-12-08",
+        "title": "INFERNO",
+        "kind": "Missile VFX, sound and balance",
+        "summary": "Inferno rebuilds the Overlord missile experience with a clearly visible accelerating rocket, ignition flash, lingering textured smoke, large layered fireballs, embers and a heavy spatial explosion with a reflection tail. Rocket damage is reduced and timed after the initial explosion; the drone briefly pauses new rotary rounds to let the missile take center stage. Guardian, escort and nonlethal Suppressor remain intact.",
+        "changes": [
+          "VISUALS • Enlarged moving missile, ignition flash, white-hot motor, textured smoke, expanding layered fireballs, embers and lingering smoke using a bounded sprite pool.",
+          "AUDIO • Three original spatial launch, exhaust and impact samples; separate gain and audio diagnostics.",
+          "BALANCE • Reduced default blast damage from 115 to 45; damage follows the first visible explosion; new rotary rounds pause briefly during the missile sequence.",
+          "RETAINED • Six-cell pods, clearance gates, escort, flight, Guardian, nonlethal Suppressor and other mods."
+        ]
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.5.0",
