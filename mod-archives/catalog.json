@@ -1,30 +1,30 @@
 {
   "schema": 5,
   "title": "ZevArchives | PROXIMUS Mod Archives",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "target": "Offline solo SPT 4.1.6",
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "category": "Powers",
-      "description": "RAVEN PROTOCOL evolves the creator-tested Hunter escort into a sculpted armored drone with a dark, narrow optical visor, segmented rotor shrouds and reinforced twin rotary cannon receivers. New nonlethal Suppressor mode hunts and flanks nearby hostiles, fires blue near-miss tracers and signals native AI under-fire behavior. Overlord keeps its 18-round pursuit bursts with a deliberate damage reduction.",
-      "status": "Creator-tested Hunter foundation / Raven upgrade",
+      "description": "Raven Stabilization refines the armored Sentinel companion with a steady firing perch, persistent flanking routes, brighter blue nonlethal tracers, and a brief native firing delay during Suppressor bursts. The Raven mesh, rotary audio, Overlord balance and standalone installation remain intact.",
+      "status": "Creator-tested Raven foundation / stabilization update",
       "requires": "",
       "component": "Client",
-      "compatibility": "Standalone client for matching offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Native hostility and unobstructed line required for damage. Guardian remains independent and operates within 7 m; no Fika or live EFT. Suppression uses the audited native BotMemory.SetUnderFire(IPlayer) response; AI overhaul behavior may differ. No new dependency or health damage in Suppressor.",
+      "compatibility": "Standalone client for matching offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Native hostility and unobstructed line required for damage. Guardian remains independent and operates within 7 m; no Fika or live EFT. Suppression uses the audited native BotMemory.SetUnderFire(IPlayer), ShootData.EndShoot and BlockFor(float) responses; AI overhaul behavior may differ. No new dependency or health damage in Suppressor.",
       "tutorial": [
         "Ctrl+Alt+N deploys or recalls; starts passive. Ctrl+Alt+, cycles formation; Ctrl+Alt+. holds position or resumes follow.",
         "Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor → Passive. F12 > 05 | Combat > ModeSelector directly selects a mode.",
-        "Choose Suppressor for nonlethal support: same pursuit as Overlord, blue near-miss tracers and native under-fire signals. Native AI decides how to respond; it is not a forced stun. HUD SUP ROUNDS / SIGNALS confirms activity. Set SupportOnly=true to restrict mode selection to Passive and Suppressor.",
-        "In Interceptor, incoming hostile shot trajectories trigger pursuit even on some misses; if the native shot hook is unavailable, incoming damage is the fallback. The drone attempts a clear stand-off firing position, then returns to escort.",
+        "Choose Suppressor for nonlethal support: cyan tracers and a 0.65s native firing delay at burst onset, no more often than once per 2.5s. SUP / SIGNAL / WINDOW counters distinguish rounds, under-fire calls and delay calls. AI overhaul behavior can differ. SupportOnly=true limits modes to Passive and Suppressor.",
+        "Interceptor responds to incoming hostile shot trajectories, with damage fallback. The drone holds a clear firing perch using distance hysteresis, persistent waypoints and calmer banking, then returns to escort.",
         "Ctrl+Alt+M enables Guardian, 600 energy and 85% of eligible remaining damage by default; works within 7 m with clear path. Guardian is out of range during long pursuits.",
         "F12 > 05 | Combat: Range 80 m default (10–150); PursuitRange 45 m (10–60); EngagementDistance 8 m (4–15); PursuitSpeed 22 m/s (4–40); ShotDamage 14 (2–35); CombinedRPM 960 (120–1200); BurstRest 0.40s (0.15–3); ShotVolume 0.45 (0–1). Old pulse settings no longer control damage.",
         "For louder rotary fire, F12 > 05 | Combat > ShotVolume: try 0.65. SpoolVolume defaults to 0.30 relative to ShotVolume; zero disables the barrel motor. ShotVolume zero mutes all gun audio.",
         "The HUD reports individual rounds, hits, kills, sensor mode and flight state. Timed native health requests are not full native projectile/armor simulation; actual damage depends on native resistance. Test ordinary AI before bosses.",
         "Overlord balance: default 14 HP requested per round (previously 17.5), max 26 (previously 35). Interceptor and Assault are unchanged."
       ],
-      "troubleshooting": "For Suppressor, deploy and select the new mode. Blue tracers show the visual firing lane; SUP ROUNDS and SIGNALS distinguish visual rounds from native pressure notifications. If zero signals or unexpected behavior, run DIAGNOSTICS.cmd. Native response depends on AI settings and other AI mods.",
+      "troubleshooting": "Check blue tracers, FIRING PERCH and the SUP / SIGNAL / WINDOW counters. If WINDOW remains zero or tracers are absent, run DIAGNOSTICS.cmd for native contract and tracer shader messages. AI overhaul reactions may differ.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd",
@@ -32,12 +32,18 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Close SPT. Reinstall archived Rotary Thunder 0.3.1 or restore the automatically backed-up Sentinel DLL. DISABLE.cmd archives Sentinel only.",
+      "rollback": "Close SPT. Reinstall archived Raven Protocol 0.4.0 or Rotary Thunder 0.3.1, or restore the automatically backed-up Sentinel DLL. DISABLE.cmd archives Sentinel only.",
       "note": "Complete standalone release. No previous package required. SupportOnly is optional and defaults off; deployment always starts Passive.",
-      "filename": "PROXIMUS-SENTINEL-v0.4.0-RAVEN-PROTOCOL.zip",
-      "bytes": 1816445,
-      "sha256": "420b485dd3160b445ac457104aecb1f0ae5d5b8203353ac74c10add0ae76cead",
+      "filename": "PROXIMUS-SENTINEL-v0.4.1-RAVEN-STABILIZATION.zip",
+      "bytes": 2812244,
+      "sha256": "6792f53b222ab61872135426d53e82f6f0c91a682e43045204133fb1ab71f2d1",
       "history": [
+        {
+          "version": "0.4.0",
+          "filename": "PROXIMUS-SENTINEL-v0.4.0-RAVEN-PROTOCOL.zip",
+          "bytes": 1816445,
+          "sha256": "420b485dd3160b445ac457104aecb1f0ae5d5b8203353ac74c10add0ae76cead"
+        },
         {
           "version": "0.3.1",
           "filename": "PROXIMUS-SENTINEL-v0.3.1-ROTARY-THUNDER.zip",
@@ -70,11 +76,10 @@
         }
       ],
       "changes": [
-        "NEW • Nonlethal Suppressor mode: 18 blue tracer rounds, no health damage, bounded native near-shot pressure.",
-        "NEW • SupportOnly configuration restricts selections to Passive and Suppressor.",
-        "BALANCE • Overlord default per-round request reduced 17.5 → 14 (−20%); cap 35 → 26. Same 18-round burst and pursuit.",
-        "VISUAL • Faceted Raven armor, smoked visor, armored ducts, gold inlays and improved rotary housings.",
-        "RETAINED • Rotary Thunder audio, flight, recall, Guardian and Interceptor/Assault behavior."
+        "FIX • Suppressor requests a 0.65-second native firing delay and under-fire reaction, at least 2.5 seconds apart. Zero damage remains.",
+        "VISUAL • Wider, brighter cyan tracers with longer travel and tail; shader fallback and diagnostics.",
+        "FLIGHT • Stable firing perch, committed waypoints, smoother approach and less banking.",
+        "RETAINED • Raven model, rotary audio, Overlord nerf, independent Guardian and support-only mode."
       ],
       "new": true,
       "files": [
@@ -119,13 +124,16 @@
         "nonlethal",
         "supportonly",
         "blue tracers",
-        "overlord nerf"
+        "overlord nerf",
+        "raven stabilization",
+        "firing perch",
+        "suppression window"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Raven Protocol ZIP; extract outside SPT and open START-HERE.txt. No earlier package is required.",
+        "Download the single Raven Stabilization ZIP; extract outside SPT and open START-HERE.txt. No earlier package is required.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.4.0 RAVEN PROTOCOL installed. Restart SPT, deploy in open terrain, and test Interceptor on ordinary hostile AI before a boss. Run DIAGNOSTICS.cmd if needed."
+        "Wait for SENTINEL 0.4.1 RAVEN STABILIZATION installed. Restart SPT and test Suppressor on ordinary hostile AI. Check HUD WINDOW and FIRING PERCH. Run DIAGNOSTICS.cmd if needed."
       ],
       "releaseStatus": "up-to-date",
       "art": "art/sentinel-raven.webp",
@@ -1806,6 +1814,20 @@
     "entries": [
       {
         "module": "Sentinel Genesis",
+        "version": "0.4.1",
+        "date": "2026-12-09",
+        "title": "RAVEN STABILIZATION",
+        "kind": "Fix + refinement",
+        "summary": "More readable tracers, tangible nonlethal pressure, and calmer autonomous flight.",
+        "changes": [
+          "FIX • Suppressor requests a 0.65-second native firing delay and under-fire reaction, at least 2.5 seconds apart. Zero damage remains.",
+          "VISUAL • Wider, brighter cyan tracers with longer travel and tail; shader fallback and diagnostics.",
+          "FLIGHT • Stable firing perch, committed waypoints, smoother approach and less banking.",
+          "RETAINED • Raven model, rotary audio, Overlord nerf, independent Guardian and support-only mode."
+        ]
+      },
+      {
+        "module": "Sentinel Genesis",
         "version": "0.4.0",
         "date": "2026-12-08",
         "title": "RAVEN PROTOCOL",
@@ -1864,7 +1886,7 @@
         "module": "Sentinel Genesis",
         "title": "Raven field evaluation",
         "status": "In review",
-        "summary": "Evaluate native suppression response with default AI and installed AI overhauls; tune the support mode based on raid feedback. No scheduled release date."
+        "summary": "Evaluate the 0.4.1 firing-delay window, visible tracers and firing-perch behavior in raids with default AI and installed AI overhauls. No scheduled release date."
       }
     ],
     "policy": "This feed records new features, balance changes, fixes and upcoming work. Upcoming entries are plans, not guaranteed features or release dates."
