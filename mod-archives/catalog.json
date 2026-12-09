@@ -6,10 +6,10 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.4.5",
+      "version": "0.4.6",
       "category": "Powers",
-      "description": "Threshold introduces adaptive compact flight for open doors and narrow corridors, tighter breadcrumb routing, conservative near-drone shot-ray diagnostics, quieter cannon audio and a faster rotary firing cadence.",
-      "status": "Creator-tested foundation / Threshold field refinement",
+      "description": "Resonance redesigns the rotary cannon sound as a continuous spatial burst with varied pressure transients, scattered reflections, a quieter mechanical engagement and a single burst-release tail. Supports custom WAV loops, tails and wind-up. Threshold flight, combat and diagnostics are retained.",
+      "status": "Creator-tested foundation / Resonance audio refinement",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone client for exact offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Guardian remains independent within 7 m. Suppressor requests native BotSteering.LookToPoint(Vector3) and a brief native firing delay. Sentinel is not a native enemy target; bots may override the look request. No Fika or live EFT. No extra dependencies; Suppressor makes zero health damage requests.",
@@ -18,16 +18,17 @@
         "Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor → Passive. F12 > 05 | Combat > ModeSelector directly selects a mode.",
         "Suppressor: pale blue-white tracers, 0.85s native firing delay and optional 0.65s position-based distraction, no more often than once per 2.5s. SUP / DIV / TURN / WIN count rounds, look requests, observed direction changes and firing delays. SupportOnly limits modes to Passive and Suppressor.",
         "Interceptor responds to incoming hostile shot trajectories with damage fallback. Combat firing perch remains; escort and return now use recent player breadcrumbs, close trailing formation and committed detours.",
-        "After alignment and clear line, a 1.45s default wind-up accelerates both barrels. A non-looping mechanical sample plays at fixed pitch. Optional canonical mono 16-bit 48 kHz windup.wav in BepInEx/config/Proximus/Sentinel; recommended 1.3–1.4s.",
         "Ctrl+Alt+M enables Guardian, 600 energy and 85% of eligible remaining damage by default; works within 7 m with clear path. Guardian is out of range during long pursuits.",
         "F12 > 05 | Combat: Range 80 m default (10–150); PursuitRange 45 m (10–60); EngagementDistance 8 m (4–15); PursuitSpeed 22 m/s (4–40); ShotDamage 14 (2–35); CombinedRPM 960 (120–1200); BurstRest 0.40s (0.15–3); ShotVolume 0.45 (0–1). Old pulse settings no longer control damage.",
-        "F12 > 07 | Hellfire: ReportGain 2.5 (0.5–3, capped at unity); SpinUpSeconds 1.45 (0.6–2.5); MuzzleFlashScale 1.0 (0.3–1.6); RumbleVolume 0.85 (0–1). Existing ShotVolume and SpoolVolume retained; ShotVolume zero mutes all gun audio.",
         "The HUD reports individual rounds, hits, kills, sensor mode and flight state. Timed native health requests are not full native projectile/armor simulation; actual damage depends on native resistance. Test ordinary AI before bosses.",
         "Overlord balance: default 14 HP requested per round (previously 17.5), max 26 (previously 35). Interceptor and Assault are unchanged.",
         "F12 > 08 | Countermeasure > SteeringDiversion (default on). Turn off for firing-delay-only support. Bots are not forced to target Sentinel; test from cover.",
-        "F12 > 09 | Threshold: AdaptivePassage (on), CadenceMultiplier (1.85×), RotaryMix (0.46). Test COMPACT in an open doorway with Passive first; DRONE-LINE from cover in Suppressor."
+        "F12 > 09 | Threshold: AdaptivePassage (on), CadenceMultiplier (1.85×), RotaryMix (0.46). Test COMPACT in an open doorway with Passive first; DRONE-LINE from cover in Suppressor.",
+        "After alignment and wind-up, continuous spatial rotary audio starts on the first accepted round and stops with a short release; no per-round overlapping audio sources. Existing shot cadence and burst logic remain.",
+        "F12 > 10 | Resonance: TailMix 0.65; LoopPitch 1.0 (0.75–1.25). ShotVolume, ReportGain and RotaryMix retain their meaning; RumbleVolume now controls release ambience.",
+        "Optional custom audio: place canonical 48 kHz mono 16-bit PCM WAV, max 10 seconds, under BepInEx/config/Proximus/Sentinel: rotary-loop.wav, rotary-tail.wav, windup.wav. Use your own or licensed recordings. Loaded on deploy; invalid files fall back."
       ],
-      "troubleshooting": "Test Passive at open doors and stairs, check COMPACT then full size. Closed or blocked doors remain impassable. DRONE-LINE indicates sampled clear trajectories, not native target or hit. DIAGNOSTICS.cmd gathers logs; zero count is inconclusive. Tune RotaryMix and CadenceMultiplier in F12.",
+      "troubleshooting": "Test Passive at open doors and stairs, check COMPACT then full size. Closed or blocked doors remain impassable. DRONE-LINE indicates sampled clear trajectories, not native target or hit. DIAGNOSTICS.cmd gathers logs; zero count is inconclusive. Tune RotaryMix and CadenceMultiplier in F12. If custom audio is rejected, verify its canonical PCM header. For quiet bursts increase RotaryMix slightly; the default 0.46 trim remains.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd",
@@ -35,12 +36,18 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Reinstall archived Countermeasure 0.4.4 or restore automatically backed-up Sentinel DLL with SPT closed. DISABLE.cmd archives Sentinel only.",
+      "rollback": "Reinstall archived Threshold 0.4.5 or restore automatically backed-up Sentinel DLL with SPT closed. DISABLE.cmd archives Sentinel only.",
       "note": "Complete standalone release. No previous package required. SupportOnly is optional and defaults off; deployment always starts Passive.",
-      "filename": "PROXIMUS-SENTINEL-v0.4.5-THRESHOLD.zip",
-      "bytes": 1298964,
-      "sha256": "b0ca23df6197aa1a17f80409227d8206ec92c77dba5117345df841ead19883b0",
+      "filename": "PROXIMUS-SENTINEL-v0.4.6-RESONANCE.zip",
+      "bytes": 1433568,
+      "sha256": "0d2a75c3145108f01c2ac35d066e604ea93eee4fd6de5d556d1f29817fee5f24",
       "history": [
+        {
+          "version": "0.4.5",
+          "filename": "PROXIMUS-SENTINEL-v0.4.5-THRESHOLD.zip",
+          "bytes": 1298964,
+          "sha256": "b0ca23df6197aa1a17f80409227d8206ec92c77dba5117345df841ead19883b0"
+        },
         {
           "version": "0.4.4",
           "filename": "PROXIMUS-SENTINEL-v0.4.4-COUNTERMEASURE.zip",
@@ -103,10 +110,10 @@
         }
       ],
       "changes": [
-        "FLIGHT • 52% model scale in tight passages; 0.60m compact clearance, 1.10m normal; expands after sustained clearance. No wall clipping or teleporting.",
-        "DIAGNOSTICS • DRONE-LINE counts sampled clear near-drone shot rays from engaged hostile AI after firing, away from the player. Not proof of targeting or hits.",
-        "AUDIO • 46% final cannon and rumble mix; preserves previous volume settings.",
-        "CADENCE • 1.85× existing CombinedRPM (1776 nominal by default, capped at 2400); actual rate depends on FPS and burst rest. Per-round damage, Suppressor zero-damage and Guardian unchanged."
+        "AUDIO • Single spatial rotary loop replaces overlapping per-round playback and separate rumble. Original synthesized pressure events and reflections, not a field recording.",
+        "MIX • Retains Threshold RotaryMix and volume settings; new TailMix and LoopPitch controls.",
+        "CUSTOM • Optional rotary-loop.wav, rotary-tail.wav and windup.wav imported on deploy; invalid files fall back individually.",
+        "RETAINED • Flight, cadence, damage, Guardian, nonlethal Suppressor and targeting are unchanged."
       ],
       "new": true,
       "files": [
@@ -169,13 +176,17 @@
         "compact flight",
         "drone-line",
         "rotary mix",
-        "cadence"
+        "cadence",
+        "resonance",
+        "rotary loop",
+        "custom gun audio",
+        "burst tail"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Threshold ZIP; extract outside SPT and read START-HERE.txt. No earlier package required.",
+        "Download the single Resonance ZIP; extract outside SPT and read START-HERE.txt. No earlier package required.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.4.5 THRESHOLD installed. Restart SPT, deploy, then test open-door Passive flight and Suppressor from cover."
+        "Wait for SENTINEL 0.4.6 RESONANCE installed. Restart SPT, deploy, then test a burst from cover and confirm the audio starts and stops with it."
       ],
       "releaseStatus": "up-to-date",
       "art": "art/sentinel-raven.webp",
@@ -1854,6 +1865,20 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.4.6",
+        "date": "2026-12-08",
+        "title": "RESONANCE",
+        "kind": "Rotary audio overhaul",
+        "summary": "Resonance redesigns the rotary cannon sound as a continuous spatial burst with varied pressure transients, scattered reflections, a quieter mechanical engagement and a single burst-release tail. Supports custom WAV loops, tails and wind-up. Threshold flight, combat and diagnostics are retained.",
+        "changes": [
+          "AUDIO • Single spatial rotary loop replaces overlapping per-round playback and separate rumble. Original synthesized pressure events and reflections, not a field recording.",
+          "MIX • Retains Threshold RotaryMix and volume settings; new TailMix and LoopPitch controls.",
+          "CUSTOM • Optional rotary-loop.wav, rotary-tail.wav and windup.wav imported on deploy; invalid files fall back individually.",
+          "RETAINED • Flight, cadence, damage, Guardian, nonlethal Suppressor and targeting are unchanged."
+        ]
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.4.5",
