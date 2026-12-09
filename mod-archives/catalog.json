@@ -6,23 +6,25 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "category": "Powers",
-      "description": "ROTARY THUNDER upgrades the creator-tested Hunter Protocol combat companion with four alternating layered 48 kHz rotary reports and a spatial barrel motor that follows spin speed. Twin six-barrel cannons, reactive pursuit, bounded flank attempts, timed bursts, Guardian and return to escort remain intact.",
-      "status": "Creator-tested Hunter foundation / audio upgrade",
+      "description": "RAVEN PROTOCOL evolves the creator-tested Hunter escort into a sculpted armored drone with a dark, narrow optical visor, segmented rotor shrouds and reinforced twin rotary cannon receivers. New nonlethal Suppressor mode hunts and flanks nearby hostiles, fires blue near-miss tracers and signals native AI under-fire behavior. Overlord keeps its 18-round pursuit bursts with a deliberate damage reduction.",
+      "status": "Creator-tested Hunter foundation / Raven upgrade",
       "requires": "",
       "component": "Client",
-      "compatibility": "Standalone client for matching offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Native hostility and unobstructed line required for damage. Guardian remains independent and operates within 7 m; no Fika or live EFT.",
+      "compatibility": "Standalone client for matching offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Native hostility and unobstructed line required for damage. Guardian remains independent and operates within 7 m; no Fika or live EFT. Suppression uses the audited native BotMemory.SetUnderFire(IPlayer) response; AI overhaul behavior may differ. No new dependency or health damage in Suppressor.",
       "tutorial": [
         "Ctrl+Alt+N deploys or recalls; starts passive. Ctrl+Alt+, cycles formation; Ctrl+Alt+. holds position or resumes follow.",
-        "Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive, Interceptor (responds to incoming fire), Assault (incoming attackers or visible hostile AI), and Overlord (18-round bursts and 25% more per-round damage). F12 > 05 | Combat > ModeSelector directly selects a mode.",
+        "Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor → Passive. F12 > 05 | Combat > ModeSelector directly selects a mode.",
+        "Choose Suppressor for nonlethal support: same pursuit as Overlord, blue near-miss tracers and native under-fire signals. Native AI decides how to respond; it is not a forced stun. HUD SUP ROUNDS / SIGNALS confirms activity. Set SupportOnly=true to restrict mode selection to Passive and Suppressor.",
         "In Interceptor, incoming hostile shot trajectories trigger pursuit even on some misses; if the native shot hook is unavailable, incoming damage is the fallback. The drone attempts a clear stand-off firing position, then returns to escort.",
         "Ctrl+Alt+M enables Guardian, 600 energy and 85% of eligible remaining damage by default; works within 7 m with clear path. Guardian is out of range during long pursuits.",
         "F12 > 05 | Combat: Range 80 m default (10–150); PursuitRange 45 m (10–60); EngagementDistance 8 m (4–15); PursuitSpeed 22 m/s (4–40); ShotDamage 14 (2–35); CombinedRPM 960 (120–1200); BurstRest 0.40s (0.15–3); ShotVolume 0.45 (0–1). Old pulse settings no longer control damage.",
         "For louder rotary fire, F12 > 05 | Combat > ShotVolume: try 0.65. SpoolVolume defaults to 0.30 relative to ShotVolume; zero disables the barrel motor. ShotVolume zero mutes all gun audio.",
-        "The HUD reports individual rounds, hits, kills, sensor mode and flight state. Timed native health requests are not full native projectile/armor simulation; actual damage depends on native resistance. Test ordinary AI before bosses."
+        "The HUD reports individual rounds, hits, kills, sensor mode and flight state. Timed native health requests are not full native projectile/armor simulation; actual damage depends on native resistance. Test ordinary AI before bosses.",
+        "Overlord balance: default 14 HP requested per round (previously 17.5), max 26 (previously 35). Interceptor and Assault are unchanged."
       ],
-      "troubleshooting": "Deploy in open terrain and select Interceptor with one Insert chord. Check sensor status, attacker lock, hunting/flanking, rotary bursts and return. Run DIAGNOSTICS.cmd for Sentinel-only logs. If the native shot observer reports zero paths, damage fallback remains available. Source and mesh validation completed; install compiles against the exact target game build.",
+      "troubleshooting": "For Suppressor, deploy and select the new mode. Blue tracers show the visual firing lane; SUP ROUNDS and SIGNALS distinguish visual rounds from native pressure notifications. If zero signals or unexpected behavior, run DIAGNOSTICS.cmd. Native response depends on AI settings and other AI mods.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd",
@@ -30,12 +32,18 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Close SPT and restore the automatically backed-up Sentinel DLL. The prior 0.3.0 Hunter Protocol remains the known working baseline; DISABLE.cmd archives Sentinel only.",
-      "note": "Complete standalone ZIP; no earlier Sentinel package required. Embedded audio needs no media installation or extra plugins.",
-      "filename": "PROXIMUS-SENTINEL-v0.3.1-ROTARY-THUNDER.zip",
-      "bytes": 1160155,
-      "sha256": "f82cc2c04fbad96b14c578171e0822e03aa7f839993deaaf6c045111c3866a32",
+      "rollback": "Close SPT. Reinstall archived Rotary Thunder 0.3.1 or restore the automatically backed-up Sentinel DLL. DISABLE.cmd archives Sentinel only.",
+      "note": "Complete standalone release. No previous package required. SupportOnly is optional and defaults off; deployment always starts Passive.",
+      "filename": "PROXIMUS-SENTINEL-v0.4.0-RAVEN-PROTOCOL.zip",
+      "bytes": 1816445,
+      "sha256": "420b485dd3160b445ac457104aecb1f0ae5d5b8203353ac74c10add0ae76cead",
       "history": [
+        {
+          "version": "0.3.1",
+          "filename": "PROXIMUS-SENTINEL-v0.3.1-ROTARY-THUNDER.zip",
+          "bytes": 1160155,
+          "sha256": "f82cc2c04fbad96b14c578171e0822e03aa7f839993deaaf6c045111c3866a32"
+        },
         {
           "version": "0.3.0",
           "filename": "PROXIMUS-SENTINEL-v0.3.0-HUNTER-PROTOCOL.zip",
@@ -62,13 +70,11 @@
         }
       ],
       "changes": [
-        "Original layered 48 kHz bass, crack and mechanical tail reports",
-        "Alternating shot variations and spatial spool audio tied to barrel rotation",
-        "Independent ShotVolume and SpoolVolume controls; combat and flight unchanged",
-        "Native incoming shot observation with damage fallback",
-        "Autonomous bounded pursuit, flank attempts and formation return",
-        "Twin six-barrel independently articulated rotary clusters",
-        "12-round alternating bursts; 18-round Overlord bursts"
+        "NEW • Nonlethal Suppressor mode: 18 blue tracer rounds, no health damage, bounded native near-shot pressure.",
+        "NEW • SupportOnly configuration restricts selections to Passive and Suppressor.",
+        "BALANCE • Overlord default per-round request reduced 17.5 → 14 (−20%); cap 35 → 26. Same 18-round burst and pursuit.",
+        "VISUAL • Faceted Raven armor, smoked visor, armored ducts, gold inlays and improved rotary housings.",
+        "RETAINED • Rotary Thunder audio, flight, recall, Guardian and Interceptor/Assault behavior."
       ],
       "new": true,
       "files": [
@@ -105,18 +111,28 @@
         "gun audio",
         "spool",
         "motor",
-        "gun sound"
+        "gun sound",
+        "raven",
+        "raven protocol",
+        "suppressor",
+        "suppression",
+        "nonlethal",
+        "supportonly",
+        "blue tracers",
+        "overlord nerf"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Rotary Thunder ZIP; extract outside SPT and open START-HERE.txt. No earlier package is required.",
+        "Download the single Raven Protocol ZIP; extract outside SPT and open START-HERE.txt. No earlier package is required.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.3.1 ROTARY THUNDER installed. Restart SPT, deploy in open terrain, and test Interceptor on ordinary hostile AI before a boss. Run DIAGNOSTICS.cmd if needed."
+        "Wait for SENTINEL 0.4.0 RAVEN PROTOCOL installed. Restart SPT, deploy in open terrain, and test Interceptor on ordinary hostile AI before a boss. Run DIAGNOSTICS.cmd if needed."
       ],
       "releaseStatus": "up-to-date",
-      "art": "art/sentinel-hunter.webp",
+      "art": "art/sentinel-raven.webp",
       "artKind": "model",
-      "artCaption": "Studio render of the actual Hunter Protocol twin six-barrel cannon mesh. In-game lighting and materials may differ."
+      "artCaption": "Studio render of the actual Raven Protocol mesh. In-game lighting and materials may differ.",
+      "originalArt": "art/sentinel-hunter.webp",
+      "originalCaption": "Prior Hunter Protocol model retained in archived releases."
     },
     {
       "name": "Sovereign Hitmarker",
@@ -1784,5 +1800,73 @@
     }
   ],
   "releaseStatusPolicy": "Manually maintained by ZevRo. Up to date means the archive-listed build is the current designated release for that entry. It is not an automatic version or compatibility check.",
-  "bundlePolicy": "One ZIP per integrated suite. Choose the listed module in INSTALL.cmd; available PROXIMUS foundations are included. Individual historical installers remain in previous releases or component folders."
+  "bundlePolicy": "One ZIP per integrated suite. Choose the listed module in INSTALL.cmd; available PROXIMUS foundations are included. Individual historical installers remain in previous releases or component folders.",
+  "releaseChannel": {
+    "title": "PROXIMUS Release Channel",
+    "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.4.0",
+        "date": "2026-12-08",
+        "title": "RAVEN PROTOCOL",
+        "kind": "Feature + balance",
+        "summary": "A support-first drone option, an armored redesign and a fairer Overlord.",
+        "changes": [
+          "NEW • Nonlethal Suppressor mode: 18 blue tracer rounds, no health damage, bounded native near-shot pressure.",
+          "NEW • SupportOnly configuration restricts selections to Passive and Suppressor.",
+          "BALANCE • Overlord default per-round request reduced 17.5 → 14 (−20%); cap 35 → 26. Same 18-round burst and pursuit.",
+          "VISUAL • Faceted Raven armor, smoked visor, armored ducts, gold inlays and improved rotary housings.",
+          "RETAINED • Rotary Thunder audio, flight, recall, Guardian and Interceptor/Assault behavior."
+        ]
+      },
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.3.1",
+        "date": "2026-12-08",
+        "title": "ROTARY THUNDER",
+        "kind": "Audio",
+        "summary": "Four layered rotary gunfire reports and a spatial barrel motor tied to spin speed.",
+        "changes": [
+          "Embedded 48 kHz reports",
+          "Independent ShotVolume and SpoolVolume controls",
+          "No changes to combat or flight"
+        ]
+      },
+      {
+        "module": "Sovereign Hitmarker",
+        "version": "0.2.1",
+        "date": "2026-12-08",
+        "title": "IMPACT RESONANCE",
+        "kind": "Audio",
+        "summary": "Distinct sound cues for confirmed damage, headshots and eliminations.",
+        "changes": [
+          "Three original 48 kHz cues",
+          "Priority playback during automatic fire",
+          "Preserved HUD and raid reports"
+        ]
+      },
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.3.0",
+        "date": "2026-12-08",
+        "title": "HUNTER PROTOCOL",
+        "kind": "Combat",
+        "summary": "Reactive hunting, alternate firing bursts, pursuit and return to escort.",
+        "changes": [
+          "Incoming-fire observation",
+          "Twin rotary cannon bursts",
+          "Bounded autonomous pursuit"
+        ]
+      }
+    ],
+    "upcoming": [
+      {
+        "module": "Sentinel Genesis",
+        "title": "Raven field evaluation",
+        "status": "In review",
+        "summary": "Evaluate native suppression response with default AI and installed AI overhauls; tune the support mode based on raid feedback. No scheduled release date."
+      }
+    ],
+    "policy": "This feed records new features, balance changes, fixes and upcoming work. Upcoming entries are plans, not guaranteed features or release dates."
+  }
 }

@@ -59,7 +59,7 @@ function resizeSnow(){const ratio=Math.min(devicePixelRatio||1,1.5);sw=innerWidt
 function snowTick(t){if(!prefs.snow||reduced.matches||document.hidden){snowFrame=0;return}const dt=Math.min(.04,(t-lastSnow)/1000||.016);lastSnow=t;snowCtx.clearRect(0,0,sw,sh);for(const f of flakes){f.y+=f.v*dt;f.x+=(f.drift+Math.sin(t/1700+f.y/100)*5)*dt;if(f.y>sh+3){f.y=-3;f.x=Math.random()*sw}if(f.x<0)f.x=sw;if(f.x>sw)f.x=0;snowCtx.fillStyle='rgba(220,241,255,'+f.a+')';snowCtx.beginPath();snowCtx.arc(f.x,f.y,f.r,0,Math.PI*2);snowCtx.fill()}snowFrame=requestAnimationFrame(snowTick)}
 function syncSnow(){const on=!!prefs.snow&&!reduced.matches;$('snow-toggle').textContent=on?'❄ Snow on':'❄ Snow off';$('snow-toggle').setAttribute('aria-pressed',String(on));$('snow-setting').checked=on;snowCanvas.hidden=!on;if(on&&!document.hidden){if(!snowFrame){resizeSnow();lastSnow=performance.now();snowFrame=requestAnimationFrame(snowTick)}}else if(snowFrame){cancelAnimationFrame(snowFrame);snowFrame=0;snowCtx.clearRect(0,0,sw,sh)}}
 $('snow-toggle').onclick=()=>{prefs.snow=!prefs.snow;savePrefs()};$('snow-setting').onchange=e=>{prefs.snow=e.target.checked;savePrefs()};window.addEventListener('resize',()=>{if(snowFrame)resizeSnow()});document.addEventListener('visibilitychange',syncSnow);reduced.addEventListener('change',syncSnow);
-applyPrefs();showBackground();fetch('catalog.json?v=12').then(r=>{if(!r.ok)throw Error('Catalog unavailable');return r.json()}).then(data=>{catalog=data;rows=data.releases;for(const c of [...new Set(rows.map(r=>r.category))].sort()){const o=el('option','',c);o.value=c;$('filter').append(o)}$('count').textContent=rows.length+' modules';$('current-summary').textContent=rows.filter(r=>r.releaseStatus==='up-to-date').length+' of '+rows.length+' current releases';$('package-count').textContent=(new Set(rows.flatMap(r=>[r.filename,...(r.history||[]).map(h=>h.filename)])).size)+' VERSIONED PACKAGES';buildCategories();buildNewRail();buildSupport();buildDeployment();render()}).catch(()=>{$('error').textContent='Unable to load catalog. Refresh or use the catalog link.';$('result').textContent='Catalog unavailable'});
+applyPrefs();showBackground();fetch('catalog.json?v=13').then(r=>{if(!r.ok)throw Error('Catalog unavailable');return r.json()}).then(data=>{catalog=data;rows=data.releases;for(const c of [...new Set(rows.map(r=>r.category))].sort()){const o=el('option','',c);o.value=c;$('filter').append(o)}$('count').textContent=rows.length+' modules';$('current-summary').textContent=rows.filter(r=>r.releaseStatus==='up-to-date').length+' of '+rows.length+' current releases';$('package-count').textContent=(new Set(rows.flatMap(r=>[r.filename,...(r.history||[]).map(h=>h.filename)])).size)+' VERSIONED PACKAGES';buildCategories();buildNewRail();buildReleaseChannel();buildSupport();buildDeployment();render()}).catch(()=>{$('error').textContent='Unable to load catalog. Refresh or use the catalog link.';$('result').textContent='Catalog unavailable'});
 
 /* Oracle / shared support knowledge base. No remote service, no account. */
 const official=[
@@ -133,4 +133,33 @@ function buildSupport(){
  $('oracle-chat').addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))$('oracle').close()});
  function greet(){chat('assistant','Welcome to the forge, operator.',el('p','','I’m Oracle, ZevRo’s dedicated PROXIMUS field desk. From your first install to your personal loadout, I will walk you through the archive one step at a time. The Wardens can wait.'),el('p','muted','Choose a module or ask a question. I use the published collection, not a live game connection.'))}
  $('oracle-reset').onclick=()=>{$('oracle-chat').replaceChildren();$('oracle-module').value='';$('oracle-question').value='';greet()};greet();
+}
+
+function buildReleaseChannel(){
+ const channel=catalog.releaseChannel||{entries:[],upcoming:[]};
+ const root=$('rc-feed'),buttons=[...document.querySelectorAll('[data-rc]')];
+ const getModule=name=>rows.find(r=>r.name===name);
+ const action=(r,v)=>{const btn=el('button','gold-outline',r.version===v?'Field manual →':'Current field manual →');btn.onclick=()=>manual(r);return btn};
+ const oldDownload=(r,v)=>{const f=r.version===v?r:(r.history||[]).find(x=>x.version===v);return f?download({...f,bundle:undefined}):null};
+ function paint(mode){
+  root.replaceChildren();buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rc===mode)));
+  $('rc-note').textContent=channel.policy||'Development updates from ZevRo.';
+  if(mode==='upcoming'){
+   for(const e of channel.upcoming||[]){const card=el('article','rc-card rc-planned');card.append(el('span','rc-kind',e.status),el('h3','',e.title),el('p','',e.summary));root.append(card)}
+   if(!root.children.length)root.append(el('p','muted','No upcoming work has been announced.'));
+   return;
+  }
+  if(mode==='all'){
+   for(const r of rows){const c=el('article','rc-card');c.append(el('span','rc-kind',r.category+' / v'+r.version),el('h3','',r.name),el('p','',r.description),action(r,r.version));root.append(c)}
+   return;
+  }
+  for(const e of channel.entries||[]){
+   const r=getModule(e.module),c=el('article','rc-card');
+   const header=el('div','rc-meta');header.append(el('span','rc-kind',e.kind),el('span','muted',e.date+' / v'+e.version));
+   c.append(header,el('h3','',e.title),el('p','rc-module',e.module),el('p','',e.summary),listing(e.changes||[]));
+   if(r){const group=el('div','rc-actions');group.append(action(r,e.version));const a=oldDownload(r,e.version);if(a)group.append(a);c.append(group)}
+   root.append(c);
+  }
+ }
+ buttons.forEach(b=>b.onclick=()=>paint(b.dataset.rc));paint('latest');
 }
