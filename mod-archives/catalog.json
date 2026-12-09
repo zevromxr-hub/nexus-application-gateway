@@ -43,7 +43,7 @@
         "F12 > 17 | Abyssal Consciousness: independently configure medical, travel, ambient, Guardian feedback and optional subtitles. ActionVoice remains the master speech switch.",
         "Deploy and listen for the deeper Abyssal default. Injury reminders use actual body-part health and bleeding; recovery is acknowledged after measured healing. Travel commentary uses actual distance covered, ignoring teleport-sized jumps. Warnings take priority over idle commentary.",
         "Existing custom WAV overrides take precedence; move them to a backup folder outside BepInEx/config/Proximus/Sentinel to hear the new defaults. All previous mode, flight and combat controls remain.",
-        "Custom private Machina/Archon profiles are documented in the Voice profiles tab; the downloadable v0.10.0 package uses the public Abyssal Consciousness voice."
+        "Private Machina Command / Ascendant and Archon profiles are documented in the Voice profiles tab. Downloadable v0.10.0 uses public Abyssal Consciousness and retains its original firing sequence."
       ],
       "troubleshooting": "Test Passive at open doors and stairs, check COMPACT then full size. Closed or blocked doors remain impassable. DRONE-LINE indicates sampled clear trajectories, not native target or hit. DIAGNOSTICS.cmd gathers logs; zero count is inconclusive. Tune RotaryMix and CadenceMultiplier in F12. If custom audio is rejected, verify its canonical PCM header. For quiet bursts increase RotaryMix slightly; the default 0.46 trim remains. For Hellstorm, test Woods or Shoreline first. WAIT PERCH, WAIT ALIGN, OPEN SPACE ONLY and OWNER NEAR indicate intentional gates. Disable 11 | Hellstorm > Enabled for rotary-only Overlord. DIAGNOSTICS.cmd captures launch and positive health receipt counts. For quiet missile effects, check RocketVolume and that ShotVolume is not zero. Look for three SENTINEL ROCKET AUDIO READY entries, HELLSTORM LAUNCH and IMPACT in diagnostics. If needed, disable Hellstorm. Dreadwing voice: check DeploymentVoice and DeploymentVolume; diagnostics should show deployment voice played and 12 cannon muzzle anchors ready. Recall and redeploy to replay. If an older deployment-voice.wav override exists, back it up and replace it with the new WAV or remove the override to hear the embedded Abyss Command clip. Breach/Cataclysm: no overhead clearance is required with IndoorRockets enabled. OUT OF RANGE, WAIT ALIGN, OWNER NEAR, MUZZLE BLOCKED, NO CLEAR PATH and WAIT PERCH explain launch inhibits. DIAGNOSTICS.cmd collects throttled HELLSTORM STATUS entries. If no action speech, check ActionVoice and DeploymentVolume; voice cues do not overlap. Confirm Cataclysm blast values in section 14, rather than the old section 11. K counts confirmed eliminations; HIT counts positive damage receipts. For patrol, test on open ground and rotate your camera while standing still; orbit phase should not follow camera yaw. ORBIT / TIGHT or ORBIT / CLEARANCE indicates obstructed routes; walk back into open space. Cycle formation for legacy static escort. Reduce MissileTravelSpeed if you prefer a more visible flight. Sovereign Core: optional PerformanceHUD displays overall game FPS and VFX tier. Disable AdaptiveEffects for full effects; use FlightResponse 1 for the previous acceleration response. The first deployment prewarms tracer renderers. If the installer fails, the previous DLL remains. Abyssal Consciousness: check ActionVoice and the new section 17 settings, DeploymentVolume and custom WAV overrides. Medical polling is read-only and runs every two seconds. The previous DLL can be restored without changing other mods.",
       "commands": [
@@ -306,7 +306,12 @@
         "medical reminders",
         "travel dialogue",
         "custom voice",
-        "voice cues"
+        "voice cues",
+        "machina command",
+        "combat commitment",
+        "voice before weapons",
+        "gatling first",
+        "rocket announcement"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
@@ -334,13 +339,13 @@
         "Nonlethal Suppressor and independent Guardian"
       ],
       "voiceShowcase": {
-        "title": "Machina Ascendant",
-        "version": "0.10.2",
+        "title": "Machina Command",
+        "version": "0.10.3",
         "label": "Creator edition · private",
         "publicVersion": "0.10.0",
-        "summary": "Sentinel’s personality evolves into a complete recorded machine companion. Four coordinated recording sessions supply 31 distinct voice cues, from deployment and combat acknowledgments to medical reminders, patrol commentary and Guardian status.",
+        "summary": "Sentinel’s personality evolves into a complete recorded machine companion. Four coordinated recording sessions supply 31 distinct voice cues, from deployment and combat acknowledgments to medical reminders, patrol commentary and Guardian status. Machina Command adds voice-synchronized combat commitment: the combat announcement finishes before rotary fire, and Overlord completes a gatling burst before announcing and launching a missile.",
         "art": "art/sentinel-dreadwing.webp",
-        "artCaption": "Dreadwing studio model — Machina is a voice-profile update, not a new warframe.",
+        "artCaption": "Dreadwing studio model — Machina Command updates voice and combat sequencing, not the warframe.",
         "stats": [
           {
             "value": "31",
@@ -410,10 +415,10 @@
         ],
         "profiles": [
           {
-            "version": "0.10.2",
-            "name": "Machina Ascendant",
+            "version": "0.10.3",
+            "name": "Machina Ascendant / Command",
             "availability": "Private creator edition",
-            "detail": "31 individually recorded cues; no pitch shifting, vocoder, added EQ or echo. Default in the private build."
+            "detail": "The same 31 individually recorded cues, without extra voice processing. The private Command build adds voice-synchronized firing; v0.10.2 remains the rollback."
           },
           {
             "version": "0.10.1",
@@ -433,9 +438,10 @@
           "Creator edition: close game, launcher and server. Extract the private package outside SPT, run INSTALL.cmd, enter the matching offline SPT root and confirm OFFLINE. The installer compiles locally before replacing the previous DLL.",
           "Private edition only: F12 > 19 | Machina Ascendant > UseMachinaVoice (default on). Turn off and recall/redeploy to select the previous voice profile via section 18 | Abyssal Archon.",
           "Public and private editions: F12 > 14 | Cataclysm > ActionVoice is the master speech switch; section 17 | Abyssal Consciousness configures personality categories and captions. DeploymentVolume adjusts voice volume.",
-          "Custom voice WAVs take precedence. Back up existing overrides outside BepInEx/config/Proximus/Sentinel to hear the embedded profile. Use your own or appropriately licensed recordings."
+          "Custom voice WAVs take precedence. Back up existing overrides outside BepInEx/config/Proximus/Sentinel to hear the embedded profile. Use your own or appropriately licensed recordings.",
+          "Private Command only: F12 > 20 | Combat Commitment > VoiceBeforeWeapons (default on). The combat cue finishes before the first rotary burst; Overlord then announces a missile and waits for that cue to finish before launching, provided its live target and clear path remain valid. Set false to restore the previous sequence."
         ],
-        "compatibility": "Same standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914 target. Voice-only changes preserve the existing flight, modes and gameplay. No additional mod DLLs or server dependencies. Private edition playback and local build are subject to in-game testing.",
+        "compatibility": "Same standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914 target. The private Command build changes combat timing only; existing damage, flight, models and modes are retained. Noncombat and post-event speech are unchanged. No additional mod DLLs or server dependencies. Private edition local compilation and in-game behavior still require a local test.",
         "privacy": "Creator edition documentation only. No private recordings, downloadable private ZIPs or private file links are hosted here."
       }
     },
@@ -2109,6 +2115,22 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.10.3",
+        "date": "2026-12-09",
+        "title": "MACHINA COMMAND",
+        "kind": "Creator edition / combat sequencing",
+        "summary": "Combat announcements precede the corresponding action, and Overlord commits rotary cannons before its missile launch. The same private Machina voice recordings and existing combat balance remain. Public download remains v0.10.0.",
+        "changes": [
+          "COMMITMENT • Combat mode and contact announcements finish before rotary fire begins.",
+          "HELLSTORM • Complete a rotary burst first; announce missile launch, wait for playback, then revalidate the original target and launch conditions.",
+          "VOICE • All 31 existing Machina recordings unchanged. Noncombat and post-event audio retain their original behavior.",
+          "CONTROL • F12 VoiceBeforeWeapons enables the new timing by default; turn it off for legacy behavior.",
+          "AVAILABILITY • Private creator edition documentation only; public download unchanged."
+        ],
+        "private": true
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.10.2",
