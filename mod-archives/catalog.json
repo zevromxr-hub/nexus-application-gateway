@@ -6,10 +6,10 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.4.4",
+      "version": "0.4.5",
       "category": "Powers",
-      "description": "Countermeasure adds a brief native position-based distraction in Suppressor, removes owner-attributed incoming-fire signals, and replaces the motor loop with a single aperiodic mechanical wind-up. Custom WAV audio is supported. Hellfire VFX and escort navigation remain.",
-      "status": "Creator-tested foundation / Countermeasure field refinement",
+      "description": "Threshold introduces adaptive compact flight for open doors and narrow corridors, tighter breadcrumb routing, conservative near-drone shot-ray diagnostics, quieter cannon audio and a faster rotary firing cadence.",
+      "status": "Creator-tested foundation / Threshold field refinement",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone client for exact offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Guardian remains independent within 7 m. Suppressor requests native BotSteering.LookToPoint(Vector3) and a brief native firing delay. Sentinel is not a native enemy target; bots may override the look request. No Fika or live EFT. No extra dependencies; Suppressor makes zero health damage requests.",
@@ -24,9 +24,10 @@
         "F12 > 07 | Hellfire: ReportGain 2.5 (0.5–3, capped at unity); SpinUpSeconds 1.45 (0.6–2.5); MuzzleFlashScale 1.0 (0.3–1.6); RumbleVolume 0.85 (0–1). Existing ShotVolume and SpoolVolume retained; ShotVolume zero mutes all gun audio.",
         "The HUD reports individual rounds, hits, kills, sensor mode and flight state. Timed native health requests are not full native projectile/armor simulation; actual damage depends on native resistance. Test ordinary AI before bosses.",
         "Overlord balance: default 14 HP requested per round (previously 17.5), max 26 (previously 35). Interceptor and Assault are unchanged.",
-        "F12 > 08 | Countermeasure > SteeringDiversion (default on). Turn off for firing-delay-only support. Bots are not forced to target Sentinel; test from cover."
+        "F12 > 08 | Countermeasure > SteeringDiversion (default on). Turn off for firing-delay-only support. Bots are not forced to target Sentinel; test from cover.",
+        "F12 > 09 | Threshold: AdaptivePassage (on), CadenceMultiplier (1.85×), RotaryMix (0.46). Test COMPACT in an open doorway with Passive first; DRONE-LINE from cover in Suppressor."
       ],
-      "troubleshooting": "Test Passive around corners and stairs, then Suppressor from cover. DIV indicates native look requests, TURN indicates sampled look-direction change, WIN indicates firing delay. A native AI may override the look. DIAGNOSTICS.cmd gathers log entries. Invalid custom WAV falls back to built-in audio.",
+      "troubleshooting": "Test Passive at open doors and stairs, check COMPACT then full size. Closed or blocked doors remain impassable. DRONE-LINE indicates sampled clear trajectories, not native target or hit. DIAGNOSTICS.cmd gathers logs; zero count is inconclusive. Tune RotaryMix and CadenceMultiplier in F12.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd",
@@ -34,12 +35,18 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Reinstall archived Hellfire 0.4.3 or restore automatically backed-up Sentinel DLL with SPT closed. DISABLE.cmd archives Sentinel only.",
+      "rollback": "Reinstall archived Countermeasure 0.4.4 or restore automatically backed-up Sentinel DLL with SPT closed. DISABLE.cmd archives Sentinel only.",
       "note": "Complete standalone release. No previous package required. SupportOnly is optional and defaults off; deployment always starts Passive.",
-      "filename": "PROXIMUS-SENTINEL-v0.4.4-COUNTERMEASURE.zip",
-      "bytes": 1304918,
-      "sha256": "55da17c20f50f6170a2b62fb8c918241cfce521701b7092897f0f44c7b218ce7",
+      "filename": "PROXIMUS-SENTINEL-v0.4.5-THRESHOLD.zip",
+      "bytes": 1298964,
+      "sha256": "b0ca23df6197aa1a17f80409227d8206ec92c77dba5117345df841ead19883b0",
       "history": [
+        {
+          "version": "0.4.4",
+          "filename": "PROXIMUS-SENTINEL-v0.4.4-COUNTERMEASURE.zip",
+          "bytes": 1304918,
+          "sha256": "55da17c20f50f6170a2b62fb8c918241cfce521701b7092897f0f44c7b218ce7"
+        },
         {
           "version": "0.4.3",
           "filename": "PROXIMUS-SENTINEL-v0.4.3-HELLFIRE.zip",
@@ -96,10 +103,10 @@
         }
       ],
       "changes": [
-        "AI • Removes the owner-attributed SetUnderFire call; optional short native look toward Sentinel, restored only if still owned by the mod.",
-        "SUPPORT • 0.85s firing delay at eligible burst starts; zero health damage. New DIV / TURN / WIN diagnostics.",
-        "AUDIO • Original non-looping aperiodic mechanical engagement sound with no pitch sweep. Optional custom WAV.",
-        "RETAINED • Hellfire visual effects, escort, Overlord balance and Guardian."
+        "FLIGHT • 52% model scale in tight passages; 0.60m compact clearance, 1.10m normal; expands after sustained clearance. No wall clipping or teleporting.",
+        "DIAGNOSTICS • DRONE-LINE counts sampled clear near-drone shot rays from engaged hostile AI after firing, away from the player. Not proof of targeting or hits.",
+        "AUDIO • 46% final cannon and rumble mix; preserves previous volume settings.",
+        "CADENCE • 1.85× existing CombinedRPM (1776 nominal by default, capped at 2400); actual rate depends on FPS and burst rest. Per-round damage, Suppressor zero-damage and Guardian unchanged."
       ],
       "new": true,
       "files": [
@@ -156,13 +163,19 @@
         "hellfire",
         "breadcrumb",
         "escort routing",
-        "mechanical windup"
+        "mechanical windup",
+        "threshold",
+        "doorway",
+        "compact flight",
+        "drone-line",
+        "rotary mix",
+        "cadence"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Countermeasure ZIP; extract outside SPT and read START-HERE.txt. No earlier package required.",
+        "Download the single Threshold ZIP; extract outside SPT and read START-HERE.txt. No earlier package required.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.4.4 COUNTERMEASURE installed. Restart SPT, deploy, then test Suppressor from cover."
+        "Wait for SENTINEL 0.4.5 THRESHOLD installed. Restart SPT, deploy, then test open-door Passive flight and Suppressor from cover."
       ],
       "releaseStatus": "up-to-date",
       "art": "art/sentinel-raven.webp",
@@ -1841,6 +1854,20 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.4.5",
+        "date": "2026-12-08",
+        "title": "THRESHOLD",
+        "kind": "Navigation + audio + cadence",
+        "summary": "Threshold introduces adaptive compact flight for open doors and narrow corridors, tighter breadcrumb routing, conservative near-drone shot-ray diagnostics, quieter cannon audio and a faster rotary firing cadence.",
+        "changes": [
+          "FLIGHT • 52% model scale in tight passages; 0.60m compact clearance, 1.10m normal; expands after sustained clearance. No wall clipping or teleporting.",
+          "DIAGNOSTICS • DRONE-LINE counts sampled clear near-drone shot rays from engaged hostile AI after firing, away from the player. Not proof of targeting or hits.",
+          "AUDIO • 46% final cannon and rumble mix; preserves previous volume settings.",
+          "CADENCE • 1.85× existing CombinedRPM (1776 nominal by default, capped at 2400); actual rate depends on FPS and burst rest. Per-round damage, Suppressor zero-damage and Guardian unchanged."
+        ]
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.4.4",
