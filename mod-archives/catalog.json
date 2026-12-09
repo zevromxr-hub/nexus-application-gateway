@@ -348,13 +348,13 @@
         "Nonlethal Suppressor and independent Guardian"
       ],
       "voiceShowcase": {
-        "title": "Machina Resolve",
-        "version": "0.10.6",
+        "title": "Machina Cyclone",
+        "version": "0.10.7",
         "label": "Creator edition · private",
         "publicVersion": "0.10.0",
-        "summary": "Sentinel’s 31 recorded cues use stable encounter commitment. An opening announcement is reserved before pursuit and survives brief contact loss. The current contact is retained through short range or visibility interruptions, and follow-up contacts continue the same encounter.",
+        "summary": "Sentinel’s 31 recorded cues retain Machina Resolve encounter commitment. Cyclone adds optional orbital movement around a current contact, reverting to stationary perches when clearance is limited. Existing announcement and weapon sequencing remain intact.",
         "art": "art/sentinel-dreadwing.webp",
-        "artCaption": "Dreadwing studio model — Resolve updates encounter continuity, not the warframe.",
+        "artCaption": "Dreadwing studio model — Cyclone adds orbital flight movement, not a new warframe.",
         "stats": [
           {
             "value": "31",
@@ -424,10 +424,10 @@
         ],
         "profiles": [
           {
-            "version": "0.10.6",
-            "name": "Machina Ascendant / Resolve",
+            "version": "0.10.7",
+            "name": "Machina Ascendant / Cyclone",
             "availability": "Private creator edition",
-            "detail": "The same 31 recorded cues, unchanged audio. Resolve stabilizes contact continuity; v0.10.5 remains the private rollback."
+            "detail": "The same 31 recorded cues, unchanged audio. Cyclone adds optional orbital movement; player-confirmed v0.10.6 remains the private rollback."
           },
           {
             "version": "0.10.1",
@@ -451,9 +451,10 @@
           "Private Command only: F12 > 20 | Combat Commitment > VoiceBeforeWeapons (default on). The combat cue finishes before the first rotary burst; Overlord then announces a missile and waits for that cue to finish before launching, provided its live target and clear path remain valid. Set false to restore the previous sequence.",
           "Private Vanguard only: F12 > 20 | Combat Commitment > VoiceBeforePursuit (default on). A new contact is tracked while the drone remains in its normal escort/patrol; pursuit starts after mode and contact speech completes. Set false for v0.10.3 approach timing. The existing VoiceBeforeWeapons setting still controls firing sequence.",
           "Private Onslaught only: F12 > 20 | Combat Commitment > ContinuousEncounter (default on), EncounterClearSeconds (default 3, range 1–8). An opening cue authorizes the encounter; subsequent target locks continue without repeating that cue. After the uninterrupted clearance window, the drone returns. Disable ContinuousEncounter for v0.10.4 timing.",
-          "Private Resolve: existing F12 Combat Commitment switches remain supported. Temporary range holds preserve the current contact while keeping actual weapon range and clearance unchanged. The opening encounter cue does not restart on brief target gaps."
+          "Private Resolve: existing F12 Combat Commitment switches remain supported. Temporary range holds preserve the current contact while keeping actual weapon range and clearance unchanged. The opening encounter cue does not restart on brief target gaps.",
+          "Private Cyclone: F12 > 21 | Machina Cyclone > CombatOrbit (default on), CombatOrbitSpeed (default 3.5 m/s, 1.5–6). Existing EngagementDistance sets the ring; clearance and tether may require a stationary perch. Disable CombatOrbit to use Resolve flight behavior."
         ],
-        "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. Existing mode restrictions, actual weapon range, line checks, tether, damage, assets, and recordings retained. Private local compilation and raid testing remain necessary.",
+        "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. Existing mode restrictions, weapon range, damage, voice, and contact logic retained. Orbiting uses existing flight clearance and tether; local compiling and raid testing required.",
         "privacy": "Creator edition documentation only. No private recordings, downloadable private ZIPs or private file links are hosted here."
       }
     },
@@ -2127,6 +2128,22 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.10.7",
+        "date": "2026-12-09",
+        "title": "MACHINA CYCLONE",
+        "kind": "Creator edition / combat orbital movement",
+        "summary": "An optional moving combat orbit around the current contact, with clearance-aware stationary fallback. Retains Machina Resolve encounter continuity. Public download remains v0.10.0.",
+        "changes": [
+          "FLIGHT • Short orbital waypoints replace eligible stationary firing perches in open space.",
+          "CLEARANCE • Retains existing tether and collision checks; shorter arcs, controlled direction changes and stationary fallback.",
+          "CONTINUITY • Existing target-lock, voice and weapon sequencing unchanged.",
+          "CONTROL • F12 > 21 | Machina Cyclone offers CombatOrbit and CombatOrbitSpeed.",
+          "AVAILABILITY • Creator edition documentation only; public download unchanged."
+        ],
+        "private": true
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.10.6",
