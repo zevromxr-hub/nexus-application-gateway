@@ -6,10 +6,10 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "category": "Powers",
-      "description": "HUNTER PROTOCOL upgrades the creator-tested Sentinel escort into a reactive combat companion. Twin articulated six-barrel rotary cannons, incoming-fire detection, independent pursuit, obstacle-aware flank attempts, alternating timed bursts, short moving tracers, muzzle flashes and spatial firing audio. Returns to formation after contact.",
-      "status": "Creator-tested foundation / Hunter upgrade",
+      "description": "ROTARY THUNDER upgrades the creator-tested Hunter Protocol combat companion with four alternating layered 48 kHz rotary reports and a spatial barrel motor that follows spin speed. Twin six-barrel cannons, reactive pursuit, bounded flank attempts, timed bursts, Guardian and return to escort remain intact.",
+      "status": "Creator-tested Hunter foundation / audio upgrade",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone client for matching offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Native hostility and unobstructed line required for damage. Guardian remains independent and operates within 7 m; no Fika or live EFT.",
@@ -19,6 +19,7 @@
         "In Interceptor, incoming hostile shot trajectories trigger pursuit even on some misses; if the native shot hook is unavailable, incoming damage is the fallback. The drone attempts a clear stand-off firing position, then returns to escort.",
         "Ctrl+Alt+M enables Guardian, 600 energy and 85% of eligible remaining damage by default; works within 7 m with clear path. Guardian is out of range during long pursuits.",
         "F12 > 05 | Combat: Range 80 m default (10–150); PursuitRange 45 m (10–60); EngagementDistance 8 m (4–15); PursuitSpeed 22 m/s (4–40); ShotDamage 14 (2–35); CombinedRPM 960 (120–1200); BurstRest 0.40s (0.15–3); ShotVolume 0.45 (0–1). Old pulse settings no longer control damage.",
+        "For louder rotary fire, F12 > 05 | Combat > ShotVolume: try 0.65. SpoolVolume defaults to 0.30 relative to ShotVolume; zero disables the barrel motor. ShotVolume zero mutes all gun audio.",
         "The HUD reports individual rounds, hits, kills, sensor mode and flight state. Timed native health requests are not full native projectile/armor simulation; actual damage depends on native resistance. Test ordinary AI before bosses."
       ],
       "troubleshooting": "Deploy in open terrain and select Interceptor with one Insert chord. Check sensor status, attacker lock, hunting/flanking, rotary bursts and return. Run DIAGNOSTICS.cmd for Sentinel-only logs. If the native shot observer reports zero paths, damage fallback remains available. Source and mesh validation completed; install compiles against the exact target game build.",
@@ -29,12 +30,18 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Close SPT. Reinstall archived Command Stability 0.2.1, restore the automatically backed-up DLL from C:/SPT/Proximus, or DISABLE.cmd to archive Sentinel only.",
-      "note": "One complete ZIP upgrades Sentinel only. No prerequisite Sentinel package. Command Stability remains available as rollback.",
-      "filename": "PROXIMUS-SENTINEL-v0.3.0-HUNTER-PROTOCOL.zip",
-      "bytes": 1002064,
-      "sha256": "5be84666570d714143e4b7d57058f83f385305f325128d7bd20d820d36a0a6be",
+      "rollback": "Close SPT and restore the automatically backed-up Sentinel DLL. The prior 0.3.0 Hunter Protocol remains the known working baseline; DISABLE.cmd archives Sentinel only.",
+      "note": "Complete standalone ZIP; no earlier Sentinel package required. Embedded audio needs no media installation or extra plugins.",
+      "filename": "PROXIMUS-SENTINEL-v0.3.1-ROTARY-THUNDER.zip",
+      "bytes": 1160155,
+      "sha256": "f82cc2c04fbad96b14c578171e0822e03aa7f839993deaaf6c045111c3866a32",
       "history": [
+        {
+          "version": "0.3.0",
+          "filename": "PROXIMUS-SENTINEL-v0.3.0-HUNTER-PROTOCOL.zip",
+          "bytes": 1002064,
+          "sha256": "5be84666570d714143e4b7d57058f83f385305f325128d7bd20d820d36a0a6be"
+        },
         {
           "version": "0.2.1",
           "filename": "PROXIMUS-SENTINEL-v0.2.1-COMMAND-STABILITY.zip",
@@ -55,12 +62,13 @@
         }
       ],
       "changes": [
+        "Original layered 48 kHz bass, crack and mechanical tail reports",
+        "Alternating shot variations and spatial spool audio tied to barrel rotation",
+        "Independent ShotVolume and SpoolVolume controls; combat and flight unchanged",
         "Native incoming shot observation with damage fallback",
         "Autonomous bounded pursuit, flank attempts and formation return",
         "Twin six-barrel independently articulated rotary clusters",
-        "12-round alternating bursts; 18-round Overlord bursts",
-        "Short moving tracers, muzzle flashes and spatial audio",
-        "Individual round/hit/kill telemetry and configurable tether, cadence and power"
+        "12-round alternating bursts; 18-round Overlord bursts"
       ],
       "new": true,
       "files": [
@@ -91,18 +99,82 @@
         "rotary cannon",
         "pursuit",
         "incoming fire",
-        "flanking"
+        "flanking",
+        "rotary thunder",
+        "gatling",
+        "gun audio",
+        "spool",
+        "motor",
+        "gun sound"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Hunter Protocol ZIP; extract outside SPT and open START-HERE.txt. No earlier package is required.",
+        "Download the single Rotary Thunder ZIP; extract outside SPT and open START-HERE.txt. No earlier package is required.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.3.0 HUNTER PROTOCOL installed. Restart SPT, deploy in open terrain, and test Interceptor on ordinary hostile AI before a boss. Run DIAGNOSTICS.cmd if needed."
+        "Wait for SENTINEL 0.3.1 ROTARY THUNDER installed. Restart SPT, deploy in open terrain, and test Interceptor on ordinary hostile AI before a boss. Run DIAGNOSTICS.cmd if needed."
       ],
       "releaseStatus": "up-to-date",
       "art": "art/sentinel-hunter.webp",
       "artKind": "model",
       "artCaption": "Studio render of the actual Hunter Protocol twin six-barrel cannon mesh. In-game lighting and materials may differ."
+    },
+    {
+      "name": "Sovereign Hitmarker",
+      "category": "Tools",
+      "description": "IMPACT RESONANCE provides distinct, original 48 kHz body-hit, headshot and elimination feedback for confirmed local-player bullet health damage. Prioritized cues keep automatic-fire feedback intelligible; Impact Intelligence tracks observed damage, head events and eliminations with an optional local CSV report.",
+      "status": "Creator-tested hitmarker foundation / audio upgrade",
+      "requires": "",
+      "component": "Client",
+      "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914 with matching BepInEx and Harmony. Uses the existing local-player health-loss observer; no damage or AI changes. No extra PROXIMUS dependency.",
+      "tutorial": [
+        "Open F12 > ZevRo Sovereign Hitmarker > Impact Intelligence. Enable HitSounds; it defaults off on a fresh install. Existing settings are retained.",
+        "SoundVolume defaults to 0.35; try 0.55 for a stronger response. Body hit is a tight punch, headshot is a bright double accent, elimination is a rising confirmation.",
+        "HUD, aggregation and report switches are independent. Misses and armor-only impacts without observed health loss do not create a damage cue.",
+        "Optional raid reports: BepInEx/config/ZevRo.Hitmarker.RaidReports.csv."
+      ],
+      "troubleshooting": "Confirm HitSounds is on, SoundVolume is above zero and a local bullet causes actual health loss. Check BepInEx log for HITMARKER audio unavailable; do not stack duplicate DLLs.",
+      "commands": [
+        "INSTALL.cmd"
+      ],
+      "requirements": "Windows desktop • separate offline SPT 4.1.6 / matching EFT build • bundled BepInEx, Harmony and AudioModule • PowerShell • .NET SDK • optional ConfigurationManager for F12 settings.",
+      "installer": "INSTALL.cmd",
+      "rollback": "Restore the backed-up DLL or extract the included rollback/v0.2.0 ZIP and run its INSTALL.cmd while SPT is closed.",
+      "note": "One complete ZIP. Embedded audio, no additional audio files to install. Prior version included for rollback.",
+      "files": [
+        "BepInEx/plugins/ZevRo.SovereignHitmarker.dll",
+        "BepInEx/config/com.zevro.sovereignhitmarker.cfg (generated on launch)",
+        "BepInEx/config/ZevRo.Hitmarker.RaidReports.csv (optional)"
+      ],
+      "dependencies": [],
+      "aliases": [
+        "hitmarker",
+        "hit marker",
+        "impact intelligence",
+        "impact resonance",
+        "headshot",
+        "elimination sound",
+        "hit sounds",
+        "damage feedback",
+        "soundvolume"
+      ],
+      "installation": [
+        "Close game, launcher and server; back up your SPT profile, config and plugins.",
+        "Extract the complete ZIP outside SPT. Read START-HERE.txt.",
+        "Run INSTALL.cmd, enter the SPT root and confirm OFFLINE. The script checks the matching game assembly, compiles against your local assemblies, backs up the previous DLL and installs the replacement.",
+        "Restart SPT and enable HitSounds if needed. Test body hit, headshot and elimination against ordinary AI."
+      ],
+      "releaseStatus": "up-to-date",
+      "changes": [
+        "Three distinct layered 48 kHz audio cues",
+        "Priority playback avoids excessive overlapping hit sounds",
+        "Existing marker, HUD and report logic retained"
+      ],
+      "new": true,
+      "history": [],
+      "version": "0.2.1",
+      "filename": "ZEVRO-SOVEREIGN-HITMARKER-v0.2.1-IMPACT-RESONANCE.zip",
+      "bytes": 73632,
+      "sha256": "caf172a2044f4a77d2f28084bc520c7e808edb7b32cec0abac3b8a802d15295d"
     },
     {
       "name": "Spectral Velocity",
