@@ -6,15 +6,15 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "category": "Powers",
-      "description": "Cataclysm upgrades the Dreadwing Sentinel with an Abyss Command deployment announcement and fourteen context-sensitive action voice lines. Color-coordinated, two-layer traveling tracers distinguish all four firing modes, while Overlord missiles retain a solid modeled body, continuous exhaust and a dramatically expanded fiery impact with a pressure flash. The configurable 9 m game blast can affect multiple exposed AI at once. Breach indoor acquisition, escort and nonlethal Suppressor remain.",
-      "status": "Latest release / Cataclysm combat presentation",
+      "description": "Orbital Watch makes Sentinel a mobile independent patrol companion: continuous world-space circling around the owner, outward visual scan sweeps, adaptive radius and collision-checked corridor fallback. The faster Overlord missile retains the Cataclysm model, smoke, effects and blast. Abyss Command, four distinct tracer colors, combat roles and Guardian remain.",
+      "status": "Latest release / Orbital Watch",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone client for exact offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No extra AI slots, bot profile edits, Wardens or Dreadnought changes. Guardian remains independent within 7 m. Suppressor requests native BotSteering.LookToPoint(Vector3) and a brief native firing delay. Sentinel is not a native enemy target; bots may override the look request. No Fika or live EFT. No extra dependencies; Suppressor makes zero health damage requests. Hellstorm is optional, Overlord-only; requires no extra DLL or server mod. The rocket effect uses native explosion-type health requests, not native grenade physics. Cataclysm defaults to protecting friendly AI and always excludes the owner; AllAIInBlast optionally includes friendly AI.",
       "tutorial": [
-        "Ctrl+Alt+N deploys or recalls; starts passive. Ctrl+Alt+, cycles formation; Ctrl+Alt+. holds position or resumes follow.",
+        "Ctrl+Alt+N deploys or recalls; starts passive. Independent patrol orbit is default each raid. Ctrl+Alt+, cycles Orbit → Right → Left → Front → Orbit; Ctrl+Alt+. holds or resumes.",
         "Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor → Passive. F12 > 05 | Combat > ModeSelector directly selects a mode.",
         "Interceptor responds to incoming hostile shot trajectories with damage fallback. Combat firing perch remains; escort and return now use recent player breadcrumbs, close trailing formation and committed detours.",
         "Ctrl+Alt+M enables Guardian, 600 energy and 85% of eligible remaining damage by default; works within 7 m with clear path. Guardian is out of range during long pursuits.",
@@ -34,9 +34,12 @@
         "F12 > 12 | Dreadwing controls deployment voice and voice volume; 14 | Cataclysm > ActionVoice toggles action announcements. An existing custom deployment-voice.wav overrides the embedded Abyss clip; back it up outside the custom audio folder to hear the default.",
         "F12 > 14 | Cataclysm: BlastPower 600 (100–1200 game HP), BlastRadius 9 m (3–14 m), AllAIInBlast false. Set AllAIInBlast true if you want nearby AI allies to be affected as well. Owner stays excluded. The old Hellstorm blast settings are obsolete.",
         "In Overlord, a ready rocket launches from its selected cell, visibly accelerates with continuous motor plume and explodes with layered effects. Clear-line blast checks and native resistance apply; damage falls to half at the edge. Missiles still require 5.5 m owner separation. FIRE/HIT/K track launches, damage receipts and eliminations.",
-        "Test in Labs or Woods from cover. Check the distinctive tracer colors and voice cues; watch for multi-AI rocket damage. Disable Hellstorm for rotary-only Overlord."
+        "Test in Labs or Woods from cover. Check the distinctive tracer colors and voice cues; watch for multi-AI rocket damage. Disable Hellstorm for rotary-only Overlord.",
+        "F12 > 15 | Orbital Watch: OrbitByDefault true; OrbitRadius 3.2 m (2–5); OrbitPeriod 5.5 s (4–12); OrbitHeightOffset 0.35 m (0–0.8); ScanInterval 2.4 s (1.5–6). Scan sweeps are visual and independent of hostile acquisition.",
+        "In open space look for ORBIT / SCANNING. If blocked, the drone attempts tight orbit and falls back to collision-checked escort. It resumes its circle from its actual location. Combat pursuit and hold temporarily interrupt patrol.",
+        "F12 > 15 | Orbital Watch > MissileTravelSpeed defaults to 65 (40–100). Nominal default flight time is approximately 0.14–0.54 s. Existing rocket launch checks, blast and damage remain."
       ],
-      "troubleshooting": "Test Passive at open doors and stairs, check COMPACT then full size. Closed or blocked doors remain impassable. DRONE-LINE indicates sampled clear trajectories, not native target or hit. DIAGNOSTICS.cmd gathers logs; zero count is inconclusive. Tune RotaryMix and CadenceMultiplier in F12. If custom audio is rejected, verify its canonical PCM header. For quiet bursts increase RotaryMix slightly; the default 0.46 trim remains. For Hellstorm, test Woods or Shoreline first. WAIT PERCH, WAIT ALIGN, OPEN SPACE ONLY and OWNER NEAR indicate intentional gates. Disable 11 | Hellstorm > Enabled for rotary-only Overlord. DIAGNOSTICS.cmd captures launch and positive health receipt counts. For quiet missile effects, check RocketVolume and that ShotVolume is not zero. Look for three SENTINEL ROCKET AUDIO READY entries, HELLSTORM LAUNCH and IMPACT in diagnostics. If needed, disable Hellstorm. Dreadwing voice: check DeploymentVoice and DeploymentVolume; diagnostics should show deployment voice played and 12 cannon muzzle anchors ready. Recall and redeploy to replay. If an older deployment-voice.wav override exists, back it up and replace it with the new WAV or remove the override to hear the embedded Abyss Command clip. Breach/Cataclysm: no overhead clearance is required with IndoorRockets enabled. OUT OF RANGE, WAIT ALIGN, OWNER NEAR, MUZZLE BLOCKED, NO CLEAR PATH and WAIT PERCH explain launch inhibits. DIAGNOSTICS.cmd collects throttled HELLSTORM STATUS entries. If no action speech, check ActionVoice and DeploymentVolume; voice cues do not overlap. Confirm Cataclysm blast values in section 14, rather than the old section 11. K counts confirmed eliminations; HIT counts positive damage receipts.",
+      "troubleshooting": "Test Passive at open doors and stairs, check COMPACT then full size. Closed or blocked doors remain impassable. DRONE-LINE indicates sampled clear trajectories, not native target or hit. DIAGNOSTICS.cmd gathers logs; zero count is inconclusive. Tune RotaryMix and CadenceMultiplier in F12. If custom audio is rejected, verify its canonical PCM header. For quiet bursts increase RotaryMix slightly; the default 0.46 trim remains. For Hellstorm, test Woods or Shoreline first. WAIT PERCH, WAIT ALIGN, OPEN SPACE ONLY and OWNER NEAR indicate intentional gates. Disable 11 | Hellstorm > Enabled for rotary-only Overlord. DIAGNOSTICS.cmd captures launch and positive health receipt counts. For quiet missile effects, check RocketVolume and that ShotVolume is not zero. Look for three SENTINEL ROCKET AUDIO READY entries, HELLSTORM LAUNCH and IMPACT in diagnostics. If needed, disable Hellstorm. Dreadwing voice: check DeploymentVoice and DeploymentVolume; diagnostics should show deployment voice played and 12 cannon muzzle anchors ready. Recall and redeploy to replay. If an older deployment-voice.wav override exists, back it up and replace it with the new WAV or remove the override to hear the embedded Abyss Command clip. Breach/Cataclysm: no overhead clearance is required with IndoorRockets enabled. OUT OF RANGE, WAIT ALIGN, OWNER NEAR, MUZZLE BLOCKED, NO CLEAR PATH and WAIT PERCH explain launch inhibits. DIAGNOSTICS.cmd collects throttled HELLSTORM STATUS entries. If no action speech, check ActionVoice and DeploymentVolume; voice cues do not overlap. Confirm Cataclysm blast values in section 14, rather than the old section 11. K counts confirmed eliminations; HIT counts positive damage receipts. For patrol, test on open ground and rotate your camera while standing still; orbit phase should not follow camera yaw. ORBIT / TIGHT or ORBIT / CLEARANCE indicates obstructed routes; walk back into open space. Cycle formation for legacy static escort. Reduce MissileTravelSpeed if you prefer a more visible flight.",
       "commands": [
         "INSTALL.cmd",
         "DISABLE.cmd",
@@ -44,12 +47,18 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Restore the automatic DLL backup or reinstall Breach 0.7.0 with SPT closed.",
-      "note": "Standalone package; no earlier release required. Includes original generated voice and effects assets. Installer compiles against the matching local game assemblies; source and package checks completed. Cataclysm in-raid testing is pending.",
-      "filename": "PROXIMUS-SENTINEL-v0.8.0-CATACLYSM.zip",
-      "bytes": 3520075,
-      "sha256": "29fb3ea5abf1c896fb4dc9c04e919714ebc47a7b77f702a9d85995956571f908",
+      "rollback": "Restore the automatic DLL backup or reinstall Cataclysm 0.8.0 with SPT closed.",
+      "note": "Standalone update; no earlier release required. Source and archive checks completed; in-raid validation of orbital movement and missile presentation is pending.",
+      "filename": "PROXIMUS-SENTINEL-v0.9.0-ORBITAL-WATCH.zip",
+      "bytes": 3522601,
+      "sha256": "3a1349d292a14e392665f07c922d4bff60e0fbc11b0b7cac761e5c3a7359663c",
       "history": [
+        {
+          "version": "0.8.0",
+          "filename": "PROXIMUS-SENTINEL-v0.8.0-CATACLYSM.zip",
+          "bytes": 3520075,
+          "sha256": "29fb3ea5abf1c896fb4dc9c04e919714ebc47a7b77f702a9d85995956571f908"
+        },
         {
           "version": "0.7.0",
           "filename": "PROXIMUS-SENTINEL-v0.7.0-BREACH.zip",
@@ -160,11 +169,10 @@
         }
       ],
       "changes": [
-        "ABYSS COMMAND • Default deployment line plus 14 action-linked announcements, prioritized and rate-limited.",
-        "TRACERS • Mint Interceptor, amber Assault, crimson Overlord, cyan Suppressor; fine white-hot cores and feathered color halos from the actual animated bores.",
-        "MISSILE PRESENTATION • Fixed-size modeled projectile, aligned motor glow, continuous exhaust, larger fire/smoke cloud, pressure flash and embers.",
-        "CATACLYSM • Configurable game blast: 600 HP requested at center, 9 m default radius, half strength at edge; clear-line multi-AI effect and HUD elimination counter.",
-        "RETAINED • Indoor combat, rotary cadence and damage, passive escort, Guardian, nonlethal Suppressor and previous release archive."
+        "PATROL • Independent world-space orbit rather than camera-yaw-following formation, with recurring outward scan sweeps.",
+        "CLEARANCE • Full, 72% and 48% orbit radius checks, existing breadcrumb fallback, actual-position reentry, hold and combat return.",
+        "MISSILE • Default nominal flight rate 65 game m/s; approximately 0.14–0.54 seconds of unobstructed flight. Swept collision and exhaust retained.",
+        "RETAINED • Cataclysm blast and voice, tracers, all combat modes and Guardian."
       ],
       "new": true,
       "files": [
@@ -264,13 +272,18 @@
         "colored tracers",
         "blast power",
         "allaiinblast",
-        "pressure flash"
+        "pressure flash",
+        "orbital watch",
+        "orbit",
+        "independent patrol",
+        "scan sweep",
+        "missile travel speed"
       ],
       "installation": [
         "Close game, launcher and server; back up your existing SPT profile, plug-ins and configuration.",
-        "Download the single Cataclysm ZIP; extract outside SPT and read START-HERE.txt. No earlier package required.",
+        "Download the single Orbital Watch ZIP; extract outside SPT and read START-HERE.txt. No earlier package required.",
         "Run INSTALL.cmd, provide the SPT root (default C:/SPT) and confirm OFFLINE. The command checks the game and server assembly hashes, builds the DLL locally, and deploys it to BepInEx/plugins; previous Sentinel DLLs are backed up.",
-        "Wait for SENTINEL 0.8.0 CATACLYSM installed. Restart SPT and deploy; check F12 > 12 | Dreadwing for independent voice volume."
+        "Wait for SENTINEL 0.9.0 ORBITAL WATCH installed. Restart SPT and deploy; check F12 > 12 | Dreadwing for independent voice volume."
       ],
       "releaseStatus": "up-to-date",
       "art": "art/sentinel-dreadwing.webp",
@@ -279,11 +292,12 @@
       "originalArt": "art/sentinel-raven.webp",
       "originalCaption": "Earlier Raven Protocol model remains available in archived releases.",
       "features": [
+        "Independent circular patrol and visual sector scans",
+        "Adaptive orbit clearance and existing compact escort",
+        "Faster visible rocket flight",
         "Abyss Command default voice and 14 action cues",
         "Four distinct two-layer tracer styles",
         "Overlord-only Cataclysm missile blast",
-        "Bounded 96-sprite effects pool",
-        "Adaptive indoor pursuit and compact escort",
         "Nonlethal Suppressor and independent Guardian"
       ]
     },
@@ -1957,6 +1971,20 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.9.0",
+        "date": "2026-12-08",
+        "title": "ORBITAL WATCH",
+        "kind": "Independent patrol and faster missile presentation",
+        "summary": "Orbital Watch makes Sentinel a mobile independent patrol companion: continuous world-space circling around the owner, outward visual scan sweeps, adaptive radius and collision-checked corridor fallback. The faster Overlord missile retains the Cataclysm model, smoke, effects and blast. Abyss Command, four distinct tracer colors, combat roles and Guardian remain.",
+        "changes": [
+          "PATROL • Independent world-space orbit rather than camera-yaw-following formation, with recurring outward scan sweeps.",
+          "CLEARANCE • Full, 72% and 48% orbit radius checks, existing breadcrumb fallback, actual-position reentry, hold and combat return.",
+          "MISSILE • Default nominal flight rate 65 game m/s; approximately 0.14–0.54 seconds of unobstructed flight. Swept collision and exhaust retained.",
+          "RETAINED • Cataclysm blast and voice, tracers, all combat modes and Guardian."
+        ]
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.8.0",
