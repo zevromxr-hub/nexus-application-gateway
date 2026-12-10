@@ -352,7 +352,7 @@
         "version": "0.10.8",
         "label": "Creator edition · private",
         "publicVersion": "0.10.0",
-        "summary": "Sentinel’s 31 recorded cues and Machina Resolve encounter commitment remain intact. Integrity retains Cyclone’s optional orbital movement and lifecycle maintenance. The creator tested Event Horizon v0.11.0; Horizon Ascendant v0.11.1 upgrades its visible cannon, plasma wake, collapse and sound while retaining all 31 recorded cues.",
+        "summary": "Sentinel’s original 31 recorded cues remain intact. Horizon Ascendant upgrades the Singularity cannon's presentation. Machina Voice Command v0.11.2 adds a short opening extract, configurable contact memory, optional Singularity narration and 18 opt-in mature-language recording slots. New clips require creator-provided recordings.",
         "art": "art/sentinel-dreadwing.webp",
         "artCaption": "Dreadwing studio model — Integrity maintains the existing warframe and Cyclone flight options.",
         "stats": [
@@ -2129,6 +2129,23 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.11.2",
+        "date": "2026-12-09",
+        "title": "MACHINA VOICE COMMAND",
+        "kind": "Creator edition / voice sequence update",
+        "summary": "Shortened opening contact, a 20-second contact memory and optional non-blocking Singularity announcements. Adds 24 private recording slots, including 18 opt-in mature-language contextual cues. Public download remains unchanged.",
+        "changes": [
+          "CONTACT • Short original premium recording excerpt. A new distinct contact within the configurable 20-second window requests a continuation cue without blocking pursuit or rotary fire; recent target reacquisition does not repeat the opening.",
+          "SINGULARITY • Optional charging, launch, anomaly and collapse announcements; obsolete cues expire and weapon timing remains identical.",
+          "PERSONALITY • Nine combat and nine travel dialogue slots, opt-in with a shared cooldown. Existing 31 recorded cues retained.",
+          "IMPORT • Private recording scripts and named WAV/MP3 import utility included. New recordings supplied by creator; no synthetic replacements.",
+          "VALIDATION • Source comparison, cue manifest and archive integrity checked; local compilation and voice playback testing pending.",
+          "AVAILABILITY • Creator edition documentation only. Public v0.10.0 remains unchanged."
+        ],
+        "private": true
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.11.1",
