@@ -2131,6 +2131,23 @@
     "entries": [
       {
         "module": "Sentinel Genesis",
+        "version": "0.12.0",
+        "date": "2026-12-09",
+        "title": "MACHINA COMMAND DECK",
+        "kind": "Creator edition / interface and companion controls",
+        "summary": "A redesigned, configurable command display with mode colors, energy, ordnance and voice status. Introduces dynamic chassis accents and optional stream-safe dialogue controls while preserving existing gameplay and recordings.",
+        "changes": [
+          "INTERFACE • Scalable, repositionable command deck with compact or detailed telemetry, mode accents, voice progress and weapon status; legacy HUD remains selectable.",
+          "PRESENTATION • Existing chassis material responds to communications, hold and Singularity activity without adding lights or geometry.",
+          "PERSONALITY • Separate optional commentary pools, shuffled rotation and a stream-safe switch that preserves tactical and medical cues.",
+          "CONTINUITY • All 58 creator recordings and existing combat, flight and weapon modules retained.",
+          "VALIDATION • Static source, resource and archive checks completed. Local build and raid test pending.",
+          "AVAILABILITY • Creator edition documentation only; public v0.10.0 download unchanged."
+        ],
+        "private": true
+      },
+      {
+        "module": "Sentinel Genesis",
         "version": "0.11.3",
         "date": "2026-12-09",
         "title": "MACHINA PERSONALITY",
