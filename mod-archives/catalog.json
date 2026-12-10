@@ -2131,6 +2131,23 @@
     "entries": [
       {
         "module": "Sentinel Genesis",
+        "version": "0.15.0",
+        "date": "2026-12-09",
+        "title": "REVENANT CATACLYSM",
+        "kind": "Creator edition / complete airframe and Singularity audiovisual redesign",
+        "summary": "A rebuilt smooth aircraft-like chassis with integrated turbine ducts, textured slate armor and graphite surfaces. Singularity receives electrical charge buildup, layered fireball, radial shock front, smoke and original extended spatial sound effects. Existing Trinity combat, voice and flight logic retained.",
+        "changes": [
+          "AIRFRAME • New curved monocoque, blended wing roots, shrouded swept fan blades, optics, louvers, subtle status accents and textured ceramic surfaces; original weapon pivots and launch anchors retained.",
+          "SINGULARITY • Layered lightning, discharge, unstable anomaly, textured fireball, expanding pressure front and rising smoke. Four original sound cues, including a 6.8-second collapse sound with rolling thunder.",
+          "PERFORMANCE • 34 grouped mesh parts, 45,660 unique vertices, 57 reusable effect sprites, adaptive reduced effects; existing normal flight clearance and damage radius unchanged.",
+          "CONTINUITY • Existing weapon rotation, two-second heavy lock phases, native combat, voice sequencing, damage and all creator recordings remain intact.",
+          "VALIDATION • Static mesh bounds, source comparison, media and archive checks passed. Target compilation and in-raid testing pending.",
+          "AVAILABILITY • Private creator edition documentation only; public v0.10.0 download unchanged."
+        ],
+        "private": true
+      },
+      {
+        "module": "Sentinel Genesis",
         "version": "0.14.0",
         "date": "2026-12-09",
         "title": "DREAD ASCENDANT",
