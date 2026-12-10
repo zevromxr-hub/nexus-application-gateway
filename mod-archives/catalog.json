@@ -2131,6 +2131,22 @@
     "entries": [
       {
         "module": "Sentinel Genesis",
+        "version": "0.11.3",
+        "date": "2026-12-09",
+        "title": "MACHINA PERSONALITY",
+        "kind": "Creator edition / recorded personality expansion",
+        "summary": "Integrates the creator's latest voice recordings with concise contact acknowledgments, Singularity phase announcements and optional contextual dialogue. Existing combat and flight systems preserved; public download unchanged.",
+        "changes": [
+          "VOICE • 24 new individual command and contextual recordings embedded alongside the prior 31 cues; no separate import required.",
+          "PERSONALITY • Optional contextual commentary and a separately rate-limited travel-only bonus pool; private recordings remain creator-only.",
+          "CONTINUITY • Existing combat commitment, weapon timing, flight, model and configuration retained.",
+          "VALIDATION • Source and audio asset checks, cue mapping, and archive integrity passed. Local compilation and in-raid playback testing pending.",
+          "AVAILABILITY • Private creator edition documentation only. Public v0.10.0 unchanged."
+        ],
+        "private": true
+      },
+      {
+        "module": "Sentinel Genesis",
         "version": "0.11.2",
         "date": "2026-12-09",
         "title": "MACHINA VOICE COMMAND",
