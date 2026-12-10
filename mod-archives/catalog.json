@@ -2131,6 +2131,22 @@
     "entries": [
       {
         "module": "Sentinel Genesis",
+        "version": "0.13.0",
+        "date": "2026-12-09",
+        "title": "MACHINA TRINITY",
+        "kind": "Creator edition / arsenal scheduling and field utility",
+        "summary": "Automatic Overlord weapon scheduling, with alternating heavy weapon selection between rotary bursts, and standalone assigned extraction navigation and local native access assistance.",
+        "changes": [
+          "ARSENAL • Three existing weapons available automatically in Overlord; rotary opening, alternating heavy weapon preference, bounded opening windows and automatic rotary fallback. Manual Singularity command retained.",
+          "FIELD UTILITY • Native assigned extraction navigation with distance, direction and current status. Nearby aimed native door and container access; optional automatic aimed access.",
+          "CONTINUITY • Existing flight, voice sequencing, weapon values, damage contracts, modes, and all creator audio preserved. Passive deployment and SupportOnly remain intact.",
+          "VALIDATION • Audited native method signatures, source and archive checks, independent scheduling scenario model. Target build and in-raid testing pending.",
+          "AVAILABILITY • Creator edition documentation only; public v0.10.0 download unchanged."
+        ],
+        "private": true
+      },
+      {
+        "module": "Sentinel Genesis",
         "version": "0.12.0",
         "date": "2026-12-09",
         "title": "MACHINA COMMAND DECK",
