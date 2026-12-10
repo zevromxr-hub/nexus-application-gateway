@@ -1,0 +1,1319 @@
+PUBLIC RELEASE NOTE: The current v0.23.0 build includes all prior creator features and bundled recordings. Older private labels are historical.
+
+PROXIMUS SENTINEL | TITAN EXOSKELETON v0.23.0
+Complete public edition / Offline solo SPT 4.1.6
+Powered by ZevRo | Proximus Archives
+
+INSTALL
+Close game, launcher and server. Extract the whole ZIP outside SPT.
+Run INSTALL.cmd, select current SPT root and confirm OFFLINE.
+Installer compiles first and backs up prior DLL; existing settings retained.
+
+TITAN EXOSKELETON
+- Replaces flat plate armor with original sculpted, continuous loft surfaces:
+  crowned wing carapace, swept multi-layer shoulders, tapered rear cradles,
+  ribbed thermal vanes and elongated contoured nose shells.
+- Recessed channel contours, restrained gold trim, surface-fitted violet and
+  amber conduits, and more integrated thermal vent geometry.
+- 18 mirrored/central independent armor assemblies, 89 material submeshes,
+  10,860 armor triangles. Existing 512px Masterwork finish maps retained.
+- Ten articulated cosmetic piston assemblies, each sleeve and shaft follows
+  the actual moving armor mount. Shared reusable mesh, no colliders or lights.
+  Piston detail hides when adaptive effects reduce rendering work.
+- Existing synchronized two-stage lift/hinge, retraction and compact flight
+  safety remain. The transformation has no effect on flight or weapons.
+- Titan-only Phantom exhaust presentation: stronger amber core and violet
+  halo, slightly longer plume; existing speed and movement logic retained.
+- Includes v0.22.1 texture upload fix and optional finish fallbacks.
+- Original drone and weapon geometry, targeting, damage, guardian, audio,
+  launch positions and voice files unchanged (including all 58 creator cues).
+- Enter Overlord; F12 > 32 | Titan Protocol > Enabled ON.
+- Studio render represents shipped armor, with approximated runtime weapon
+  fixtures. Lighting/pose can differ from SPT.
+- All static and modeled checks pass; actual Unity compilation, rendering
+  and combat clearance remain pending user test.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | TITAN MASTERWORK TEXTURE HOTFIX v0.22.1
+Private creator edition / Offline solo SPT 4.1.6
+
+- Fixes live v0.22.0 log: LoadRawTextureData: not enough data provided
+  (will result in overread).
+- The three 512x512 RGBA maps contain only mip level zero; the old upload
+  targeted the entire mip chain. New upload uses SetPixels32(...,0) followed
+  by Apply(true,true), generating mipmaps without changing texture artwork.
+- Each finish map now fails independently. Unsupported/missing texture uses
+  the inherited material and leaves armor transformation available.
+- All mesh geometry, animations, weapons, damage, voice and other mechanics
+  retained. Version update does not change configs.
+- Close game/server/launcher, extract, run INSTALL.cmd. Enter Overlord.
+- Expected log: SENTINEL TITAN FINISH | <map> | base level uploaded;
+  mipmaps generated; then SENTINEL TITAN | ... ready. Fallback warnings
+  only indicate degraded surface finish, not failed armor.
+- Static and modeled checks passed; actual Unity/SPT retest remains pending.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | TITAN MASTERWORK v0.22.0
+Private creator edition / Offline solo SPT 4.1.6
+Powered by ZevRo | Proximus Archives
+
+INSTALL
+Close game, launcher and server. Extract the whole ZIP outside SPT.
+Run INSTALL.cmd, select your current SPT root and confirm OFFLINE.
+Existing configuration is retained; previous DLL is backed up.
+
+TITAN MASTERWORK | APPEARANCE & ENGINEERING
+- Three dedicated 512px continuous surface maps: matte graphite ceramic,
+  subtle ceramic normal map, and brushed machined metal. Mipmapped in game.
+  Material shader support governs normal and emission effects.
+- Eight mathematically mirrored assembly pairs. Same animation timing,
+  reflected winding, faceted edges and independent center components.
+- 18 total assemblies, 87 material submeshes, 13,408 armor triangles.
+  Finer faceted bevels, actual hinge knuckles, heat grilles, trim and pins.
+- Two-stage lift and hinge rotation. Compact clamp and automatic Overlord
+  deployment remain; no change to movement, protection or combat timing.
+- Reduced bloom washout via saturated amber/violet emissive channels.
+  Gold and machined parts have distinct metallic and gloss parameters.
+- High-resolution 64-sided rotary guns, genuine rounded open bores; unchanged
+  barrel pivots and muzzle end coordinates. Rocket lathe profiles use 64+
+  sides on round shapes; missile nose curved without moving the nose tip.
+  Horizon cannon lip uses a 96-sided rounded profile. Square rack stays square.
+- All weapon targeting, damage, launch positions, projectile timing, voices,
+  flight, Guardian, Horizon and Phantom logic retained.
+- F12 > 32 | Titan Protocol > Enabled. Enter Overlord to deploy the armor.
+- Art folder contains original authored maps, actual armored geometry renders
+  and a dedicated front/top/rear comparison. Runtime lighting and shaders can
+  vary. Preview weapon fixtures are approximations of the runtime rigs.
+- Static tests pass; compilation and actual SPT gameplay still unverified.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | TITAN REFORGE v0.21.0
+Private creator edition / Offline solo SPT 4.1.6
+Powered by ZevRo | Proximus Archives
+
+INSTALL
+Close game, launcher and server. Extract the whole ZIP outside SPT.
+Run INSTALL.cmd, select your current SPT root and confirm OFFLINE.
+Existing config is preserved and the installer backs up the old DLL.
+
+TITAN REFORGE
+- New actual mesh cladding inspired by the creator's Titan Protocol concept.
+  18 animated assemblies, 75 material submeshes, 10,048 triangles.
+- Broad faceted wing cuirass and layered shoulder scales, extending hull
+  coverage and using trimmed armor seams and fastener details.
+- Large sloped nose armor, taller radiator blades, recessed thermal grilles,
+  violet/amber channels and a relocated gimbal-following containment collar.
+- Stronger metallic finish, retained gold seams in adaptive graphics mode,
+  and emissive shader support when provided by the installed game shader.
+- Automatically opens in Overlord, retracts in other modes and contracts
+  in confined flight. F12 > 32 | Titan Protocol > Enabled must be ON.
+- Original base drone, weapon geometry, targeting, damage, Horizon, Phantom
+  Drive, guardian, navigation, all voice clips and sound files unchanged.
+- 0.20.2 GuardianActive F12 hotfix and improved key detection are retained.
+- The art folder includes studio renders of shipped mesh geometry; runtime
+  lighting/flight pose, weapon rig and effects can differ from the render.
+- Static mesh/asset and modeled scenario checks only; installer compilation
+  on SPT and live visual/weapon clearance testing remain pending.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | TITAN VOX — GUARDIAN CONTROL HOTFIX v0.20.2
+Private creator edition / Offline solo SPT 4.1.6
+Powered by ZevRo | Proximus Archives
+
+INSTALL
+Close game, launcher and server. Extract the whole ZIP outside SPT.
+Run INSTALL.cmd and choose your current SPT root. Existing DLL is backed up.
+Existing settings are retained; GuardianActive is deliberately reset OFF.
+
+GUARDIAN CONTROL FIX
+- Deploy Sentinel in an offline raid using Ctrl+Alt+N.
+- Ctrl+Alt+M toggles Guardian; the complete chord is now edge-detected.
+  Either modifier order works, and holding the chord cannot repeat-toggle.
+- F12 > PROXIMUS | SENTINEL > 03 | Guardian > GuardianActive is a direct
+  live switch while deployed. It reflects hotkey changes automatically.
+- The Aegis Ascendant Enabled setting controls presentation only.
+- Look for GUARDIAN ONLINE / GUARDIAN OFFLINE and the HUD guard status.
+- Recall, raid exit and redeployment reset Guardian OFF. No automatic arming.
+- Still requires the original local solo health hook, range and line-of-sight.
+  Shield energy, damage interception, weapon logic, models, and all new
+  voice clips are unchanged.
+- If neither control works, provide BepInEx/LogOutput.log after a raid test.
+- Source/static tests only; game compilation and runtime are not verified here.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | TITAN PROTOCOL — VOX UPDATE v0.20.1
+Private creator edition / Offline solo SPT 4.1.6
+Powered by ZevRo | Proximus Archives
+
+INSTALL
+Close game, launcher and server. Extract the whole ZIP outside SPT.
+Run INSTALL.cmd, choose your installed SPT root, confirm OFFLINE.
+Installer compiles first and backs up the old Sentinel DLL.
+
+COMPLETE CREATOR VOICE REPLACEMENT
+- All 58 distinct Machina spoken cues replaced from the ten supplied
+  Voice 21–30 MP3 batches, including all three private rare travel clips.
+- All 31 legacy fallback recordings and six Archon recordings are
+  synchronized to the same new creator voice. No mixed old voice.
+- Original dialogue order preserved based on script and speech pauses.
+  Every cue is canonical 48 kHz mono signed 16-bit PCM WAV.
+  Gain normalization and tiny edge fades only; no pitch, tempo, or
+  synthetic voice processing applied. Text content not ASR-verified.
+- Short contact and Horizon cues are within their existing 2.5s limits;
+  mature clips are <=8s; core clips are <=10s. Existing combat voice
+  gates and timing rules unchanged, with actual new clip lengths.
+- Optional bonus lines remain unscripted; no guessed subtitles.
+- F12 > 19 | Machina Ascendant > UseExternalVoiceOverrides is OFF by
+  default so any older WAV override left on your disk cannot mask the
+  new embedded voice. External overrides are not deleted or modified.
+  Turn on only when intentionally using a local override and redeploy.
+- IMPORT-VOICES.cmd now recognizes all 58 slots through the updated
+  VOICE-REQUESTS.csv, but importing is not necessary for this update.
+- Existing F12 > 23 | Machina Voice Command > MatureDialogue and
+  RareTravelDialogue govern optional commentary exactly as before.
+  MatureDialogue remains false by default; enable as desired.
+- Every non-dialogue sound (Titan, Phantom, Horizon, Aegis, guns,
+  missile effects), existing models, flight, damage, AI and weapons
+  logic remains unchanged. No new voice trigger or gameplay changes.
+- CREATOR-VOICE-REPLACEMENT-MANIFEST.csv documents per-clip source,
+  split timestamps, duration, peak, RMS and hashes.
+- Static regression checks only; local installer compiles against the
+  supported assembly versions. In-raid listening/compilation pending.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | TITAN PROTOCOL v0.20.0
+Private creator edition / Offline solo SPT 4.1.6
+Powered by ZevRo | Proximus Archives
+
+INSTALL
+Close game, launcher and server. Extract the entire ZIP outside SPT.
+Run INSTALL.cmd, select your existing SPT root and confirm OFFLINE.
+The installer builds against audited local assemblies and backs up the
+previous installed Sentinel. Keep v0.19.0 Phantom Drive for rollback.
+
+TITAN PROTOCOL
+- Select Overlord through the usual combat mode control (Ctrl+Alt+Insert or
+  Ctrl+Alt+PageUp) or F12 mode selector. Titan automatically deploys over
+  1.25 seconds, and retracts over .95 seconds when leaving Overlord.
+  Existing weapons operate normally while the armor is moving.
+- Real original 3D mesh assemblies: six layered wing-root lamellae,
+  four articulated aft radiator vanes, two chamfered nose chevrons,
+  rear thermal manifold, two wing-root cuirasses, two radiator saddles,
+  segmented gimbal-following Horizon collar.
+  The package contains the 18 assemblies and 79 material submeshes.
+  Decorative gold edge trim, purple channels and orange radiator slots.
+- Only selected static hull renderers get independent dark ceramic material
+  clones during transformation; original materials restored on retraction.
+  No shared weapon, rotor, or ammunition materials are edited.
+- The collar follows the existing Horizon cannon orientation through an
+  independent sibling transform without reparenting or moving the weapon.
+  Open center and sparse segments; no change to aim or bore location.
+- Reactor glow reacts to rotary, Hellstorm and Horizon activity.
+  Phantom Drive receives warmer orange cores, violet envelope and up to
+  18% more cosmetic plume length. No new movement capability.
+- Dedicated two spatial cues (mechanical deployment/retraction); volume
+  ducks under voice and weapons. Existing audio recordings untouched.
+- F12 > 32 | Titan Protocol: Enabled, DeploySeconds, RetractSeconds,
+  ReactorIntensity, PhantomOverdrive, TransformationAudio,
+  TransformationVolume and TitanTelemetry.
+- Compact flight automatically clamps armor to 24% deployment and hides
+  the collar. Reduced VFX hides optional trim/inset meshes. No new lights,
+  colliders or physics queries. Actual armor/health/damage unchanged.
+- Command Deck displays Titan status and percentage during transformation.
+- Offline-independent mesh scan validates all intermediate poses inside
+  existing .55m clearance; compact mesh remains within .30m clearance.
+  No change to established paths, speed, turrets or weapon rotation.
+- Test Overlord entry, leave Overlord, rapid toggles, Guardian, narrow
+  passage, compact transition, Horizon firing, rotary/missile cycle,
+  return to Passive, recall and redeploy. Test F12 on/off and low FPS.
+  Studio preview images in art/ use the shipped base/Titan meshes and
+  simplified existing ordnance, not real in-game screenshots.
+  Compilation and in-raid visual/audio acceptance remain pending.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | PHANTOM DRIVE v0.19.0
+Private creator edition / Offline solo SPT 4.1.6
+Powered by ZevRo | Proximus Archives
+
+INSTALL
+Close game, launcher and server. Extract entire ZIP outside SPT.
+Run INSTALL.cmd, choose your SPT root, confirm OFFLINE.
+Installer compiles against the audited local game assemblies and backs up
+the previous DLL before replacement. Keep Aegis Ascendant v0.18.0 as rollback.
+
+PHANTOM DRIVE
+- Six model-aligned exhaust ports: twin rear jet nozzles and four downward
+  turbine outlets. Original textured ion plumes, white-hot interior,
+  elongated blue/violet envelope, and circular nozzle glow.
+- Visual throttle responds to accepted displacement and smooths throttle
+  response during actual flight. Vectoring tilts the cosmetic jets; the
+  original drone movement, rotations, colliders and weapons do not change.
+- Short cinematic blue vapor trail is sampled along actual movement;
+  maximum 24 reusable puffs, maximum six emitted per update. Old vapor
+  remains in world coordinates instead of following Sentinel.
+- Original seamless two-second electric turbine audio, spatialized with
+  pitch and volume responding to throttle. Independent volume; audio ducks
+  during gunfire, missile/Horizon presentation and dialogue. No voice edits.
+- Full-detail presentation uses at most 42 SpriteRenderers. Adaptive detail
+  mode shows six core jets only and suppresses the trail; compact flight
+  shortens plumes and suppresses the trail. No extra lights, physics queries,
+  new colliders, automatic combat actions or permanent map alterations.
+- Command Deck shows smoothed measured m/s, visual throttle bar, and
+  HOVER / VECTORING / BOOST / BRAKING / STABILIZING / COMPACT states.
+  BOOST is a cosmetic label, not a new movement capability.
+- F12 > 31 | Phantom Drive: Enabled, AtmosphericWake, DriveAudio,
+  DriveTelemetry, ExhaustIntensity, DriveVolume, WakeLifetime.
+  Optional own PCM WAV override: BepInEx/config/Proximus/Sentinel/phantom-drive.wav
+  (mono, 48kHz, 16-bit canonical PCM; original fallback embedded).
+- Recall, raid change and shutdown clear all effects, audio and state.
+  Turning Enabled off hides the module; existing flight remains functional.
+  Pause silences the propulsion loop.
+- Aegis Ascendant, Horizon Annihilation, Adaptive Warframe, Vanguard
+  Formation, Trinity Arsenal, rotary, missile and all original voice logic
+  and assets retained.
+- Test hovering, side movement, long sprint, stop, indoor and compact
+  passage, combat orbit, Overlord, Guardian, recall/redeploy and F12 toggles.
+  Static checks only; compile and in-game acceptance remain pending.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | AEGIS ASCENDANT v0.18.0
+Private creator edition / Offline solo SPT 4.1.6
+Powered by ZevRo | Proximus Archives
+
+INSTALL
+Close game, launcher and server. Extract the complete ZIP outside SPT.
+Run INSTALL.cmd, select your SPT installation and confirm OFFLINE.
+The installer verifies the target assemblies, builds locally, and backs up
+the previous DLL before replacing only Sentinel. Keep v0.17.0 for rollback.
+
+AEGIS ASCENDANT
+- Ctrl+Alt+M activates the existing Guardian while deployed.
+- Drone-mounted energy projector with two rotating bands, reactive reserve
+  color (cyan to orange), and expanding luminous rings after genuine hits.
+- Successful interception produces a short owner-foot shockwave and energy
+  relay, with optional visual toggles. No fullscreen flash, actual new
+  colliders, lighting, or added protection; visual paths are illustrative.
+- Original 0.82-second electromagnetic impact sound, spatialized at Sentinel.
+  One source, no overlapping volley or voice interruptions. Hits occurring
+  within the same sound window still refresh the visual pulse.
+- Command Deck adds shield state, total absorbed amount, last sampled
+  absorbed amount (may include multiple hits in a frame), and reserve.
+  ARMED means requested and in range, not a guarantee of line-of-sight.
+- F12 > 30 | Aegis Ascendant: Enabled, OwnerPulse, RelayArc, ImpactVolume,
+  VisualIntensity. Turning Enabled off hides and silences the module without
+  changing actual Guardian operation. ImpactVolume zero mutes solely Aegis.
+- Reduced VFX mode uses one simplified projector ring and one owner ring.
+  No more than five reusable line renderers; no new physics probes.
+- Existing health interception, energy capacity, recharge, eligible damage,
+  weapon rotation, Horizon charge/aftermath, voice and escort are unchanged.
+- Test deploy, enable Guardian, take eligible offline enemy damage while
+  close to Sentinel, check intercept counter, sound and energy display.
+  Test rapid hits, depleted charge, recharge, range, F12 changes, compact
+  passage, recall and redeploy, then all Overlord weapons.
+- Static and independent scenario checks only. Actual SPT compile and
+  presentation testing require the target installation.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | HORIZON ANNIHILATION v0.17.0
+Private creator edition / Offline solo SPT 4.1.6
+
+INSTALL
+Close game, launcher and server. Extract the full ZIP outside SPT.
+Run INSTALL.cmd, select the existing SPT root and confirm OFFLINE.
+The installer compiles first and backs up the currently installed Sentinel.
+Previous Adaptive Warframe v0.16.0 ZIP remains untouched.
+
+EVENT HORIZON / ANNIHILATION
+- Inward-spiraling electrical filaments follow the existing gimbal and
+  concentrate at its emitter during the unchanged 2.5-second charge.
+- Stronger emission crown, launch flash and longer textured plasma wake;
+  energy compresses before the final collapse.
+- Reworked fireball and smoke textures, white-hot discharge, expanding
+  pressure rings, burning ejecta and rolling dust. Fireball persists up to
+  2.4 seconds; extended dust and smoke fade over approximately 8 seconds.
+  Visual shock front may be larger than the actual damage radius.
+- Original four remastered spatial cues, including a 9.5-second
+  collapse sound with a sharp pressure crack, bass impact and thunder tail.
+- F12 > 22 | Event Horizon > CollapsePowerMultiplier defaults to 2.5
+  (bounds 1–3). Existing CollapseDamage remains the base; default 250 now
+  requests 625 at the center, 312.5 at the edge of the configured radius,
+  before engine resistance. Set multiplier to 1 for previous power.
+- Existing 3–15 m damage radius, falloff, line-of-sight, native damage
+  contract, exclusion of player/allies and one final damage event preserved.
+  Environmental debris, dust and shockwaves are visual only: no permanent
+  map geometry destruction, terrain changes, ragdoll or physics impulses.
+- F12 > 22 | Event Horizon > ExtendedAftermath toggles the extra layers.
+  Existing Volume still applies; ShotVolume zero mutes the weapon.
+  Custom horizon-*.wav overrides in BepInEx/config/Proximus/Sentinel
+  still take precedence over the new embedded sounds.
+- Existing adaptive VFX mode reduces active particles; no new shaders,
+  physics queries, lights, external DLLs or changes to native AI.
+- Adaptive Warframe, Vanguard Formation, weapon rotation, laser timing,
+  all voice recordings and combat gates remain unchanged. Default 45-second
+  cooldown, 2.5-second charge and 4-second anomaly unchanged.
+- Test in an offline raid: charge, flight, nearby impact, collapse,
+  tail visibility, low FPS, cancellation, recall and subsequent rotation.
+  Static validation only; actual compilation and game presentation pending.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | ADAPTIVE WARFRAME v0.16.0
+Private creator edition / Offline solo SPT 4.1.6
+
+INSTALL
+Close SPT game, launcher and server. Extract this ZIP outside SPT.
+Run INSTALL.cmd, select your existing SPT root, confirm OFFLINE.
+The installer compiles first, then backs up and replaces only Sentinel.
+Keep the previous Vanguard Formation v0.15.1 ZIP for rollback.
+
+ADAPTIVE WARFRAME
+- Independent cosmetic armor assemblies: hinged dorsal cooling hatches,
+  segmented rotary receiver fairings, exposed cooling elements, rotating
+  rear containment iris and energy core.
+- Automatically opens on contact, combat, or active weapons; holds readiness
+  between targets for 2.5 seconds, then smoothly closes after the encounter.
+  Passive mode starts closing without the delay.
+- Reactor reacts to the current mode, rotary heat, missile activity and
+  Singularity charge. Guardian interceptions pulse the core and optionally
+  darken the new armor. No drone-health or armor-stat changes.
+- Existing barrels, gimbals, launch cells, muzzle positions, projectile
+  timing, voice gates, weapon rotation, damage, and escort remain unchanged.
+  Armor does not actually retract or reposition the weapons.
+- F12 > 29 | Adaptive Warframe: Enabled, ReactiveReactor, GuardianStressPatina,
+  DeploySeconds, StowSeconds, StowDelay, ReactorIntensity.
+  Disable Enabled to hide the additions without changing combat.
+- Command Deck shows opening, deployed, venting, ordnance, Horizon, stowing.
+- No additional DLLs or actual light sources. No new colliders.
+- Test escort, combat opening, rotary/missile/Horizon sequence, target
+  transitions, passive mode, narrow passages, recall/redeploy and live toggle.
+  Visual adaptation does not delay a weapon shot or override voice logic.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | VANGUARD FORMATION v0.15.1
+Private creator edition / Offline solo SPT 4.1.6
+
+INSTALL
+Close SPT game, launcher and server. Extract this full ZIP outside SPT,
+run INSTALL.cmd, select the existing SPT root and confirm OFFLINE.
+The installer builds before replacing the previous DLL and makes a backup.
+The previous Revenant Cataclysm 0.15.0 ZIP remains untouched.
+
+VANGUARD FORMATION
+- Replaces the continuous owner orbit with steady forward-right escort.
+  Defaults: 2.65m ahead, 1.45m right and 0.20m above normal escort center.
+  The default slot is about 29 degrees to the right of view heading.
+- Uses nearby main-camera horizontal heading, falling back to player yaw
+  when unavailable, distant, or nearly vertical. A small yaw dead zone,
+  capped turn rate and SmoothDamp movement avoid constant corrections.
+- Periodic visual scan: every 7 seconds, a smooth 2.4-second out-and-back
+  local yaw sweep of up to 70 degrees, alternating right and left.
+  This does not reposition the drone or change AI acquisition.
+- Sharp reversals use a short side route when a direct line would cross
+  the player centerline. Full clearance, narrower slots, compact
+  passage, breadcrumbs and detours remain available.
+- Combat orbit, voice commitment, weapon logic, targeting, effects,
+  model, voices, and all non-movement modules remain unchanged.
+- Ctrl+Alt+Comma (default): cycle front-right, right, left, front.
+  Ctrl+Alt+Period: hold or resume. Existing key settings stay intact.
+- F12 > 28 | Vanguard Formation: forward/right/height offsets, turn
+  rate, periodic scans, scan interval and angle. The old OrbitByDefault
+  setting is retained as startup selector (true = front-right;
+  false = previous fixed right slot). Old radius/period are obsolete.
+- Test while stationary, walking, sprinting, turning 180 degrees,
+  entering doorways, holding/resuming and returning from an encounter.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | REVENANT CATACLYSM v0.15.0
+Private creator edition / Offline solo SPT 4.1.6
+
+INSTALL
+Close the game, launcher and server. Extract the full ZIP outside SPT.
+Run INSTALL.cmd, select your existing SPT root and confirm OFFLINE.
+The installer compiles against your local assemblies before replacing
+the existing DLL, backs up the prior build, and keeps your settings.
+No separate SPT install or voice reimport needed.
+
+REVENANT AIRFRAME
+- Entirely rebuilt curved monocoque, blended wings, four shrouded turbines
+  with curved fan blades, dark slate ceramic and graphite material surfaces.
+- Recessed optics, subtle status lights, rivets, cooling louvers and
+  original animated weapon anchors. Six exposed missiles, twin rotary
+  barrels and articulated dorsal accelerator remain.
+- Baked mesh UVs and 256 x 256 material microtexture, no external mod
+  dependency, no new colliders or change to flight clearance.
+- art/Sentinel-preview.png is a Blender render of the actual chassis
+  with illustrative replicas of the existing runtime-mounted ordnance.
+
+SINGULARITY CATACLYSM
+- Electrical charge buildup, violet lightning and white-hot discharge.
+- Orb wake, unstable anomaly, pulse flashes and explosive final collapse.
+- Warm multi-layer fireball, radial pressure front, smoke and fading plasma.
+- Original four spatial audio effects; collapse recording lasts 6.8 seconds
+  and gets a full audio tail independent of the combat cooldown.
+- Visual blast is cinematic only: damage, radius, phase durations,
+  targeting, lock-on, weapon rotation and flight are unchanged.
+- Adaptive low-FPS mode draws fewer blast and smoke layers; one transient
+  light, a bounded reusable pool, no added rigidbodies or physics impulses.
+- F12 > 22 | Event Horizon > Volume controls the sound; start low.
+  Existing custom horizon WAV files will override embedded sound assets.
+  ShotVolume zero still mutes the weapon; no change to recorded voices.
+
+VALIDATION / TEST
+Private offline test build. First test in an open area with adequate
+clearance; check charge, laser lock, launch, anomaly and full collapse,
+then test indoors, reduced-effects mode, mode switching and recall.
+Existing v0.14.0 package is retained for rollback. No new public release.
+
+PREVIOUS RELEASE NOTES
+PROXIMUS SENTINEL | DREAD ASCENDANT v0.14.0
+Private creator edition / Offline solo SPT 4.1.6
+
+DESIGN + HEAVY WEAPON LOCK
+- Armored split prow, crimson threat optics, layered shoulder armor, metallic
+  plating, illuminated propulsion rings and revised rotary receivers.
+- Six exposed individual rack-mounted missiles: each visibly leaves its rack
+  from the original launch exit and returns after the original reload timer.
+- Dorsal Singularity cannon has a faceted jacket and recessed emitter.
+- Red Hellstorm targeting laser: acquire the same target and launch slot for
+  two seconds of validated game time, then use the existing voice gate.
+  The beam remains visible until launch or interruption. No early shot.
+- Violet Event Horizon laser: first two seconds of the existing 2.5 second
+  charge are the lock phase, followed by the final charge and discharge.
+- Path loss, target change, invalid slot, hold or mode change interrupts
+  locking. Heavy rotation grants a bounded extension for a valid missile lock.
+- F12 > 27 | Dread Ascendant > TargetingLaser toggles the visual only.
+- Damage, weapon ranges, movement, audio, voice files and original controls
+  retained. All weapons still default available in Overlord, not Passive.
+- Test both weapons in a clear area before tight indoor testing.
+
+PREVIOUS RELEASE NOTES (retained for reference)
+PROXIMUS SENTINEL | MACHINA TRINITY v0.13.0
+Private creator edition / Offline solo SPT 4.1.6
+
+INSTALL: close game, server and launcher. Extract outside SPT, run INSTALL.cmd,
+confirm the SPT root and OFFLINE. Installer compiles first and preserves the
+previous DLL. Existing settings and all 58 creator recordings retained.
+
+TRINITY ARSENAL
+- Deploy normally and select Overlord. All three weapons are available
+  automatically by default in Overlord; deployment remains Passive.
+- Opening rotary burst, then Hellstorm or Singularity (prefer Hellstorm
+  first), then another rotary burst, then the other heavy weapon when ready.
+  Successful launches alternate preference. Heavy weapon on cooldown, disabled,
+  blocked or otherwise unavailable yields to the other or rotary fire.
+- A short opening window drains in-flight rotary rounds and allows a heavy
+  weapon launch. If no opening, rotary resumes. The existing missile voice
+  commitment retains its own timeout. Existing health damage, ranges,
+  clearance, protected allies, voice gates and flight logic unchanged.
+- F12 > 25 | Trinity Arsenal > AutomaticRotation defaults true (including on
+  earlier configs); OpeningWindow defaults 1.8s. Disable rotation to restore
+  previous independent weapon scheduling. F12 11 and 22 Enabled individually
+  control Hellstorm and Event Horizon. Manual Ctrl+Alt+End remains available.
+- SupportOnly, Passive and Suppressor retain their previous restrictions.
+
+FIELD UTILITY
+- Ctrl+Alt+X toggles native assigned extraction navigation, on by default
+  while deployed; Ctrl+Alt+K cycles the available exits. Displays native
+  status, range and direction. No changes to extraction requirements or status.
+  Hidden/unassigned points not displayed. Scav selection uses native
+  assignment matching; secret extracts are not included.
+- Ctrl+Alt+L: aim directly at a nearby locked door, keycard door or loot
+  container within 4.5m of the player. Calls native Unlock, waits for Shut
+  then calls native Open if still aimed and in range; observes resulting
+  status. Keep aimed briefly. Keycard doors may open during native unlock.
+  No scripted switches, vehicles, quest logic, extraction controls, or
+  global unlock operations. Unsupported or non-operable objects stay intact.
+- Optional AutomaticAimedAccess (off by default) requests the same operation
+  while aimed at locked objects, at most once per second.
+- F12 > 26 | Field Utility. Hotkeys in section 01 | Controls. Existing
+  modifier setting applies; choose different keys if other mods conflict.
+- Independent of Vision, no new DLL or AI slots. Native compatibility varies
+  by object; in-raid test required. Module failure isolates field utilities.
+
+ROLLBACK: previous Command Deck v0.12.0 archive or installer DLL backup.
+Static validation only; compile/run on your offline PC before relying on it.
+
+----- PREVIOUS RELEASE NOTES -----
+
+PROXIMUS SENTINEL | MACHINA COMMAND DECK v0.12.0
+Private creator edition / Offline solo SPT 4.1.6
+
+INSTALL: Close game, server and launcher. Extract outside SPT. Run
+INSTALL.cmd, enter the SPT root and confirm OFFLINE. Installer builds before
+replacement and backs up the prior DLL. All 58 existing recordings preserved.
+
+NEW: F12 > 24 | Machina Command Deck (ConfigurationManager if installed).
+- PremiumHUD: compact color-coded status, energy, counters, distance,
+  voice playback progress, Hellstorm bank and Horizon phase status.
+- DetailedTelemetry: legacy diagnostic counts and controls. Off hides detail.
+- ShowStandby, HUDScale (0.7-1.4), HUDHorizontal and HUDVertical (0-100):
+  resize, reposition, and hide recalled-drone status. Fit is screen-bounded.
+- ReactiveChassis: existing chassis material responds to radio, position hold
+  and Singularity charge; no new geometry, lights or particle emitters.
+- StreamSafe: immediately stops only optional mature/rare voice clips and
+  clears queued optional dialogue. Standard tactical and medical audio stays.
+- CombatCommentary and TravelCommentary: separate regular optional pools;
+  rare travel remains controlled by RareTravelDialogue in section 23.
+- ShuffleCommentary: independent nine-clip shuffled pools; no repeat on
+  adjacent successful bag boundaries. Retains bag position across recall.
+- Optional privacy hotkey: F12 > 01 | Controls > VoicePrivacy. Default None.
+  Existing modifier setting applies. Choose a key not used by another mod.
+
+No changes to combat, flight, damage, weapons, or original voice recordings.
+The old HUD is restored by disabling PremiumHUD; previous ZIP remains usable.
+Static validation only; local compile and raid test required. Private audio
+is not intended for public redistribution.
+
+----- PREVIOUS RELEASE NOTES -----
+
+PROXIMUS SENTINEL | MACHINA PERSONALITY v0.11.3
+Private creator edition / Offline solo SPT 4.1.6
+
+INSTALL: Close game, server and launcher. Extract this archive outside SPT,
+run INSTALL.cmd, enter your SPT root and confirm OFFLINE.
+The installer compiles before replacing the DLL and backs up the previous DLL.
+
+VOICE PACK
+- All 24 new command and personality clips from the five original creator
+  recordings are now embedded. No import required; 31 previous cues retained.
+- Enemy approaches and Resuming fire use the new short recordings.
+- Four Singularity announcements are embedded; unchanged non-blocking timing.
+- Nine combat and nine travel comments remain separate, opt-in.
+- Three additional private travel-only clips from the sixth recording are
+  separately selected at random, never sequentially queued. No guessed captions.
+- First rare check 120–180 seconds after deployment, subsequent checks 90–150
+  seconds apart, 20% chance per eligible check. After a queued bonus clip,
+  another cannot be queued for at least 300 seconds (random 300–420),
+  including recall/redeploy within the same game session.
+  Requires recent travel, 20 seconds free of tracked combat, no clearing,
+  return, hold, active combat commitment or Singularity. Combat or a disabled
+  voice setting interrupts bonus playback. Other voice priorities retained.
+- F12 > 23 | Machina Voice Command: MatureDialogue (default off; enable to
+  hear optional commentary), RareTravelDialogue (default on, requires Mature),
+  HorizonAnnouncements (default on), MatureInterval (60 seconds).
+- Existing custom named WAVs take priority over these embedded recordings.
+  If a previous custom clip is heard, back it up and remove it from the config
+  voice folder, then recall/redeploy. No file deletion is performed by installer.
+- VOICE-REQUESTS.csv maps filenames. MACHINA-COMMAND-RECORDINGS.csv lists
+  the extracted boundaries and durations. IMPORT-VOICES.cmd is optional.
+- Prior combat targeting, flight, weapon timing, model, balance, configuration
+  and other modules are unchanged. Private recordings not publicly distributed.
+
+Rollback: v0.11.2 ZIP or installer-reported previous DLL backup.
+Static source/package checks; local compile and in-raid audio test required.
+
+--- Previous release notes retained below ---
+
+PROXIMUS SENTINEL | MACHINA VOICE COMMAND v0.11.2
+Private creator edition / Offline solo SPT 4.1.6
+
+INSTALL: Close game, server and launcher. Extract this archive outside SPT,
+run INSTALL.cmd, enter your existing SPT path and confirm OFFLINE.
+The installer compiles before replacing the DLL and backs up the previous DLL.
+
+WHAT CHANGED
+- Opening contact uses a 1.56-second extract of the original premium Machina
+  recording ("The enemy approaches.") until you import the exact new take.
+- The 20s speech memory is separate from the existing 3s sweep/escort behavior.
+  The first fresh contact holds pursuit for the short cue. A genuinely distinct
+  contact within 20 seconds uses "Resuming fire" without blocking pursuit or
+  rotary fire. Reacquisition of a recent target does not normally replay it.
+  The existing optional mode cue yields to fresh contact; urgent alerts retain
+  priority. Missing/invalid/disabled speech never prevents weapon operation.
+- Singularity charge, launch, anomaly, and collapse get optional phase-specific
+  recordings; speech does not alter the established charging and firing timers.
+  Late/obsolete phase cues are dropped instead of playing out of context.
+- 18 optional adult-language lines (9 combat, 9 travel) rotate with a shared
+  configurable cooldown. Disabled by default. No voice spam or new combat gate.
+- Existing cannon model, sound effects, 31 original recorded cues, AI/flight,
+  other modes, damage and settings retained.
+
+VOICE IMPORT
+The extra 23 cues need new recordings from your own established voice profile.
+No invented recordings or synthesized fallback. VOICE-SCRIPTS.txt contains
+five ordered generation batches, and VOICE-REQUESTS.csv maps each cue to the
+expected filename. Generate clips individually or split batches into individual
+named files. Drop them into VOICE-INBOX, run IMPORT-VOICES.cmd, and enter SPT
+root. Canonical WAV (48kHz mono PCM16) imports directly; MP3 and other WAV need
+ffmpeg on PATH for conversion. The importer validates, stages and backs up
+replaced custom clips. You can also copy canonical WAVs yourself to:
+C:\SPT\BepInEx\config\Proximus\Sentinel\
+You do not need to regenerate the existing 31 original lines.
+F12 > 20 | Combat Commitment > ContactMemorySeconds (default 20).
+F12 > 23 | Machina Voice Command > HorizonAnnouncements (default on);
+MatureDialogue (default off), MatureInterval (default 60 seconds).
+Recall/redeploy after importing; fresh cues are cached per deployment.
+Rollback: use retained v0.11.1 or restore the installer-reported DLL backup.
+Static checks only; target runtime compilation and visual/voice testing pending.
+
+--- Previous release notes retained below ---
+
+PROXIMUS SENTINEL | HORIZON ASCENDANT v0.11.1
+ZevRo Development / Private creator edition / Offline solo SPT 4.1.6
+
+QUICK START — SINGULARITY ENGINE / HORIZON ASCENDANT
+1. Close SPT game, launcher and server. Extract this ZIP outside C:\SPT.
+2. Run INSTALL.cmd. Enter C:\SPT (or your actual SPT root), confirm OFFLINE.
+   It checks the original game/server hashes, compiles against your local
+   assemblies, and backs up the previous DLL before replacing it.
+3. Start a solo raid on open ground (Woods or Shoreline recommended).
+   Ctrl+Alt+N deploys. Ctrl+Alt+Insert / PageUp cycles to OVERLORD.
+4. Once a durable hostile contact is present, Ctrl+Alt+End requests
+   Event Horizon. The request expires after 12 seconds if not eligible.
+   The first voice/rotary opening must finish; a committed missile may
+   finish first. Requires a clear path and sufficient owner separation.
+5. Observe CHARGING, IN FLIGHT, EVENT HORIZON, COLLAPSE and COOLDOWN on HUD.
+   If the opening cannons kill the contact, reserve another live target.
+6. F12 > 22 | Event Horizon: Enabled=true, Automatic=false, Cooldown=45,
+   Radius=15, MaximumRange=120, PulseDamage=55, CollapseDamage=250,
+   Volume=0.65. Existing modifier setting applies to the new control.
+   Turn Enabled off to keep the original Overlord arsenal. Automatic
+   optionally requests it on eligible contact after the rotary opening.
+
+A 2.5-second charge, visible moving dark orb, four-second violet anomaly
+with three periodic damage requests and a final collapse visual. All
+damage uses the existing hostile-only clear-line explosion-type contract;
+native resistance and distance falloff apply. The owner and allies are
+excluded. This is a fictional simulated area effect, not actual black-hole
+physics, gravity, time dilation or a native projectile. Existing acquisition
+range, pursuit tether and geometry checks may restrict the 120 m maximum.
+One active anomaly per drone; no simultaneous new rotary/missile fire
+during its sequence. Current rocket/voice commitments finish first.
+HORIZON ASCENDANT: visible independently aimed dorsal cannon with titanium
+housing, gold recessed emitter, violet plasma chamber, rotating rings and
+charge illumination. Layered soft-textured plasma wake, muzzle discharge,
+two pressure waves, white-hot collapse, drifting afterglow and shadowless
+transient light. Adaptive FX reduces particles and disables dynamic light.
+Four redesigned original spatial sound cues (separate launch/impact sources);
+no spoken dialogue revised. Existing damage, phase timing, mode, cooldown,
+owner and ally protection and target/LOS rules are unchanged. The bore moved
+with the visual cannon and existing clearance checks use its new position.
+The original Machina voices, combat orbit and existing weapon balance
+remain. Adaptive effects reduce secondary motes under low FPS.
+
+The weapon cancels on recall, mode change, hold, invalid local raid or
+blocked projectile path. Charges cancel if contact/path is lost. The
+45-second cooldown begins at launch; aborted charges have a short retry
+delay. Diagnostics: SENTINEL HORIZON POOL READY, LAUNCH, PULSE, ISOLATED.
+Check HUD and BepInEx logs if a request does not fire. This is a new
+private test build, not a live-raid-validated release.
+Rollback: close SPT and reinstall the retained v0.11.0 package or restore
+the backed-up Sentinel DLL printed by the installer. Do not change the
+existing profile or remove other mods. Preserve custom configuration.
+
+--- Previous release notes retained below ---
+
+PROXIMUS SENTINEL | MACHINA INTEGRITY v0.10.8
+ZevRo Development / Offline solo SPT 4.1.6
+
+A flying companion that leaves your side to investigate incoming fire, seeks
+an unobstructed firing position, engages enemies with twin six-barrel rotary
+cannons, and returns to formation. The original passive escort, manual recall
+and independent Guardian controls remain. Nothing changes native bot spawns,
+AI budgets, bot profiles, Wardens or Dreadnought.
+
+MACHINA INTEGRITY 0.10.8 — PRIVATE MAINTENANCE AUDIT
+Keeps Cyclone's orbit settings, Resolve's encounter sequence, all damage
+settings and the complete original Machina voice and model assets.
+Fixes incomplete startup state after errors; keeps callbacks inactive after
+a fatal fault; always attempts hook removal when destroyed. Disabling the
+plugin releases raid-owned resources. Stops residual movement on explicit
+mode changes and hold/resume. Missing drone model is recalled safely instead
+of leaving a broken HUD. Recall hides the old model before deferred Unity
+destruction. HUD draws only for repaint events; unavailable deployment
+audio skips playback instead of trying to play a null clip.
+No new dependency, binding, damage, rate or target-selection change.
+This is a static maintenance review, not a live SPT test.
+Install with INSTALL.cmd after closing game, launcher and server.
+The installer compiles before replacing the DLL and backs up the old DLL.
+Keep player-confirmed v0.10.6 Resolve and v0.10.7 Cyclone separately.
+Test deployment, hold/resume, mode change, recall/redeploy, raid exit and
+a second raid. If orbit is undesirable, turn off CombatOrbit in F12.
+Collect DIAGNOSTICS.cmd output for unexpected behavior.
+
+MACHINA CYCLONE 0.10.7 — COMBAT ORBIT (PRIVATE)
+Builds on the player-confirmed Machina Resolve v0.10.6.
+After the existing opening announcement and approach, a clear firing
+perch becomes a moving horizontal orbit centered on the current contact.
+It re-plans short arcs from the drone's true position, maintaining its
+existing engagement distance, player tether, collision radius and sight
+checks. Direction is persistent; shorter arcs and a debounced reversal
+help in enclosed areas. If no safe arc is available, use the old stationary
+perch and retry briefly later. Active movement stops on hold, range hold,
+recall, target handoff or area clearance. Passive orbit remains unchanged.
+No change to the target selector, encounter voice state, damage, rotary
+wind-up, missile reservations, sound, models or voice recordings.
+F12 > 21 | Machina Cyclone:
+  CombatOrbit = true (false restores stationary perches)
+  CombatOrbitSpeed = 3.5 m/s (1.5–6; compact flight capped at 3 m/s)
+Radius uses the existing EngagementDistance and original standoff rules.
+HUD: COMBAT ORBIT / CW or CCW, FIRING PERCH when blocked.
+Test in Woods or Customs, then a narrow corridor; observe smooth orbit,
+target handoff, return to formation, and unchanged firing/voice sequence.
+Native compilation and in-raid behavior remain to be tested locally.
+Rollback: keep the confirmed v0.10.6 private package. INSTALL.cmd
+compiles before replacing the existing DLL and retains its backup.
+
+MACHINA RESOLVE 0.10.6 — STABLE COMMITMENT (PRIVATE)
+A single retained contact now owns the encounter until eliminated, invalid,
+outside the range grace, or persistently obscured. A brief range excursion
+(up to 2.4 seconds within 10% / max 8m beyond nominal range) preserves the
+lock, but never extends the actual weapon range. Hold position within the
+tether when a contact is temporarily out of range. No retargeting merely
+because another hostile shoots or becomes closer. Brief muzzle alignment
+loss may retain wind-up, but all actual rounds still require valid range,
+alignment and line of sight. Persistent obstruction releases the lock after
+8 seconds (16 with AdaptiveAcquisition off); opening speech does not consume
+that search time. A released contact is deferred 2.5 seconds to prevent
+immediate re-lock loops. The encounter announcement is reserved from initial
+selection and survives a short target gap during playback. A confirmed
+elimination immediately enables the next acquisition scan. The opening
+rotary burst remains required before the missile cue. Invalid missile
+reservations release rotary fire and observe a short retry cooldown.
+Existing voice clips, AI modes, model, damage, range, and tether unchanged.
+F12 > 20: VoiceBeforeWeapons, VoiceBeforePursuit, ContinuousEncounter ON.
+Test: several AI contacts, one briefly outside configured range, a doorway,
+then a complete area clear. HUD: LOCK HELD / RANGE, LOCK HELD / NO LINE,
+ENCOUNTER CLEARING. Logs: RANGE HOLD, RANGE RECOVERED / SAME LOCK,
+LOCK RELEASED reasons, encounter opened/continuation/clear.
+Rollback: retain 0.10.5 archive; installer automatically backs up DLL.
+
+MACHINA ONSLAUGHT 0.10.5 — ENCOUNTER CONTINUITY (PRIVATE)
+The first hostile opens the existing announce-before-pursuit sequence.
+Once authorized, the encounter stays open across successive target locks.
+No repeated contact speech or approach reset between eligible hostiles;
+the drone uses its existing acquisition, aiming and route checks. After
+a lock disappears, it holds at the last safe position within its tether
+and scans for remaining contacts for 3 seconds by default. A new contact
+in that window continues the encounter without a new announcement. After
+the uninterrupted quiet window, it returns to formation and rearms the
+opening announcement for the next encounter. Manual hold, recall, mode
+changes, existing range and tether still apply. Interceptor retains its
+incoming-fire-only behavior; Suppressor remains nonlethal. Hidden or
+unreachable hostiles are not guaranteed to be detected or eliminated.
+The rotary-first and separate missile-launch announcement logic is unchanged.
+F12 > 20 | Combat Commitment > ContinuousEncounter (default true).
+EncounterClearSeconds (default 3; 1–8 seconds). Disable ContinuousEncounter
+to restore per-target announcements in v0.10.4; other voice gates unchanged.
+All original 31 recordings and combat values retained. Install with
+INSTALL.cmd; rollback via previous private Vanguard ZIP or DLL backup.
+Test a group of visible AI: first cue, follow-up target without new cue,
+quiet clearance, return, and a fresh opening cue in a separate encounter.
+
+MACHINA VANGUARD 0.10.4 — ANNOUNCE, THEN PURSUE (PRIVATE)
+A new hostile is tracked, but its approach/flanking route is not committed
+until the existing mode/contact announcement finishes. Sentinel stays in
+normal patrol, escort, return or manual hold during the line; turrets can
+track the contact without pursuing it. After speech, the pursuit route is
+reevaluated in the same update. An eligible clear and aligned cannon may
+wind up/fire during the approach; the original wind-up, muzzle visibility,
+range, obstruction and damage settings remain. No artificial speech delay.
+A changed or lost target cancels its stale route and contact reservation.
+Missiles retain the v0.10.3 rotary-first and announce-before-launch rules.
+Noncombat speech, all recordings, model, mode and flight settings unchanged.
+F12 > 20 | Combat Commitment > VoiceBeforePursuit (default true).
+Set false to keep the v0.10.3 approach timing; VoiceBeforeWeapons remains
+independent as the existing master gate (false restores legacy behavior).
+Test with a visible distant hostile: listen during escort; verify pursuit
+begins after the line, then watch rotary wind-up and firing. A nearby hostile
+may still shoot while the drone is escorting; this is not invulnerability.
+Rollback: reinstall private Machina Command v0.10.3 or restore DLL backup.
+
+MACHINA COMMAND 0.10.3 — COMBAT COMMITMENT (PRIVATE)
+The drone speaks its selected combat-mode announcement and contact line
+before opening fire at a new target. In v0.10.3 it could continue tracking, aiming and
+moving during announcements; superseded by Vanguard above. Suppressor retains zero health damage.
+Overlord opens with a complete rotary burst; only surviving, eligible
+targets can receive a missile. Once a valid launch opportunity exists,
+the drone finishes its existing rocket line before launch. New rotary
+rounds pause during the launch reservation; accepted rounds still resolve.
+Target, muzzle, separation, ammo and path checks are repeated at launch.
+If the target changes, the pending attack announcement is cancelled; if
+the launch window closes, the reservation releases the rotary gate.
+Impact and elimination announcements remain post-event confirmations.
+Medical warnings, travel, Guardian and idle dialogue retain their original
+logic; missing/muted speech bypasses the voice wait. No new recordings.
+F12 > 20 | Combat Commitment > VoiceBeforeWeapons (default true).
+Off restores the prior firing order and ordinary action voice queue.
+HUD: AWAITING MODE ANNOUNCEMENT, AWAITING CONTACT ANNOUNCEMENT,
+HELLSTORM / AWAITING LAUNCH. Logs: SENTINEL COMMIT voice started/finished.
+Install with INSTALL.cmd; prior DLL backed up. No changes to other mods.
+For rollback reinstall private Machina Ascendant v0.10.2 or restore backup.
+Test first in a solo raid: select Overlord, allow speech to finish, observe
+rotary opening; a surviving target with a clear route may receive a missile.
+Do not expect rockets against targets eliminated by the opening burst.
+
+MACHINA ASCENDANT 0.10.2 — COMPLETE PERSONAL VOICE PACK
+All 31 dialogue events now have their own recordings from ZevRo's four
+supplied MP3 batches. Medical, travel, combat, Guardian and idle triggers
+keep their existing logic. Audio is resampled to 48 kHz mono PCM16, split at
+paragraph pauses, and given 8 ms boundary fades only. No pitch changes,
+vocoder, EQ, artificial delay or reverb.
+F12 > 19 | Machina Ascendant > UseMachinaVoice (default true).
+Turn it off and recall/redeploy to use the previous profile settings
+under 18 | Abyssal Archon. All six previous Archon clips and all legacy
+synthesized audio remain byte-for-byte intact. Custom WAV overrides still
+take priority; move old overrides out of BepInEx/config/Proximus/Sentinel
+if you want to hear the new embedded default.
+MACHINA-VOICE-MANIFEST.csv lists each clip's source and exact cue/subtitle.
+This edition is private; no public distribution of supplied audio.
+Installer builds first and backs up the previous DLL on success.
+
+ABYSSAL ARCHON 0.10.1 — OPTIONAL PREVIOUS PROFILE
+Your confirmed audition recording supplies six individual clips (deployment,
+escort, contact, Overlord, idle and injury). The general injury clip also
+covers critical injury and active bleeding; both idle cues use one take.
+The original recording is resampled to 48 kHz mono PCM only, with short
+boundary fades. No vocoder, pitch changes, EQ, echo or distortion.
+All existing gameplay, health/travel intelligence and audio effects remain.
+F12 > 18 | Abyssal Archon:
+  UseArchonVoice (true) — new profile; false restores the original voice.
+  LegacyVoiceFallback (false) — enable older clips for unrecorded cues.
+Recall/redeploy after either setting change. By default unrecorded cues
+are quiet, but all 31 triggers and old audio remain in the build.
+Existing custom WAVs take precedence over both profiles; move previous
+voice overrides out of BepInEx/config/Proximus/Sentinel to hear Archon.
+Custom override filenames and original subtitles remain as before.
+The previous profile remains available as an optional legacy selection.
+Install using INSTALL.cmd as before; previous DLL backed up automatically.
+
+ABYSSAL CONSCIOUSNESS 0.10.0 — RETAINED FEATURES
+The 15 prior voice clips have been re-synthesized using a deeper 55 Hz
+mechanical carrier and formant-preserved lower speech pitch. A strong
+clear-speech component softens distortion and improves intelligibility.
+16 additional lines cover local in-game health, active bleeding, recovery,
+low hydration/energy, distance traveled, resumed travel, compact passage,
+contact loss, idle watch and Guardian energy changes.
+All intelligence is read-only. No health, AI, combat damage or resource
+stat changes. Health checks run every two game seconds, use the native
+Common/Head/Chest data, and query active bleeding. An injury reminder begins
+at 72% overall or 55% head/chest health; critical at 35% overall or 30%
+head/chest. An actual recovery is acknowledged after measured HP increases
+and overall health returns to 80% or more. Energy/hydration reminders use
+25% of the local maximum. Urgent medical lines can interrupt ambient chatter
+but not other urgent lines. Travel counts movement samples, excludes large
+position jumps, and comments only when not tracking a hostile.
+F12 > 17 | Abyssal Consciousness:
+  Personality (true) — contextual dialogue master switch
+  MedicalReminders (true), TravelDialogue (true), AmbientDialogue (true)
+  Subtitles (true) — independent of main HUD
+  MedicalInterval 45 seconds, TravelDistance 250m, IdleInterval 90 seconds
+F12 > 14 | Cataclysm > ActionVoice remains the action/personality master.
+DeploymentVoice and DeploymentVolume remain in 12 | Dreadwing.
+Built-in and matching custom voice filenames retain the previous format.
+If using an old custom WAV, move it outside the override folder to hear
+the new embedded voice. Captions reflect the built-in cue script.
+Test in your normal offline raid: deploy, move, take ordinary damage,
+heal using normal in-game supplies, and listen. Do not deliberately expose
+yourself to unnecessary damage. Disable MedicalReminders to compare.
+If the health API is unavailable, the medical reader isolates itself and
+other drone behavior continues. Rollback to 0.9.1 or its installer backup.
+
+SOVEREIGN CORE 0.9.1 — RETAINED FEATURES
+Flight responsiveness improved without raising maximum speed or reducing
+collision clearance. Tight orbits hold their selected radius and retry
+wider routes at spaced intervals, rather than constantly flip radius.
+Flight smoothing supports bounded steps up to 0.1 seconds; every move
+still uses the existing clearance and sweep checks.
+Native member lookups are cached; tracer and muzzle renderers prewarm at
+deployment, moving allocation work away from the first combat burst.
+Adaptive VFX retains the tracer core, muzzle flash and rocket impact core;
+reduces secondary halos and smoke when smoothed game FPS falls below 36
+and restores the full tier after recovery above 48. These are thresholds,
+not a promised FPS increase. Voice cooldown starts when a cue plays.
+F12 > 16 | Sovereign Core:
+  AdaptiveEffects true — automatic secondary VFX reduction.
+  FlightResponse 1.2 (1–1.5) — set 1 for prior acceleration response.
+  PerformanceHUD false — optional overall game FPS and effect tier.
+All modes, damage, ammunition, cooldowns, missile speed, audio assets,
+native hostility gates, Guardian, and solo compatibility retained.
+Test: deploy, walk/sprint and turn in place, pass through open doors,
+then compare the HUD and effects in busy raids. Test recall/redeploy and
+all five modes. For comparison, disable AdaptiveEffects or restore the
+0.9.0 standalone ZIP. INSTALL.cmd builds and backs up the previous DLL.
+
+ORBITAL WATCH 0.9.0 — RETAINED FEATURES
+Independent continuous escort patrol is now the default. The orbit phase
+uses world coordinates, never the player's camera yaw; movement follows
+the player's position. In open terrain the drone circles around 3.2m
+from the owner at eye-level height, attempting a pass every 5.5 seconds,
+with repeated outward scanning sweeps every 2.4 seconds.
+When obstructed, it tries 72% and 48% radius routes, then temporarily
+uses the existing corridor/breadcrumb escort. It checks the whole path,
+resumes the orbit from its actual position, and retains combat pursuit,
+return, hold, compact passage and the independent Guardian.
+F12 > 15 | Orbital Watch:
+  OrbitByDefault true (new raids start in patrol)
+  OrbitRadius 3.2m (2–5)
+  OrbitPeriod 5.5s (4–12)
+  OrbitHeightOffset .35m (0–.8, above normal escort center)
+  ScanInterval 2.4s (1.5–6; visual orientation, not targeting interval)
+  MissileTravelSpeed 65 (40–100; in-game visual travel rate)
+Ctrl+Alt+, cycles Orbit -> Right -> Left -> Front -> Orbit.
+Ctrl+Alt+. holds or resumes the selected flight behavior.
+Missiles now move much faster: the unobstructed default animation is
+approximately .14–.54s over the existing launch distance range.
+Swept collision, actual muzzle origin, smoke, impact, voice, blast
+settings and damage rules are retained. Faster segments get additional
+bounded smoke samples. No changes to combat damage, acquisition or AI.
+Test: deploy in open terrain, turn in place, then walk/run; confirm that
+the drone keeps rotating independently and passes into view. Walk through
+a doorway, then back outside. Confirm orbit resumes after returning
+from combat. Select Overlord and observe the faster visible missile.
+Rollback: restore previous DLL or install Cataclysm 0.8.0.
+
+CATACLYSM 0.8.0 — RETAINED FEATURES
+Abyss Command is now the embedded deployment voice: "Target Rich Environment
+Detected." Fourteen matching action cues announce mode changes, contact,
+missile launch, positive impact receipt, confirmed elimination, rearming,
+return, Guardian, hold and resume. One shared spatial voice source, no
+overlapping speech; repeated notices are rate-limited. F12 > 14 | Cataclysm
+> ActionVoice (default on). DeploymentVoice and DeploymentVolume remain
+in 12 | Dreadwing. An existing deployment-voice.wav override wins: back
+it up outside the custom audio folder to hear the new embedded default.
+Optional custom voice-<cue>.wav files use the same canonical mono 48 kHz
+PCM16, 44-byte-header WAV format (maximum 10 seconds).
+Cue names: passive, interceptor, assault, overlord, suppressor, contact,
+rocket, impact, elimination, return, guardian, hold, follow, reload.
+
+All firing modes use two-layer soft, tapered traveling tracers from actual
+animated cannon bores: mint Interceptor, amber Assault, crimson Overlord,
+cyan Suppressor. Passive and Guardian do not fire. No change to rotary
+damage, cadence, suppression health rules, or flight logic from Breach.
+Rocket visuals: rigid-size modeled missile, aligned motor plume, continuous
+segment-sampled exhaust, layered fire and smoke, expanding pressure flash,
+embers and local light. A bounded 96-sprite pool replaces the old 48.
+F12 > 14 | Cataclysm:
+  BlastPower 600 (100–1200 game HP requested at center, half at edge)
+  BlastRadius 9m (3–14m)
+  AllAIInBlast false (true also affects living AI allies; owner excluded)
+  ActionVoice true
+Old 11 | Hellstorm blast values are obsolete; the current settings above
+take precedence. Clear blast line is required, owner separation 5.5m,
+up to 32 eligible targets per detonation. Health resistance and cover can
+reduce effectiveness. The player is excluded; rockets stay Overlord-only.
+The six-cell reload, cooldown, audio and indoor path checks remain.
+Test from cover in an offline raid: observe missile launch, plume, flash,
+multiple damage receipts and K counter. Test each mode's tracer color and
+voice; Suppressor remains nonlethal. Switch modes to cancel a missile.
+To roll back, reinstall 0.7.0 Breach or restore the automatic DLL backup.
+
+REQUIREMENTS & INSTALLATION
+Windows, exact audited SPT 4.1.6 / EFT 1.3.5.0.48914, bundled BepInEx and
+Harmony, PowerShell and .NET SDK 10 (or compatible netstandard2.1 SDK).
+SDK: https://dotnet.microsoft.com/download/dotnet/10.0
+No additional PROXIMUS modules, Blender, or downloaded DLLs required.
+Solo offline only. Not Fika or live EFT.
+1. Close game, launcher and server; back up profiles and plugins.
+2. Extract this ZIP outside SPT. Run INSTALL.cmd.
+3. Enter SPT root (default C:\SPT) and confirm OFFLINE.
+4. Wait for SENTINEL 0.9.0 ORBITAL WATCH installed. The installer compiles
+   from source using your local game assemblies; verifies exact game/server
+   hashes; replaces only Proximus.Sentinel.dll and backs up the previous DLL
+   under C:\SPT\Proximus. A failed compilation changes nothing.
+   Existing configuration is retained; old PulseDamage/PulseInterval are ignored.
+
+CONTROLS
+Ctrl+Alt+N       Deploy / recall (always resets mode to Passive)
+Ctrl+Alt+M       Independent Guardian toggle
+Ctrl+Alt+,       Orbit / right / left / front formation
+Ctrl+Alt+.       Hold position / resume follow (hold prevents pursuit)
+Ctrl+Alt+Insert  Cycle combat (preferred alternative)
+Ctrl+Alt+PgUp    Same combat cycle
+F12 > 05 | Combat > ModeSelector: select a mode directly while deployed
+(F12 requires ConfigurationManager; otherwise edit cfg with game closed.)
+RequireCtrlAlt=false allows individual keys; choose conflict-free bindings.
+Passive > Interceptor > Assault > Overlord > Suppressor > Passive.
+
+MODES
+Passive: follows, no fire.
+Interceptor: prioritizes an AI shooting toward you, even if the observed
+native shot misses; damage packets provide a backup detector. A report is
+accepted only if the source resolves to a living, confirmed hostile AI.
+Assault: targets attackers first, otherwise visible confirmed hostile AI.
+Overlord: same hunting behavior and 18-round bursts. BALANCE: default
+per-round request reduced from 17.5 to 14 (-20%), maximum from 35 to 26.
+Assault and Interceptor retain their previous damage and 12-round bursts.
+Suppressor: hunts nearby hostiles and holds a clear firing perch. Alternates
+18 cyan visual tracers and makes ZERO health-damage requests.
+Requests a short native steering look toward the drone plus a 0.85-second
+native shooting delay (EndShoot then BlockFor) and optional aiming panic.
+The old under-fire call naming your PMC as the shooter is removed.
+The steering request expires after 0.65 seconds; restores the prior steering
+only if the native AI has not already replaced the request. No fake enemy.
+Pressure is attempted only at burst starts, no more than once per 2.5s,
+with at least 1.4s rest between bursts. Enemies remain mobile and able
+to fight between windows. AI overhaul behavior may differ. HUD counters:
+SUP visual rounds, DIV native look requests, TURN observed look changes,
+WIN native delay calls. DIV does not prove the bot turned or attacked Sentinel.
+Tracers are thin, textured, moving near-miss streaks with no lingering bars.
+SupportOnly=true restricts mode cycling and selection to Passive and
+Suppressor. Default false keeps full combat options. Guardian remains
+manual. No other PROXIMUS modules required.
+The two cannons slew, spin, alternate individual rounds, emit short moving
+tracers, muzzle flashes and layered spatial audio. No instant-kill pulse.
+Damage requests are timed individually via native health controller; targets
+must still be alive, hostile and in range, with clear line at impact.
+This is not full native projectile/armor/ricochet simulation. Resistance and
+other health mods can affect outcomes. Quest kill credit is not guaranteed.
+
+FLIGHT & CONFIGURATION
+Hunting: commits to a target, approaches a stand-off point and holds a
+clear firing perch using distance hysteresis. Routes persist for up to
+1.35s; turns, banking and close-approach speed are smoothed. It returns
+to escort when the contact is gone or mode is cancelled. It will not deliberately fly through walls.
+Default combat detection 80m, pursuit tether 45m, engagement distance 8m,
+pursuit speed 22m/s. Out-of-range auto recall protects the drone lifecycle.
+Guardian protects within 7m and requires clear path; it is not a global shield
+when the drone is away. Existing capacity and attenuation are preserved.
+
+05 | Combat:
+Range                   10–150m (80 default)
+PursuitRange            10–60m (45 default)
+EngagementDistance      4–15m (8 default)
+PursuitSpeed            4–40m/s (22 default)
+ShotDamage              2–35 (14 default)
+CombinedRPM             120–1200 (960 default, frame-rate limited)
+BurstRest               0.15–3s (0.40 default)
+ShotVolume              0–1 (0.45 default)
+SpoolVolume             0–1 (0.30 relative to ShotVolume default)
+For heavier in-game enemies, try Overlord and higher ShotDamage once ordinary
+hostile engagements are confirmed. Old PulseDamage and PulseInterval are no
+longer used. Higher damage is not guaranteed to defeat special resistances.
+
+FIRST RAID
+Deploy in open terrain, then press Ctrl+Alt+Insert once for Interceptor.
+Allow an ordinary hostile AI to fire toward you. Watch LISTENING FOR FIRE,
+ATTACKER LOCKED, HUNTING/FLANKING, ROTARY BURST, and RETURNING. Check whether
+both gun clusters spin/fire, whether the drone returns, and how the HUD
+ROUNDS, HITS and KILLS counters change. If SHOT SENSOR is unavailable, a
+successful incoming hit is needed for fallback. Test Suppressor next: look for cyan tracers and a rising WINDOW count;
+check FIRING PERCH instead of constant flanking. Test Assault and Overlord
+next, then the Wardens. Use Ctrl+Alt+N to recall at any time.
+No need to sacrifice yourself to the Forbidden Division for every test.
+
+DIAGNOSTICS AND ROLLBACK
+Run DIAGNOSTICS.cmd after a raid to collect Sentinel log lines.
+If SHOT OBSERVER reports zero paths, the damage fallback remains available.
+If flight or combat has issues, reinstall 0.4.0 RAVEN PROTOCOL or 0.3.1 ROTARY THUNDER or restore
+the installer backup with game closed. DISABLE.cmd moves only Sentinel DLL
+out of the plugin directory. No persistent custom inventory items are added.
+
+AUDIO UPDATE
+Four original 48 kHz heavy reports alternate per shot, with bass, crack and
+mechanical tail. A one-shot mechanical wind-up follows the start of barrel spin. Audio
+assets are embedded in the DLL. Existing keybinds and audio retained.
+Try ShotVolume 0.65 if you want louder reports; set SpoolVolume to zero
+for no barrel motor, or ShotVolume to zero to mute both.
+
+RAVEN FIELD TEST
+The new layered armor, segmented rotor guards, narrow optical visor and
+rotary receiver armor retain the original flight, muzzle and rotor pivots.
+Deploy in Passive, cycle four times (or choose Suppressor in F12). Confirm
+cyan near-miss tracers and the SUP / DIV / TURN / WIN counters, then confirm
+that no Sentinel kills or health damage occur. If DIV or WIN stays zero,
+collect DIAGNOSTICS.cmd output; the feature fails to visual-only, not damage.
+Native AI reaction is not guaranteed; avoid testing against Wardens first.
+Switch back to Overlord to compare its lower damage. For support-only play
+enable SupportOnly and leave Guardian off if desired.
+
+HELLFIRE AUDIO, VFX & ESCORT UPDATE
+Original 48 kHz rotary reports and compressed mechanical roar remain.
+The former gear-tooth loop is replaced with an irregular one-shot mechanical
+engagement sample, without a pitch sweep or continuous motor buzz. Motor accelerates
+after a valid aligned firing opportunity, not merely when a target exists.
+Default wind-up is 1.45 seconds; visible HUD percentage and changing
+one-shot start follows the physical barrel speed. A new target resets spin.
+Already-spinning guns do not repeat full wind-up between uninterrupted bursts.
+Thin feathered moving tracers, warm textured flame plume, white-hot soft
+core and rapid bloom fade replace hard wedges and bright cyan bars.
+Suppressor pale blue-white; lethal modes warm amber. No lingering tails.
+If the soft shader is unavailable effects fail closed, not to opaque geometry.
+F12 > 07 | Hellfire (new section, old Thunderstrike settings not used):
+  ReportGain 2.5 (0.5-3; final gain capped at unity)
+  SpinUpSeconds 1.45 (0.6-2.5)
+  MuzzleFlashScale 1.0 (0.3-1.6)
+  RumbleVolume 0.85 (0-1, relative to ShotVolume)
+Existing ShotVolume and SpoolVolume remain. Zero ShotVolume mutes all gun audio.
+Start at normal listening volume: the new sounds are much louder.
+Escort now tries formation, close centerline, recent clearance-checked
+player breadcrumbs and committed local detours; a bounded scan avoids
+per-frame route hunting. It retains physical sphere clearance, so some
+narrow passages may still be impassable. No teleporting; manual recall
+and redeploy remain available. HUD shows ESCORT / CLOSE, ROUTING,
+BREADCRUMB or DETOUR states. The same escort routine handles return.
+Combat pursuit, Guardian and lethal damage remain unchanged; Suppressor
+still deals zero health damage. Countermeasure adds a brief steering request.
+Test Passive through Labs corridors, corners and stairs; then Suppressor.
+Rollback: reinstall 0.4.2 THUNDERSTRIKE or restore the automatic DLL backup.
+
+COUNTERMEASURE FIELD TEST
+F12 > 08 | Countermeasure > SteeringDiversion (default true). A short native
+look-to-world-position command is sent toward the drone on eligible Suppressor
+burst starts, no more than once per 2.5 seconds. Not a registered AI combatant;
+bots may disregard the request or turn back immediately. It does not allow
+bots to damage Sentinel or establish native enemy aggro. TURN counts sampled
+look-direction changes, not proof of enemy targeting. Test from cover against
+an ordinary hostile AI. Disable SteeringDiversion to retain firing delay alone.
+
+CUSTOM WIND-UP
+Optional: create C:\SPT\BepInEx\config\Proximus\Sentinel\ and place
+your own windup.wav there (canonical 44-byte-header PCM WAV, mono, 16-bit,
+48000 Hz, no extra metadata, up to 10 seconds; recommended 1.3–1.4 seconds).
+It is loaded on deploy and plays once without pitch shifting. Longer samples
+stop when the barrels reach speed. Invalid files fall back to the embedded
+original. Remove the file to restore the default. SpoolVolume controls volume.
+Rollback: reinstall 0.4.3 HELLFIRE or use the automatic DLL backup.
+
+
+THRESHOLD 0.4.5
+AdaptivePassage (default true): model visibly compacts to 52% size when
+needed. Flight clearance diameter is 0.60m compact, 1.10m normal; opens
+back to normal after 0.8s of clear movement. Open doors only, not closed
+doors, walls or arbitrary teleportation. Compact travel capped at 6m/s;
+tighter breadcrumbs and low approaches help with corners and lintels.
+DRONE-LINE: counts sampled unobstructed near-drone shot-ray windows from
+the currently engaged hostile, after Sentinel fire, away from the player.
+Not proof of enemy target selection or hits. No AI registration is added.
+F12 > 09 | Threshold:
+  AdaptivePassage true
+  CadenceMultiplier 1.85 (1–2.5; 960 x 1.85 = 1776 combined RPM,
+  maximum 2400; actual rate is frame-rate and burst-rest limited)
+  RotaryMix 0.46 (0–1; final cannon and rumble gain, retains existing volume)
+Previous audio, burst sizes/rest, per-round power and Guardian retained.
+Increased cyclic rate can raise sustained combat output.
+Test in Passive entering an open door; observe COMPACT and full-size return.
+Then test Suppressor from cover and look for DRONE-LINE. Test cannon rate
+and volume separately. No need to stand exposed.
+Rollback: reinstall 0.4.4 COUNTERMEASURE or restore its backed-up DLL.
+
+
+RESONANCE 0.4.6 — ROTARY AUDIO ENGINE
+Replaces overlapping per-round reports and separate rumble loop with one
+continuous spatial rotary sound, pressure transients, scattered reflections,
+and a single soft burst release tail. Original synthetic sounds, not an
+actual field recording. The loop activates on accepted firing callbacks
+only. A short release follows a finished or interrupted burst. Does not
+change accepted rounds, damage, firing rate, pathing, suppression or AI.
+The nominal acoustic texture is 30 pulses/sec; playback is not an exact
+sample-by-sample representation of the frame-limited individual rounds.
+F12 > 09 | Threshold > RotaryMix remains the main final gain trim.
+F12 > 10 | Resonance > TailMix (0.65), LoopPitch (1.0; range .75–1.25).
+07 | Hellfire > RumbleVolume now controls burst release ambience.
+ShotVolume zero mutes all weapon audio. SpoolVolume adjusts mechanical
+engagement separately. Existing configuration is retained.
+CUSTOM AUDIO (optional)
+Place canonical mono 16-bit PCM 48 kHz WAV in
+C:\SPT\BepInEx\config\Proximus\Sentinel\
+  rotary-loop.wav — seamless sustained rotary fire, recommended 2–5 seconds
+  rotary-tail.wav — release / echo, recommended .25–.6 seconds
+  windup.wav — mechanical start, recommended 1.3 seconds
+Each file must be canonical WAV with a 44-byte header, no extra metadata,
+and at most 10 seconds. Loaded when deploying; invalid/missing assets
+fall back individually. Use your own or properly licensed recordings.
+Rollback: reinstall 0.4.5 THRESHOLD or restore automatic DLL backup.
+
+INFERNO 0.5.1 — HISTORICAL NOTES (superseded by Cataclysm below)
+Two dorsal three-cell banks and individually recharging cells remain.
+A visible enlarged missile accelerates across the scene (nominal .78–1.85s
+unobstructed flight), a white-hot ignition flash, persistent turbulent
+smoke puffs and a moving motor glow replace the prior line effects.
+On impact: layered orange fireballs, bright flash, scattering embers,
+rolling smoke that lingers up to 4.2 seconds, and a short shadowless
+world light. A fixed 48-sprite effect pool avoids repeated instantiation.
+Three new embedded original synthetic spatial sounds: loud ignition,
+moving exhaust, and a heavy 2.75-second impact with a reflection tail.
+RocketVolume is now independent from ShotVolume (except zero still
+mutes everything). Existing custom WAV overrides remain supported.
+New rotary rounds pause during missile flight and the 0.12s impact delay;
+already queued rounds may finish. Normal rotary fire resumes afterwards.
+Damage requests occur after the explosion starts, at a reduced maximum
+45 by default (15–65), not the previous 115 default. A wounded hostile
+can still die; native health and resistance determine the result.
+The effect remains a custom game effect, not a native rocket simulation.
+Only confirmed hostile AI with clear blast line are eligible. No damage
+request to the player/friendlies. Mode switch or recall cancels the flight,
+pending blast, sound and effects. Existing path/ceiling/owner safety gates (ceiling gate superseded by Breach),
+combat range, flight, suppression, Guardian and other mods remain.
+
+F12 > 11 | Hellstorm:
+  Enabled true (false restores rotary-only behavior)
+  LaunchInterval 5s (4–15)
+  ReloadSeconds 24s (12–90)
+  CinematicBlastDamage 45 (15–65; old BlastDamage is ignored)
+  BlastRadius 3.5m (2–5)
+  RocketVolume .65 (0–1, independent; ShotVolume=0 mutes all)
+Optional replacement canonical WAV: rocket-launch.wav, rocket-flight.wav,
+rocket-impact.wav in BepInEx/config/Proximus/Sentinel. Missing or invalid
+files use embedded assets. Start at normal listening volume.
+FIRST INFERNO TEST: Woods or Shoreline, Overlord, ordinary hostile from
+cover. Look for IN FLIGHT, the visible missile, the impact flash/cloud,
+the audible launch and boom, and FIRE/HIT counters. Check BepInEx log
+for three SENTINEL ROCKET AUDIO READY entries and LAUNCH / IMPACT.
+WAIT PERCH, WAIT ALIGN, OWNER NEAR, OPEN SPACE ONLY and NO CLEAR PATH
+are legacy inhibits; see Breach below for indoor launches.
+Disable Hellstorm or reinstall 0.5.0 HELLSTORM (backup) if necessary.
+
+
+DREADWING 0.6.0 — WARFRAME & DEPLOYMENT VOICE
+New original angular titanium/obsidian armor, red sensor optics, gold
+machined details, six open bores on each of two individually slewing
+rotary cannons, armored lips and collars on the six Overlord rocket cells.
+The drone keeps its previous flight and collision envelope. Each accepted
+rotary round alternates guns and advances that gun's bore index. The actual
+world-space animated muzzle anchor supplies the tracer, muzzle flash and
+timed round origin; no center-body fallback. Rockets launch at the selected
+cell lip; the ignition and launch sound share that position. The visible
+missile starts at cell scale and grows to the existing cinematic size as
+it clears the pod. Inferno explosion and audio effects remain.
+Launch voice: "Target Rich Environment Detected" (original synthetic speech
+with fixed-pitch vocoding, crisp diction and short metallic reflections), once per successful manual
+deployment, including compact deployments, never per mode change.
+F12 > 12 | Dreadwing: DeploymentVoice (true), DeploymentVolume (.65).
+Optional replacement: deployment-voice.wav in
+C:\SPT\BepInEx\config\Proximus\Sentinel (same canonical mono 48 kHz PCM
+16-bit requirements as the weapon audio; max 10 seconds).
+Voice is independently adjustable from gun volume; recall removes audio.
+First test: deploy in open terrain and listen, then use Overlord against
+ordinary AI from cover and observe the alternating gatlings and rocket
+cell exit. In-game shading may differ from the studio render.
+No additional dependencies. Flight, AI, suppression, damage values,
+Guardian and existing controls/settings remain. Restore 0.5.1 INFERNO
+if necessary (automatic DLL backup or archived standalone ZIP).
+
+DARK SIGNAL 0.6.1 — Deployment audio refresh only.
+Same Dreadwing behavior, controls, model and gameplay. Existing external
+deployment-voice.wav overrides the embedded clip: back up or replace that
+file if the previous announcement persists.
+
+IRON COMMAND 0.6.2 — Deployment voice replacement only.
+New monotone 86Hz vocal carrier, different source speaker, concise phrasing,
+restrained reflections. An existing custom deployment-voice.wav takes
+precedence; replace or back it up to hear the new embedded voice.
+
+
+BREACH 0.7.0 — INDOOR COMBAT (historical weapon values superseded below)
+AdaptiveAcquisition (F12 > 13 | Breach, default true): contact checks every
+0.20 seconds rather than 0.30; alternate body-height sight samples; blocked
+locks can yield to another visible confirmed hostile after 2 seconds in
+aggressive modes. Interceptor still requires incoming-fire evidence.
+Short, clearance-checked perch search and a wider viable firing perch band
+reduce unnecessary flight in corridors. If the alternating cannon is blocked,
+the other may fire; actual muzzle visibility, hostile validation and timed
+round checks still apply. No global AI or movement patches.
+
+IndoorRockets (same section, default true): removes the previous 8m open-sky
+requirement. Overlord can launch from compact or settled flight positions
+at 4.5–35m, when a ready muzzle is clear and aligned (alternate ready cells are checked). Rocket checks run
+before rotary fire; both the owner separation of blast radius + 2m and
+actual projectile collision checks remain. A rocket is never required to
+fire in an obstructed corridor or when the owner is too close.
+HUD explains OUT OF RANGE, WAIT ALIGN, OWNER NEAR, MUZZLE BLOCKED,
+NO CLEAR PATH, WAIT PERCH or cooldown. DIAGNOSTICS includes throttled
+HELLSTORM STATUS lines. IndoorRockets=false restores the previous sky gate.
+Existing damage, radius, cooldown, ammo, Guardian, mode controls, model,
+audio and Iron Command voice remain unchanged. No other mods are modified.
+Test in Labs: select Overlord, stay behind cover at a distance from the
+hostile, watch the FIRE / HIT counters and inhibit message. Check narrow
+doorways, crouched enemies and alternate targets. If no launch, collect
+DIAGNOSTICS.cmd output. Restore the previous 0.6.2 ZIP or DLL backup if
+needed. New behavior requires in-game validation.
