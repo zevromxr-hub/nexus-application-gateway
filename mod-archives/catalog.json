@@ -2131,6 +2131,23 @@
     "entries": [
       {
         "module": "Sentinel Genesis",
+        "version": "0.14.0",
+        "date": "2026-12-09",
+        "title": "DREAD ASCENDANT",
+        "kind": "Creator edition / warframe & heavy weapon presentation",
+        "summary": "A redesigned armored warframe with exposed individual missiles, an upgraded gravitic cannon, and visible two-second heavy-weapon targeting phases. The Trinity arsenal, creator recordings and established combat logic remain intact.",
+        "changes": [
+          "WARFRAME • Layered titanium armor, angular brow and crimson threat optics, illuminated duct accents and revised rotary receivers; unchanged flight clearance and animated weapon anchors.",
+          "ORDNANCE • Six visible rail-mounted missiles with individual ammunition depletion and replenishment; redesigned Singularity emitter.",
+          "TARGETING • Red Hellstorm laser with a two-second validated lock before existing launch voice sequence; violet Singularity laser during the first two seconds of its existing 2.5-second charge. Interrupted locks reset; bounded rotation extension.",
+          "CONTINUITY • Existing damage, flight, modes, weapon values and all 58 creator recordings preserved. Optional laser presentation setting.",
+          "VALIDATION • Static mesh, source, lock scenario and ZIP checks completed; local compilation and raid testing pending.",
+          "AVAILABILITY • Creator edition documentation only; public v0.10.0 download unchanged."
+        ],
+        "private": true
+      },
+      {
+        "module": "Sentinel Genesis",
         "version": "0.13.0",
         "date": "2026-12-09",
         "title": "MACHINA TRINITY",
