@@ -352,7 +352,7 @@
         "version": "0.10.8",
         "label": "Creator edition · private",
         "publicVersion": "0.10.0",
-        "summary": "Sentinel’s 31 recorded cues and Machina Resolve encounter commitment remain intact. Integrity retains Cyclone's optional orbital movement and adds lifecycle, model recovery and presentation maintenance. Event Horizon 0.11.0 is the next private test build, retaining all 31 recorded cues while introducing a separate optional singularity weapon.",
+        "summary": "Sentinel’s 31 recorded cues and Machina Resolve encounter commitment remain intact. Integrity retains Cyclone’s optional orbital movement and lifecycle maintenance. The creator tested Event Horizon v0.11.0; Horizon Ascendant v0.11.1 upgrades its visible cannon, plasma wake, collapse and sound while retaining all 31 recorded cues.",
         "art": "art/sentinel-dreadwing.webp",
         "artCaption": "Dreadwing studio model — Integrity maintains the existing warframe and Cyclone flight options.",
         "stats": [
@@ -2129,6 +2129,23 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.11.1",
+        "date": "2026-12-09",
+        "title": "HORIZON ASCENDANT",
+        "kind": "Creator edition / Singularity Engine presentation test",
+        "summary": "A visible dorsal energy cannon, layered violet plasma wake, cinematic collapse and redesigned spatial audio. Existing Event Horizon combat behavior, private recorded voices and public v0.10.0 download remain intact.",
+        "changes": [
+          "PRESENTATION • Independently aimed dorsal energy cannon with recessed emitter, violet accelerator chamber and counter-rotating containment rings.",
+          "FX • Six precomputed soft-texture layers, muzzle discharge, plasma wake, dual collapse waves and a 1.2-second cosmetic afterglow; 36 pooled sprites with adaptive effects.",
+          "AUDIO • Four original 48 kHz mono sound cues and separate spatial launch and impact sources; all private voice cues unchanged.",
+          "CONTINUITY • Existing damage values, phase timing, cooldown, controls and target/clearance checks retained; clearance uses the new visible bore origin.",
+          "VALIDATION • Static asset, source and ZIP checks complete; local compilation and in-raid visual testing pending.",
+          "AVAILABILITY • Private creator edition documentation only; public download unchanged."
+        ],
+        "private": true
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.11.0",
