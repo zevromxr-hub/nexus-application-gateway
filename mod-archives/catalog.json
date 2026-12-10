@@ -352,7 +352,7 @@
         "version": "0.10.8",
         "label": "Creator edition · private",
         "publicVersion": "0.10.0",
-        "summary": "Sentinel’s 31 recorded cues and Machina Resolve encounter commitment remain intact. Integrity retains Cyclone's optional orbital movement and adds lifecycle, model recovery and presentation maintenance.",
+        "summary": "Sentinel’s 31 recorded cues and Machina Resolve encounter commitment remain intact. Integrity retains Cyclone's optional orbital movement and adds lifecycle, model recovery and presentation maintenance. Event Horizon 0.11.0 is the next private test build, retaining all 31 recorded cues while introducing a separate optional singularity weapon.",
         "art": "art/sentinel-dreadwing.webp",
         "artCaption": "Dreadwing studio model — Integrity maintains the existing warframe and Cyclone flight options.",
         "stats": [
@@ -2129,6 +2129,23 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.11.0",
+        "date": "2026-12-09",
+        "title": "EVENT HORIZON",
+        "kind": "Creator edition / Singularity Engine test",
+        "summary": "An optional Overlord-only fictional singularity weapon built on Machina Integrity. Visible charge, dark orb flight, a timed area anomaly and collapse; prior combat orbit and voice pack retained. Public download remains v0.10.0.",
+        "changes": [
+          "ARSENAL • Manual Ctrl+Alt+End request; optional automatic activation in F12 section 22. Existing opening rotary burst and committed weapon sequence take priority.",
+          "PRESENTATION • Chassis emitter, violet spiral anomaly, pooled particles, collapse wave and four original spatial sound cues.",
+          "BALANCE • 2.5-second charge, 4-second anomaly, up to 15 m game radius, 45-second adjustable cooldown. Hostile-only, clear-line simulated damage; owner and allies excluded.",
+          "CONTINUITY • Existing weapons, orbit, Guardian, Suppressor and 31 private recorded cues retained. No global time, gravity or bot spawning changes.",
+          "VALIDATION • Source and package checks complete; first local build and raid testing pending.",
+          "AVAILABILITY • Private creator edition documentation only; public download unchanged."
+        ],
+        "private": true
+      },
       {
         "module": "Sentinel Genesis",
         "version": "0.10.8",
