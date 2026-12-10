@@ -2131,6 +2131,24 @@
     "entries": [
       {
         "module": "Sentinel Genesis",
+        "version": "0.15.1",
+        "date": "2026-12-09",
+        "title": "VANGUARD FORMATION",
+        "kind": "Creator edition / steady escort navigation",
+        "summary": "Replaces continuous owner orbit with a steady, view-relative front-right escort position and periodic alternating visual scans. Combat orbit and Revenant Cataclysm presentation remain intact.",
+        "changes": [
+          "ESCORT • Default slot 2.65 m forward and 1.45 m right, with damped yaw, small dead zones and existing smooth flight.",
+          "SCAN • Alternating in-place visual yaw sweeps every seven seconds, automatically returning to forward facing.",
+          "CLEARANCE • Routes around the owner when repositioning, tries smaller slots in tight spaces and retains established compact passage and breadcrumb fallback.",
+          "CONTINUITY • Combat pursuit, enemy orbit, weapon sequencing, all voice assets, redesigned airframe and Singularity effects unchanged.",
+          "CONTROLS • Configurable offsets, turn rate and scans under F12 Vanguard Formation; existing formation and hold keys preserved.",
+          "VALIDATION • Static source, archive and independent numerical scenario checks passed; target compile and raid test pending.",
+          "AVAILABILITY • Private creator edition documentation only; public download unchanged."
+        ],
+        "private": true
+      },
+      {
+        "module": "Sentinel Genesis",
         "version": "0.15.0",
         "date": "2026-12-09",
         "title": "REVENANT CATACLYSM",
