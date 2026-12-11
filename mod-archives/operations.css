@@ -100,3 +100,20 @@ footer{border-color:var(--line);padding-bottom:95px}
 .sentinel-spotlight-actions .sentinel-manual-link{font-size:12px;text-decoration:none}
 @container (max-width:560px){.sentinel-spotlight-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art" "actions";gap:16px}.sentinel-spotlight .feature-content{max-width:100%}.sentinel-preview-frame{aspect-ratio:980/750;width:min(100%,445px);margin-inline:auto}.sentinel-preview figcaption{max-width:445px;margin-inline:auto}.sentinel-spotlight .sentinel-spotlight-actions{justify-content:flex-start}}
 @media(max-width:600px){.ops-spotlight.sentinel-spotlight{padding:18px}.sentinel-spotlight h2{font-size:clamp(34px,10vw,45px)}.sentinel-spotlight .sentinel-spotlight-actions>*{flex:1 1 145px}.sentinel-spotlight .sentinel-spotlight-actions .primary{flex-basis:100%}}
+
+/* Masterwork studio preview and scoped compatibility notice */
+.sentinel-spotlight .sentinel-preview-frame{aspect-ratio:1100/900}
+.sentinel-spotlight .sentinel-preview-frame img{position:static;width:100%;height:100%;object-fit:contain;max-width:100%;left:auto;top:auto}
+.masterwork-comparisons{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font-size:11px}
+.compatibility-advisory{margin:24px 0 36px;padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--cc-deep);min-width:0;scroll-margin-top:100px}
+.compat-heading h2{font-size:clamp(22px,3vw,29px);margin:5px 0;line-height:1.15}
+.compat-heading p,.compat-grid p{color:var(--muted);margin:8px 0 0;line-height:1.65}
+.compat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.compat-grid>div{border:1px solid var(--line);background:var(--cc-glass);border-radius:5px;padding:16px;min-width:0}
+.compat-grid h3{font-size:15px;margin:0 0 10px;color:var(--text)}
+.compat-tested h3{color:#91cfb2}.compat-untested h3{color:var(--gold)}
+.compat-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.compat-list li{display:grid;gap:2px;line-height:1.45;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.compat-list li strong{font-size:13px;color:var(--text)}
+.compat-list li span{color:var(--muted);font-size:12px}
+@media(max-width:720px){.compatibility-advisory{padding:16px;margin:20px 0 28px}.compat-grid{grid-template-columns:1fr;gap:10px}}
