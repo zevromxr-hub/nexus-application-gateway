@@ -6,10 +6,10 @@
   "releases": [
     {
       "name": "Sentinel Genesis",
-      "version": "0.23.0",
+      "version": "0.26.0",
       "category": "Powers",
-      "description": "The entire Sentinel development line is now available to everyone in one standalone package: Titan Exoskeleton armor transformation, the full Trinity arsenal, Horizon Annihilation, Phantom Drive, Aegis Ascendant, Machina Command Deck, Vanguard Formation and all 58 new recorded robotic voice cues. No creator-only feature or voice pack is withheld from this build.",
-      "status": "Complete public release / Titan Exoskeleton",
+      "description": "The complete Sentinel development line in one standalone public package: Omniscience Protocol, Phantom Ascension, Neural Overdrive, Titan Apex and Standard Armory, the full Trinity arsenal, Aegis Ascendant, Guardian, Machina Command Deck and all 58 robotic voice cues. No private feature or separate voice pack is withheld.",
+      "status": "Complete public release / Omniscience Ascension",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply.",
@@ -25,10 +25,13 @@
         "New embedded Machina recordings are included; F12 > 19 | Machina Ascendant > UseMachinaVoice ON. UseExternalVoiceOverrides defaults OFF. Turn it on only for intentionally imported local recordings.",
         "F12 > 23 | Machina Voice Command: MatureDialogue and RareTravelDialogue are optional; MatureDialogue defaults OFF. StreamSafe stops optional mature/rare cues. No external voice pack required.",
         "Ctrl+Alt+X toggles assigned extraction navigation; Ctrl+Alt+K cycles exits. Ctrl+Alt+L requests nearby aimed native locked-door/container access within 4.5 m. F12 > 26 | Field Utility.",
+        "Omniscience: F12 > 34 | Omniscience Protocol > Enabled. In Passive, confirmed hostile near-owner fire can trigger a read-only warning. Watch OMNISCIENCE, bearing/range and classification on the Command Deck. No fire authorization.",
+        "Phantom Ascension: F12 > 35 | Phantom Ascension. Watch DETOUR and EVADE counters; evasion requires a specific unobstructed trajectory and multiple safety gates. Zero events do not prove a fault.",
+        "Neural Overdrive: F12 > 33 | Neural Overdrive. PriorityScan and BatchArsenalMeshes default ON; redeploy for batching changes. Enable PerformanceHUD in 16 | Sovereign Core to see scan probes, CPU time and renderer reductions.",
         "Read sentinel-full-field-manual.txt or the included START-HERE.txt for all current and historical mechanics, detailed settings and troubleshooting. Historical private labels are superseded by the complete public release."
       ],
       "troubleshooting": [
-        "Titan unavailable: deploy in raid, choose Overlord, ensure F12 > 32 | Titan Protocol > Enabled ON; confirm installed version v0.23.0. Compact and low-detail conditions intentionally limit some visual elements.",
+        "Titan unavailable: deploy in raid, choose Overlord, ensure F12 > 32 | Titan Protocol > Enabled ON; confirm installed version v0.26.0. Compact and low-detail conditions intentionally limit some visual elements.",
         "Guardian does not toggle: deploy first. Use Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive. Check hotkey conflict, range and clear path. The Aegis presentation toggle does not arm Guardian.",
         "No new voice: check UseMachinaVoice, master ActionVoice and volume. Disable UseExternalVoiceOverrides unless you want your own local WAVs. Optional mature speech requires opt-in.",
         "Installer/raid issue: run DIAGNOSTICS.cmd and check BepInEx/LogOutput.log. Verify exact supported version, and restore backed-up DLL if needed. Latest build has static/model validation only."
@@ -41,12 +44,19 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Close SPT and restore the automatic prior DLL backup. The archived v0.10.0 public build remains available for rollback.",
-      "note": "Complete cumulative public source installer and all shipped assets, including the former creator-only voice pack. Static and modeled checks passed; v0.23.0 has not yet been compiled or verified in a live raid. Offline solo only.",
-      "filename": "PROXIMUS-SENTINEL-v0.23.0-TITAN-EXOSKELETON.zip",
-      "bytes": 36056067,
-      "sha256": "2f4f0462a880d1f702748f1818f7649cf83c35509bb59ec445201e1b647b8f41",
+      "rollback": "Close SPT and restore the automatic prior DLL backup. The complete v0.23.0 build and earlier public recovery versions remain available.",
+      "note": "Complete cumulative public source installer and all shipped assets. 16 static/modeled checks passed. ZevRo confirmed observing the new systems in an offline raid; not an independent benchmark or exhaustive runtime test. Offline solo only. Historical private labels in included development notes are superseded.",
+      "filename": "PROXIMUS-SENTINEL-v0.26.0-OMNISCIENCE-ASCENSION.zip",
+      "bytes": 36207213,
+      "sha256": "3e4ea62cf86c97ece73c01b80985ec09228d2aa5439bbf63189593e68a690a55",
       "history": [
+        {
+          "version": "0.23.0",
+          "filename": "PROXIMUS-SENTINEL-v0.23.0-TITAN-EXOSKELETON.zip",
+          "bytes": 36056067,
+          "sha256": "2f4f0462a880d1f702748f1818f7649cf83c35509bb59ec445201e1b647b8f41",
+          "downloadPage": "downloads/sentinel-titan-exoskeleton.html"
+        },
         {
           "version": "0.10.0",
           "filename": "PROXIMUS-SENTINEL-v0.10.0-ABYSSAL-CONSCIOUSNESS.zip",
@@ -181,12 +191,17 @@
         }
       ],
       "changes": [
-        "Titan Exoskeleton: mirrored sculpted ceramic armor, 18 articulated assemblies, 89 material submeshes, 10,860 armor triangles and ten cosmetic pistons.",
+        "Omniscience Protocol: read-only near-owner hostile shot reports even in Passive; verifies live in-range hostile identity and displays observed attack bearing, range, close/occluded contact and threat pressure. Reports expire after three seconds; optional existing robotic warning.",
+        "Phantom Ascension: up to six two-leg detour candidates, clearance-checked response within existing speed caps, acceleration banking and short conditional evasions. Guardian, hold, compact/support modes and weapon commitments take precedence.",
+        "Neural Overdrive: 128-slot nearest-first scanner, rotating obstruction fallback and up to 24 visibility candidates per scan; immediate idle scan wake on incoming fire. Optional scan timing and renderer telemetry.",
+        "Render efficiency: rigid arsenal mesh batching by material, estimated 69 mounted renderers removed if batches succeed. Settled Titan armor avoids redundant transform updates. Actual FPS varies.",
+        "Standard Armory: full six-cell missile rack and dorsal Horizon cannon stay physically mounted in all five modes when enabled; only Overlord can fire heavy ordnance. Real reload visuals retained.",
+        "Titan Apex: refined ceramic airframe, segmented nacelles, machined nozzle details, 22,400 new static detail triangles, six enhanced Phantom exhausts with white-hot cores and responsive visual vectoring.",
+        "Titan Exoskeleton: 18 articulated assemblies, 95 material submeshes, 14,668 armor triangles, eight mirrored pairs and ten cosmetic pistons.",
         "Titan Masterwork: 512px ceramic, normal and machined-metal maps, gold seams, amber/violet channels and rounded 64–96-sided weapon profiles.",
         "Titan Protocol: automatic Overlord-only two-stage deployment, compact-flight retraction, reactive reactor and transformation sound.",
         "Trinity Arsenal: automatic rotation of twin rotary cannons, six-cell Hellstorm missiles and the dorsal Event Horizon/Singularity cannon.",
         "Horizon Annihilation: charged plasma, targeting beams, expanding collapse effects, four spatial sound cues and configurable final-collapse power; no map destruction.",
-        "Phantom Drive: six model-aligned ion exhausts, throttle/vectoring visuals, vapor wake and dynamic turbine audio.",
         "Aegis Ascendant: independent Guardian, reactive energy projector, impact relay, shield reserve and absorbed-damage readouts.",
         "Machina Command Deck: configurable HUD, combat counters, weapons/readiness, audio progress, formation, drive and Titan telemetry.",
         "Complete new Machina voice pack: 58 unique recorded cues, plus 31 legacy and six Archon fallback recordings in the same voice; optional mature and rare travel dialogue.",
@@ -338,27 +353,41 @@
         "machina command deck",
         "public complete",
         "58 voice cues",
-        "field utility"
+        "field utility",
+        "omniscience",
+        "phantom ascension",
+        "neural overdrive",
+        "titan apex",
+        "standard armory",
+        "evasion",
+        "detour",
+        "threat reports",
+        "render batching"
       ],
       "installation": [
         "Close game, launcher and server. Back up the SPT profile, plug-ins and settings.",
-        "Download the single Titan Exoskeleton v0.23.0 ZIP and extract all files outside SPT. No earlier package is needed.",
+        "Download the single Omniscience Ascension v0.26.0 ZIP and extract all files outside SPT. No earlier package is needed.",
         "Run INSTALL.cmd, select the current SPT root and confirm OFFLINE. The installer checks supported target assemblies, compiles the DLL locally and automatically backs up the previous DLL before replacement. Existing config retained.",
         "Restart SPT. Deploy using Ctrl+Alt+N in an offline raid. Confirm Guardian, Titan and all weapons in a controlled test. Keep the backup until satisfied."
       ],
       "releaseStatus": "up-to-date",
-      "art": "art/sentinel-titan-exoskeleton.png",
+      "art": "art/sentinel-titan-apex.png",
       "artKind": "model",
-      "artCaption": "Studio preview of the shipped Titan Exoskeleton armor meshes; weapon fixtures are approximations, and runtime lighting and pose may differ.",
+      "artCaption": "Studio preview of Titan Apex geometry retained in v0.26.0. Weapon fixtures are approximations; runtime lighting and pose may differ.",
       "originalArt": "art/sentinel-raven.webp",
       "originalCaption": "Earlier Raven Protocol model remains available in archived releases.",
       "features": [
-        "Titan Exoskeleton: mirrored sculpted ceramic armor, 18 articulated assemblies, 89 material submeshes, 10,860 armor triangles and ten cosmetic pistons.",
+        "Omniscience Protocol: read-only near-owner hostile shot reports even in Passive; verifies live in-range hostile identity and displays observed attack bearing, range, close/occluded contact and threat pressure. Reports expire after three seconds; optional existing robotic warning.",
+        "Phantom Ascension: up to six two-leg detour candidates, clearance-checked response within existing speed caps, acceleration banking and short conditional evasions. Guardian, hold, compact/support modes and weapon commitments take precedence.",
+        "Neural Overdrive: 128-slot nearest-first scanner, rotating obstruction fallback and up to 24 visibility candidates per scan; immediate idle scan wake on incoming fire. Optional scan timing and renderer telemetry.",
+        "Render efficiency: rigid arsenal mesh batching by material, estimated 69 mounted renderers removed if batches succeed. Settled Titan armor avoids redundant transform updates. Actual FPS varies.",
+        "Standard Armory: full six-cell missile rack and dorsal Horizon cannon stay physically mounted in all five modes when enabled; only Overlord can fire heavy ordnance. Real reload visuals retained.",
+        "Titan Apex: refined ceramic airframe, segmented nacelles, machined nozzle details, 22,400 new static detail triangles, six enhanced Phantom exhausts with white-hot cores and responsive visual vectoring.",
+        "Titan Exoskeleton: 18 articulated assemblies, 95 material submeshes, 14,668 armor triangles, eight mirrored pairs and ten cosmetic pistons.",
         "Titan Masterwork: 512px ceramic, normal and machined-metal maps, gold seams, amber/violet channels and rounded 64–96-sided weapon profiles.",
         "Titan Protocol: automatic Overlord-only two-stage deployment, compact-flight retraction, reactive reactor and transformation sound.",
         "Trinity Arsenal: automatic rotation of twin rotary cannons, six-cell Hellstorm missiles and the dorsal Event Horizon/Singularity cannon.",
         "Horizon Annihilation: charged plasma, targeting beams, expanding collapse effects, four spatial sound cues and configurable final-collapse power; no map destruction.",
-        "Phantom Drive: six model-aligned ion exhausts, throttle/vectoring visuals, vapor wake and dynamic turbine audio.",
         "Aegis Ascendant: independent Guardian, reactive energy projector, impact relay, shield reserve and absorbed-damage readouts.",
         "Machina Command Deck: configurable HUD, combat counters, weapons/readiness, audio progress, formation, drive and Titan telemetry.",
         "Complete new Machina voice pack: 58 unique recorded cues, plus 31 legacy and six Archon fallback recordings in the same voice; optional mature and rare travel dialogue.",
@@ -370,12 +399,12 @@
       ],
       "voiceShowcase": {
         "title": "Machina Vox / Complete Public Voice Pack",
-        "version": "0.23.0",
+        "version": "0.26.0",
         "label": "Complete public edition",
-        "publicVersion": "0.23.0",
+        "publicVersion": "0.26.0",
         "summary": "All 58 distinct Machina recordings have been replaced with the new robotic voice. The 31 legacy and six Archon fallback files use the same voice. All previously creator-only dialogue is bundled, including optional bonus lines. No separate voice download or activation purchase.",
-        "art": "art/sentinel-titan-exoskeleton.png",
-        "artCaption": "Studio preview of the shipped Titan Exoskeleton armor meshes; weapon fixtures are approximations, and runtime lighting and pose may differ.",
+        "art": "art/sentinel-titan-apex.png",
+        "artCaption": "Studio preview of Titan Apex geometry retained in v0.26.0. Weapon fixtures are approximations; runtime lighting and pose may differ.",
         "stats": [
           {
             "value": "58",
@@ -472,19 +501,19 @@
         ],
         "profiles": [
           {
-            "version": "0.23.0",
-            "name": "Machina Vox (Titan Exoskeleton)",
+            "version": "0.26.0",
+            "name": "Machina Vox (Omniscience Ascension)",
             "availability": "Included in complete public ZIP",
             "detail": "New robotic spoken lines; optional mature and rare commentary remains opt-in. Standard tactical, medical and navigation cues included."
           },
           {
-            "version": "0.23.0",
+            "version": "0.26.0",
             "name": "Abyssal / Archon fallback profiles",
             "availability": "Included in complete public ZIP",
             "detail": "Fallback recordings synchronized with the new voice."
           },
           {
-            "version": "0.23.0",
+            "version": "0.26.0",
             "name": "Custom recordings",
             "availability": "Supported for all users",
             "detail": "IMPORT-VOICES.cmd recognizes all 58 slots. Enable UseExternalVoiceOverrides intentionally."
@@ -498,7 +527,7 @@
         "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply.",
         "privacy": "Public release approved by ZevRo. The entire current recorded voice pack and all current Sentinel functionality are included; historical creator-only release labels no longer restrict the current package."
       },
-      "downloadPage": "downloads/sentinel-titan-exoskeleton.html"
+      "downloadPage": "downloads/sentinel-omniscience-ascension.html"
     },
     {
       "name": "Sovereign Hitmarker",
@@ -2172,6 +2201,65 @@
     "entries": [
       {
         "module": "Sentinel Genesis",
+        "version": "0.26.0",
+        "date": "2026-12-10",
+        "title": "OMNISCIENCE ASCENSION",
+        "kind": "Complete public release",
+        "summary": "Omniscience Protocol: read-only near-owner hostile shot reports even in Passive; verifies live in-range hostile identity and displays observed attack bearing, range, close/occluded contact and threat pressure. Reports expire after three seconds; optional existing robotic warning. Phantom Ascension: up to six two-leg detour candidates, clearance-checked response within existing speed caps, acceleration banking and short conditional evasions. Guardian, hold, compact/support modes and weapon commitments take precedence. All prior systems, 58 recorded cues and cumulative assets included. ZevRo confirmed seeing new telemetry and behaviors in raid; 16 static/modeled suites passed.",
+        "changes": [
+          "Omniscience Protocol: read-only near-owner hostile shot reports even in Passive; verifies live in-range hostile identity and displays observed attack bearing, range, close/occluded contact and threat pressure. Reports expire after three seconds; optional existing robotic warning.",
+          "Phantom Ascension: up to six two-leg detour candidates, clearance-checked response within existing speed caps, acceleration banking and short conditional evasions. Guardian, hold, compact/support modes and weapon commitments take precedence.",
+          "All prior systems, 58 recorded cues and cumulative assets included. ZevRo confirmed seeing new telemetry and behaviors in raid; 16 static/modeled suites passed."
+        ],
+        "private": false,
+        "includedInCurrent": false
+      },
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.25.0",
+        "date": "2026-12-10",
+        "title": "NEURAL OVERDRIVE",
+        "kind": "Development milestone / included in current release",
+        "summary": "Neural Overdrive: 128-slot nearest-first scanner, rotating obstruction fallback and up to 24 visibility candidates per scan; immediate idle scan wake on incoming fire. Optional scan timing and renderer telemetry. Render efficiency: rigid arsenal mesh batching by material, estimated 69 mounted renderers removed if batches succeed. Settled Titan armor avoids redundant transform updates. Actual FPS varies.",
+        "changes": [
+          "Neural Overdrive: 128-slot nearest-first scanner, rotating obstruction fallback and up to 24 visibility candidates per scan; immediate idle scan wake on incoming fire. Optional scan timing and renderer telemetry.",
+          "Render efficiency: rigid arsenal mesh batching by material, estimated 69 mounted renderers removed if batches succeed. Settled Titan armor avoids redundant transform updates. Actual FPS varies.",
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
+        ],
+        "private": false,
+        "includedInCurrent": true
+      },
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.24.1",
+        "date": "2026-12-10",
+        "title": "STANDARD ARMORY",
+        "kind": "Development milestone / included in current release",
+        "summary": "Standard Armory: full six-cell missile rack and dorsal Horizon cannon stay physically mounted in all five modes when enabled; only Overlord can fire heavy ordnance. Real reload visuals retained.",
+        "changes": [
+          "Standard Armory: full six-cell missile rack and dorsal Horizon cannon stay physically mounted in all five modes when enabled; only Overlord can fire heavy ordnance. Real reload visuals retained.",
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
+        ],
+        "private": false,
+        "includedInCurrent": true
+      },
+      {
+        "module": "Sentinel Genesis",
+        "version": "0.24.0",
+        "date": "2026-12-10",
+        "title": "TITAN APEX",
+        "kind": "Development milestone / included in current release",
+        "summary": "Titan Apex: refined ceramic airframe, segmented nacelles, machined nozzle details, 22,400 new static detail triangles, six enhanced Phantom exhausts with white-hot cores and responsive visual vectoring. Titan Exoskeleton: 18 articulated assemblies, 95 material submeshes, 14,668 armor triangles, eight mirrored pairs and ten cosmetic pistons.",
+        "changes": [
+          "Titan Apex: refined ceramic airframe, segmented nacelles, machined nozzle details, 22,400 new static detail triangles, six enhanced Phantom exhausts with white-hot cores and responsive visual vectoring.",
+          "Titan Exoskeleton: 18 articulated assemblies, 95 material submeshes, 14,668 armor triangles, eight mirrored pairs and ten cosmetic pistons.",
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
+        ],
+        "private": false,
+        "includedInCurrent": true
+      },
+      {
+        "module": "Sentinel Genesis",
         "version": "0.23.0",
         "date": "2026-12-10",
         "title": "TITAN EXOSKELETON",
@@ -2208,7 +2296,7 @@
         "changes": [
           "Texture base-level upload then generated mipmaps.",
           "No geometry or combat changes.",
-          "AVAILABILITY • Included in the complete v0.23.0 public release; intermediate ZIP not separately hosted."
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2223,7 +2311,7 @@
         "changes": [
           "Three 512px maps; eight mirrored assembly pairs.",
           "64-sided rotary, 96-sided Horizon lip; original anchors retained.",
-          "AVAILABILITY • Included in the complete v0.23.0 public release; intermediate ZIP not separately hosted."
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2238,7 +2326,7 @@
         "changes": [
           "Overlord deployment; compact clamp.",
           "Original weapon logic preserved.",
-          "AVAILABILITY • Included in the complete v0.23.0 public release; intermediate ZIP not separately hosted."
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2253,7 +2341,7 @@
         "changes": [
           "Ctrl+Alt+M or F12 > 03 | Guardian.",
           "Recall resets Guardian OFF.",
-          "AVAILABILITY • Included in the complete v0.23.0 public release; intermediate ZIP not separately hosted."
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2268,7 +2356,7 @@
         "changes": [
           "Optional mature and rare travel clips included.",
           "External overrides disabled by default; import supports all 58.",
-          "AVAILABILITY • Included in the complete v0.23.0 public release; intermediate ZIP not separately hosted."
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2283,7 +2371,7 @@
         "changes": [
           "1.25-second deployment, .95-second retraction defaults.",
           "Compact flight clamps armor; purely visual, no changes to weapons or health.",
-          "AVAILABILITY • Included in the complete v0.23.0 public release; intermediate ZIP not separately hosted."
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2298,7 +2386,7 @@
         "changes": [
           "Adaptive reduced detail and compact-flight behavior.",
           "Existing flight speed and mechanics unchanged.",
-          "AVAILABILITY • Included in the complete v0.23.0 public release; intermediate ZIP not separately hosted."
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2313,7 +2401,7 @@
         "changes": [
           "Standalone presentation, no new colliders or protection values.",
           "Guardian operation remains independent.",
-          "AVAILABILITY • Included in the complete v0.23.0 public release; intermediate ZIP not separately hosted."
+          "AVAILABILITY • Included in the complete v0.26.0 public release; intermediate ZIP not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2332,7 +2420,7 @@
           "POWER • Configurable 1–3× final collapse multiplier, default 2.5×. Existing radius, line of sight, player/ally exclusion, pulse timing and cooldown unchanged.",
           "CONTINUITY • Existing laser timing, targeting, weapon rotation, voice recordings, Vanguard Formation and Adaptive Warframe retained.",
           "VALIDATION • Static regression, numerical scenario, media and archive checks passed. Target compilation and raid validation pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2350,7 +2438,7 @@
           "CONTINUITY • Existing muzzle anchors, voice gates, rotary/missile/Singularity rotation, damage, targeting and Vanguard formation unchanged.",
           "CONTROLS • F12 Adaptive Warframe settings and Command Deck status; cosmetic layer can be independently disabled.",
           "VALIDATION • Static source comparison, transition and clearance scenarios, and archive integrity checks passed. Target build and raid test pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2369,7 +2457,7 @@
           "CONTINUITY • Combat pursuit, enemy orbit, weapon sequencing, all voice assets, redesigned airframe and Singularity effects unchanged.",
           "CONTROLS • Configurable offsets, turn rate and scans under F12 Vanguard Formation; existing formation and hold keys preserved.",
           "VALIDATION • Static source, archive and independent numerical scenario checks passed; target compile and raid test pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2387,7 +2475,7 @@
           "PERFORMANCE • 34 grouped mesh parts, 45,660 unique vertices, 57 reusable effect sprites, adaptive reduced effects; existing normal flight clearance and damage radius unchanged.",
           "CONTINUITY • Existing weapon rotation, two-second heavy lock phases, native combat, voice sequencing, damage and all creator recordings remain intact.",
           "VALIDATION • Static mesh bounds, source comparison, media and archive checks passed. Target compilation and in-raid testing pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2405,7 +2493,7 @@
           "TARGETING • Red Hellstorm laser with a two-second validated lock before existing launch voice sequence; violet Singularity laser during the first two seconds of its existing 2.5-second charge. Interrupted locks reset; bounded rotation extension.",
           "CONTINUITY • Existing damage, flight, modes, weapon values and all 58 creator recordings preserved. Optional laser presentation setting.",
           "VALIDATION • Static mesh, source, lock scenario and ZIP checks completed; local compilation and raid testing pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2422,7 +2510,7 @@
           "FIELD UTILITY • Native assigned extraction navigation with distance, direction and current status. Nearby aimed native door and container access; optional automatic aimed access.",
           "CONTINUITY • Existing flight, voice sequencing, weapon values, damage contracts, modes, and all creator audio preserved. Passive deployment and SupportOnly remain intact.",
           "VALIDATION • Audited native method signatures, source and archive checks, independent scheduling scenario model. Target build and in-raid testing pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2440,7 +2528,7 @@
           "PERSONALITY • Separate optional commentary pools, shuffled rotation and a stream-safe switch that preserves tactical and medical cues.",
           "CONTINUITY • All 58 creator recordings and existing combat, flight and weapon modules retained.",
           "VALIDATION • Static source, resource and archive checks completed. Local build and raid test pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2451,13 +2539,13 @@
         "date": "2026-12-09",
         "title": "MACHINA PERSONALITY",
         "kind": "Development milestone / recorded personality expansion",
-        "summary": "Integrates the creator's latest voice recordings with concise contact acknowledgments, Singularity phase announcements and optional contextual dialogue. Existing combat and flight systems preserved; included in the complete v0.23.0 release.",
+        "summary": "Integrates the creator's latest voice recordings with concise contact acknowledgments, Singularity phase announcements and optional contextual dialogue. Existing combat and flight systems preserved; included in the complete v0.26.0 release.",
         "changes": [
           "VOICE • 24 new individual command and contextual recordings embedded alongside the prior 31 cues; no separate import required.",
           "PERSONALITY • Optional contextual commentary and a separately rate-limited travel-only bonus pool; all recorded cues are now integrated into the public build.",
           "CONTINUITY • Existing combat commitment, weapon timing, flight, model and configuration retained.",
           "VALIDATION • Source and audio asset checks, cue mapping, and archive integrity passed. Local compilation and in-raid playback testing pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2468,14 +2556,14 @@
         "date": "2026-12-09",
         "title": "MACHINA VOICE COMMAND",
         "kind": "Development milestone / voice sequence update",
-        "summary": "Shortened opening contact, a 20-second contact memory and optional non-blocking Singularity announcements. Adds 24 recording slots, including 18 opt-in mature-language contextual cues. Included in the complete v0.23.0 public release.",
+        "summary": "Shortened opening contact, a 20-second contact memory and optional non-blocking Singularity announcements. Adds 24 recording slots, including 18 opt-in mature-language contextual cues. Included in the complete v0.26.0 public release.",
         "changes": [
           "CONTACT • Short original premium recording excerpt. A new distinct contact within the configurable 20-second window requests a continuation cue without blocking pursuit or rotary fire; recent target reacquisition does not repeat the opening.",
           "SINGULARITY • Optional charging, launch, anomaly and collapse announcements; obsolete cues expire and weapon timing remains identical.",
           "PERSONALITY • Nine combat and nine travel dialogue slots, opt-in with a shared cooldown. Existing 31 recorded cues retained.",
           "IMPORT • Recording scripts and named WAV/MP3 import utility included. New recordings supplied by creator; no synthetic replacements.",
           "VALIDATION • Source comparison, cue manifest and archive integrity checked; local compilation and voice playback testing pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2493,7 +2581,7 @@
           "AUDIO • Four original 48 kHz mono sound cues and separate spatial launch and impact sources; all voice cues unchanged.",
           "CONTINUITY • Existing damage values, phase timing, cooldown, controls and target/clearance checks retained; clearance uses the new visible bore origin.",
           "VALIDATION • Static asset, source and ZIP checks complete; local compilation and in-raid visual testing pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2504,14 +2592,14 @@
         "date": "2026-12-09",
         "title": "EVENT HORIZON",
         "kind": "Development milestone / Singularity Engine test",
-        "summary": "An optional Overlord-only fictional singularity weapon built on Machina Integrity. Visible charge, dark orb flight, a timed area anomaly and collapse; prior combat orbit and voice pack retained. Included in the complete v0.23.0 public release.",
+        "summary": "An optional Overlord-only fictional singularity weapon built on Machina Integrity. Visible charge, dark orb flight, a timed area anomaly and collapse; prior combat orbit and voice pack retained. Included in the complete v0.26.0 public release.",
         "changes": [
           "ARSENAL • Manual Ctrl+Alt+End request; optional automatic activation in F12 section 22. Existing opening rotary burst and committed weapon sequence take priority.",
           "PRESENTATION • Chassis emitter, violet spiral anomaly, pooled particles, collapse wave and four original spatial sound cues.",
           "BALANCE • 2.5-second charge, 4-second anomaly, up to 15 m game radius, 45-second adjustable cooldown. Hostile-only, clear-line simulated damage; owner and allies excluded.",
           "CONTINUITY • Existing weapons, orbit, Guardian, Suppressor and 31 recorded cues retained. No global time, gravity or bot spawning changes.",
           "VALIDATION • Source and package checks complete; first local build and raid testing pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2522,14 +2610,14 @@
         "date": "2026-12-09",
         "title": "MACHINA INTEGRITY",
         "kind": "Development milestone / maintenance audit",
-        "summary": "A focused lifecycle and presentation maintenance update retaining Cyclone movement and Resolve encounter continuity. Included in the complete v0.23.0 public release.",
+        "summary": "A focused lifecycle and presentation maintenance update retaining Cyclone movement and Resolve encounter continuity. Included in the complete v0.26.0 public release.",
         "changes": [
           "LIFECYCLE • Initialization failures keep the module inactive; raid cleanup and hook removal are guarded.",
           "FLIGHT • Explicit mode changes and hold/resume stop residual movement.",
           "PRESENTATION • Missing-model handling, immediate recall visibility cleanup, and repaint-only HUD rendering.",
           "CONTINUITY • Existing movement options, combat sequence, weapon values, model and all voice assets retained.",
           "VALIDATION • Static package and asset checks completed; local build and raid testing remain pending.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2540,13 +2628,13 @@
         "date": "2026-12-09",
         "title": "MACHINA CYCLONE",
         "kind": "Development milestone / combat orbital movement",
-        "summary": "An optional moving combat orbit around the current contact, with clearance-aware stationary fallback. Retains Machina Resolve encounter continuity. Included in the complete v0.23.0 public release.",
+        "summary": "An optional moving combat orbit around the current contact, with clearance-aware stationary fallback. Retains Machina Resolve encounter continuity. Included in the complete v0.26.0 public release.",
         "changes": [
           "FLIGHT • Short orbital waypoints replace eligible stationary firing perches in open space.",
           "CLEARANCE • Retains existing tether and collision checks; shorter arcs, controlled direction changes and stationary fallback.",
           "CONTINUITY • Existing target-lock, voice and weapon sequencing unchanged.",
           "CONTROL • F12 > 21 | Machina Cyclone offers CombatOrbit and CombatOrbitSpeed.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2557,13 +2645,13 @@
         "date": "2026-12-09",
         "title": "MACHINA RESOLVE",
         "kind": "Development milestone / stable encounter commitment",
-        "summary": "Retained contact identity and encounter-level announcement continuity reduce repeated target selection and voice resets. Included in the complete v0.23.0 public release.",
+        "summary": "Retained contact identity and encounter-level announcement continuity reduce repeated target selection and voice resets. Included in the complete v0.26.0 public release.",
         "changes": [
           "STABILITY • Brief range excursions retain the current contact without extending the actual weapon range.",
           "CONTINUITY • A temporary loss of contact does not replay the encounter’s opening announcement.",
           "FLOW • Competing contacts do not preempt a valid lock; persistent obstruction or a completed contact permits the next selection.",
           "PRESENTATION • Brief alignment interruptions retain wind-up; cancelled missile announcements have a retry cooldown.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2574,13 +2662,13 @@
         "date": "2026-12-09",
         "title": "MACHINA ONSLAUGHT",
         "kind": "Development milestone / encounter continuity",
-        "summary": "One opening combat announcement per encounter. Continue with eligible follow-up contacts and scan briefly before returning to formation. Included in the complete v0.23.0 public release.",
+        "summary": "One opening combat announcement per encounter. Continue with eligible follow-up contacts and scan briefly before returning to formation. Included in the complete v0.26.0 public release.",
         "changes": [
           "CONTINUITY • New target locks within an open encounter do not repeat the opening contact cue.",
           "CLEARANCE • Hold within the tether and scan for remaining contacts; return after three uninterrupted seconds by default.",
           "RETAINED • Existing acquisition, alignment, rotary-first and missile announcement logic, all 31 recordings and gameplay values.",
           "CONTROL • ContinuousEncounter and EncounterClearSeconds are configurable in F12.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2591,13 +2679,13 @@
         "date": "2026-12-09",
         "title": "MACHINA VANGUARD",
         "kind": "Development milestone / pre-pursuit sequencing",
-        "summary": "Sentinel finishes its contact announcement before beginning a hostile approach. Existing rotary-first and missile announcement sequencing remains. Included in the complete v0.23.0 public release.",
+        "summary": "Sentinel finishes its contact announcement before beginning a hostile approach. Existing rotary-first and missile announcement sequencing remains. Included in the complete v0.26.0 public release.",
         "changes": [
           "PURSUIT • Track contacts during normal escort or orbit; commit approach only after the combat cue finishes.",
           "TRANSITION • Reevaluate the route immediately on cue completion; avoid retaining a stale hostile route during a replacement cue.",
           "RETAINED • Existing weapon timing, alignment, wind-up, flight settings, and all recorded voice assets.",
           "CONTROL • VoiceBeforePursuit defaults on; turn off to restore v0.10.3 approach timing.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2608,13 +2696,13 @@
         "date": "2026-12-09",
         "title": "MACHINA COMMAND",
         "kind": "Development milestone / combat sequencing",
-        "summary": "Combat announcements precede the corresponding action, and Overlord commits rotary cannons before its missile launch. The same Machina voice recordings and existing combat balance remain. Included in the complete v0.23.0 public release.",
+        "summary": "Combat announcements precede the corresponding action, and Overlord commits rotary cannons before its missile launch. The same Machina voice recordings and existing combat balance remain. Included in the complete v0.26.0 public release.",
         "changes": [
           "COMMITMENT • Combat mode and contact announcements finish before rotary fire begins.",
           "HELLSTORM • Complete a rotary burst first; announce missile launch, wait for playback, then revalidate the original target and launch conditions.",
           "VOICE • All 31 existing Machina recordings unchanged. Noncombat and post-event audio retain their original behavior.",
           "CONTROL • F12 VoiceBeforeWeapons enables the new timing by default; turn it off for legacy behavior.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2625,13 +2713,13 @@
         "date": "2026-12-09",
         "title": "MACHINA ASCENDANT",
         "kind": "Development milestone / voice showcase",
-        "summary": "Sentinel’s personality evolves into a complete recorded machine companion. Four coordinated recording sessions supply 31 distinct voice cues, from deployment and combat acknowledgments to medical reminders, patrol commentary and Guardian status. Included in the complete v0.23.0 public release.",
+        "summary": "Sentinel’s personality evolves into a complete recorded machine companion. Four coordinated recording sessions supply 31 distinct voice cues, from deployment and combat acknowledgments to medical reminders, patrol commentary and Guardian status. Included in the complete v0.26.0 public release.",
         "changes": [
           "VOICE • 31 individual recorded cues across command, combat, medical and travel dialogues.",
           "AUDIO • 48 kHz mono PCM format and short boundary fades, without additional voice effects.",
           "PROFILES • F12 voice selection preserves Archon and the original synthesized voice.",
           "RETAINED • Flight, combat, Guardian, medical/travel triggers and existing custom WAV overrides.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2646,7 +2734,7 @@
         "changes": [
           "VOICE • Deployment, escort, contact, Overlord, idle and injury dialogue.",
           "PROFILES • Optional legacy fallback; now retained in Machina Ascendant.",
-          "AVAILABILITY • Included in the current complete v0.23.0 public release; the intermediate ZIP is not separately hosted."
+          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
         ],
         "private": false,
         "includedInCurrent": true
@@ -2932,14 +3020,7 @@
         ]
       }
     ],
-    "upcoming": [
-      {
-        "module": "Sentinel Genesis",
-        "title": "Raven field evaluation",
-        "status": "In review",
-        "summary": "Evaluate the 0.4.1 firing-delay window, visible tracers and firing-perch behavior in raids with default AI and installed AI overhauls. No scheduled release date."
-      }
-    ],
-    "policy": "This feed records new features, balance changes, fixes and upcoming work. Upcoming entries are plans, not guaranteed features or release dates. Sentinel v0.23.0 includes the complete development line and all bundled voice recordings. Former creator editions are public development history; their features are included in the current ZIP."
+    "upcoming": [],
+    "policy": "This feed records new features, balance changes, fixes and upcoming work. Upcoming entries are plans, not guaranteed features or release dates. Sentinel v0.26.0 includes the complete development line and all bundled voice recordings. Former creator editions are public development history; their features are included in the current ZIP."
   }
 }

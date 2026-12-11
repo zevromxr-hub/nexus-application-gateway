@@ -1,7 +1,111 @@
-PUBLIC RELEASE NOTE: The current v0.23.0 build includes all prior creator features and bundled recordings. Older private labels are historical.
+PUBLIC RELEASE NOTE: v0.26.0 includes all prior creator features and 58 bundled voice recordings. All older private labels are historical. ZevRo confirmed observing new systems in an offline raid; individual features and performance have not been exhaustively tested.
 
+PROXIMUS SENTINEL | OMNISCIENCE ASCENSION v0.26.0
+Complete standalone development build / Offline solo SPT 4.1.6
+Powered by ZevRo | Proximus Archives
+
+INSTALL
+Close game, launcher and server. Extract the whole ZIP outside SPT.
+Run INSTALL.cmd, select your SPT root and confirm OFFLINE.
+Installer compiles first and backs up the prior DLL. Existing config retained.
+
+OMNISCIENCE PROTOCOL + PHANTOM ASCENSION
+- Independent read-only near-owner shot sensor works with native shot
+  observation in Passive as well as other modes. Shooter must resolve to a
+  live in-range hostile AI; direction/distance are from the observed shot
+  origin, not hidden tracking. The command deck classifies pressure, close
+  contact, tracking, occlusion and range hold; stale reports expire in 3s.
+- Existing short contact voice can warn in Passive (12s minimum interval);
+  other modes retain the established combat voice routine.
+- Phantom Ascension tries up to six two-leg clearance-checked detours when
+  direct routing fails (four during adaptive effects), and checks longer
+  corridors at most every .35s for quicker response within existing speed caps.
+- Can attempt a short lateral evasion after an unobstructed near-drone ray
+  estimate. This is not native hit detection. Evasion requires the existing
+  target, line, tether and clearance; declines during Guardian, hold,
+  compact/support modes, rotary burst or heavy weapon/voice commitments.
+- Acceleration-driven banking, clamped in compact flight; actual flight
+  displacement still drives six Phantom exhausts. No weapon or armor upgrades.
+- Sections 34/35 in F12 control sensing, Passive warnings, movement and evasion.
+  Original systems remain independent. Both feature groups default enabled.
+- Command Deck displays threat classification, reported bearing/range and
+  per-deployment evasion/detour counters. Existing Neural telemetry retained.
+
+NEURAL OVERDRIVE | TARGETING AND RENDER EFFICIENCY
+- Nearest-first acquisition: reuse 128 candidate slots and sort only confirmed
+  in-range hostile bots. Test the nearest eight first, then a rotating window
+  to avoid overlooking farther visible contacts behind an obstructed cluster.
+  At most 24 visibility-candidate probes per scan, with original line checks,
+  exact range, engagement permissions, voice gates and existing lock retained.
+- Incoming fire reports can wake an idle scanner immediately, without changing
+  fire authorization, weapons, cadence, damage, or established target locks.
+- Hellstorm rails/missiles and the Horizon cannon batch rigid mesh parts by
+  material. Moving rotors, missile visibility, cannon gimbal and launch
+  origins remain independent. Automatic fallback if batching fails.
+- Titan stops repeatedly writing settled armor/piston transforms and hull
+  material blend. Deployment, compact passage, reactor pulse and moving crown
+  continue normally.
+- F12 section 33: PriorityScan and BatchArsenalMeshes default ON; switch off
+  for legacy behavior (redeploy for mesh setting).
+- Existing PerformanceHUD option shows latest priority roster-scan candidates,
+  actual probes and elapsed milliseconds, plus successful renderer reductions.
+  These are diagnostic counters, not promised frame-rate improvements.
+
+STANDARD ARMORY | COMPLETE STANDARD SILHOUETTE
+- All five modes display the six-cell Hellstorm rack with actual loaded
+  missiles, plus the full dorsal Event Horizon cannon. Rotary guns unchanged.
+- Neither heavy weapon fires outside the original Overlord permissions.
+  Spent rocket cells still visually reload on their real timers.
+- Passive/standard cannon parks forward with an idle containment glow.
+  Combat VFX/audio pools are initialized only when authorized as before.
+- Individual module Enabled settings still control hardware visibility.
+- Titan exoskeleton, transforming armor, effects and propulsion unchanged.
+
+TITAN APEX | AIRFRAME AND PROPULSION OVERHAUL
+- All four turbine nacelles now have segmented armor shells, machined rings,
+  stepped bellmouth detailing, bronze outlet lips and recessed emitter throats.
+  Twin rear exhausts gain machined vector-nozzle shrouds; nose receives dual
+  sensor clusters. Static additions: 22,400 triangles; no new model draw groups.
+- Dark ceramic/graphite airframe, richer satin gunmetal, restrained bronze trim
+  and a custom tileable 256px microfinish. Titan panel contours are refined
+  with fitted surface relief and inset mechanical ribs.
+- Titan: 18 assemblies, 95 material submeshes, 14,668 armor triangles. Eight
+  exact mirrored pairs, synchronized two-stage transformation, ten pistons,
+  compact-flight clamp and existing 512px texture upload/fallback retained.
+- Phantom propulsion now has an actual white-hot core texture with pressure
+  cells, hot middle sheath, crossed 90-degree core, soft outer envelope and
+  nozzle glow. Four original 256px sprites; independent stable flicker and
+  full visual throttle/vectoring response. Standard = ivory/cyan/cobalt;
+  Titan = hot ivory/copper/indigo. Existing original drive audio retained.
+- Rear jets and turbine plumes respond to measured movement, with longer
+  boost plumes and short compact/blocked-flight effects. The existing
+  24-puff world-space wake remains bounded and retains the exhaust color
+  state it was emitted with. 54 max SpriteRenderers in
+  full visual mode, six core emitters during reduced-effects operation.
+- No new physics queries, scene lights, colliders, flight speed, pathing,
+  combat damage, targeting, rotary/missile/Horizon hardpoints or weapon logic.
+  Eight moving mesh groups are unchanged (rotors, turrets, spinning barrels).
+- 58 embedded robotic voice cues, 37 matching fallback clips, all other
+  audio, Guardian, Aegis, Trinity arsenal and all other systems preserved.
+- F12 > 31 | Phantom Drive: Enabled, ExhaustIntensity (0.3–1.5),
+  AtmosphericWake, DriveAudio and DriveTelemetry. Set intensity to 1 first.
+  F12 > 32 | Titan Protocol > Enabled ON; choose Overlord to deploy armor.
+  Ctrl+Alt+M retains Guardian activation; F12 GuardianActive also works.
+- Studio art shows the shipped armor/airframe geometry and exact exhaust
+  textures, with approximated runtime weapon fixtures and illustrative plume
+  tint/pose. This is not an in-game screenshot.
+
+TEST BEFORE RELYING ON THIS BUILD
+Deploy in Passive, inspect all six ports and turbine openings from multiple
+angles. Test hover, fast flight, braking, compact passage and reduced effects.
+Switch Overlord on/off, test all weapons and Guardian, recall and redeploy.
+Keep v0.23.0 or the automatic DLL backup for rollback.
+All 13 static and modeled regression suites passed. Actual Unity compile,
+shader appearance, live clearance and performance remain pending user test.
+
+PREVIOUS RELEASE NOTES
 PROXIMUS SENTINEL | TITAN EXOSKELETON v0.23.0
-Complete public edition / Offline solo SPT 4.1.6
+Private creator edition / Offline solo SPT 4.1.6
 Powered by ZevRo | Proximus Archives
 
 INSTALL

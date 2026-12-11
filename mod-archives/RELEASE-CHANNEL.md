@@ -8,4 +8,4 @@ previous entries and archived downloads. Put prospective work in
 when shipped. Do not invent dates or imply a release is verified without a
 test. Update the catalog cache version when publishing.
 
-Sentinel v0.23.0 is designated the complete public edition. Former creator milestones are publicly documented; every current feature and all 58 recorded cues are included in the current ZIP. Intermediate creator ZIPs are not separately hosted. Do not describe the current voice pack as private.
+Sentinel v0.26.0 is designated the complete public edition. Former creator milestones are publicly documented; every current feature and all 58 recorded cues are included in the current ZIP. Intermediate creator ZIPs are not separately hosted. Do not describe the current voice pack as private.
