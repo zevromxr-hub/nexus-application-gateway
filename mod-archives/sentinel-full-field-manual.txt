@@ -1,15 +1,15 @@
 PROXIMUS / SENTINEL — MONARCH BASTION
-v0.1-H.0 | Current public release
+v0.1-J.0 | Current public release
 Powered by ZevRo | Proximus Archives
 
-Sentinel Monarch Bastion — complete autonomous companion for offline solo SPT. Full Overlord arsenal in Hold, adaptive ordnance director, reactive combat armor and reactor, Invictus swept frame, Guardian, Trinity Arsenal and 55 approved robotic voice cues.
+Sentinel Monarch Judicator — complete autonomous companion with machined weapon housings, nine moving weapon assemblies, new 1024px metal textures, the swept Titan shell, Advance & Secure command, full arsenal in Hold and 55 approved robotic voice cues.
 
 Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.
 
 INSTALLATION
 ============
 - Close game, launcher and server. Back up the SPT profile, plug-ins and settings.
-- Download the complete Monarch Bastion v0.1-H.0 ZIP and extract all files outside SPT. No separate packages are needed.
+- Download the complete Monarch Judicator v0.1-J.0 ZIP and extract all files outside SPT. No separate packages are needed.
 - Run INSTALL.cmd, select the current SPT root and confirm OFFLINE. The installer checks supported target assemblies, compiles the DLL locally and automatically backs up the previous DLL before replacement. Existing config retained.
 - Restart SPT. Deploy using Ctrl+Alt+N in an offline raid. Confirm Guardian, Titan and all weapons in a controlled test. Keep the backup until satisfied.
 
@@ -54,7 +54,7 @@ FEATURES
 
 TROUBLESHOOTING
 ===============
-- Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-H.0. Compact folding is intentional; report unexpected shell changes or clipping.
+- Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-J.0. Compact folding is intentional; report unexpected shell changes or clipping.
 - Guardian does not toggle: deploy first. Use Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive. Check hotkey conflict, range and clear path. The Aegis presentation toggle does not arm Guardian.
 - No new voice: check UseMachinaVoice, master ActionVoice and volume. Disable UseExternalVoiceOverrides unless you want your own local WAVs. Optional mature speech requires opt-in.
 - Installer/raid issue: run DIAGNOSTICS.cmd and check BepInEx/LogOutput.log. Verify exact supported version, and restore backed-up DLL if needed. Latest build has static/model validation only.
@@ -79,6 +79,16 @@ VALIDATION
 
 PACKAGE INTEGRITY
 =================
-- PROXIMUS-SENTINEL-v0.1-H.0-MONARCH-BASTION.zip
+- PROXIMUS-SENTINEL-v0.1-J.0-MONARCH-JUDICATOR.zip
 - 198975249 bytes
 - SHA-256: 6dfeb00aad424d5fbcf552127ebb99ab8f7751d4497b7a6e2d2850bfba600108
+
+JUDICATOR / EMPYREAN ADDITIONS
+- Ten existing static weapon parts replaced with hollow machined Horizon, rotary and Hellstorm housings; approved shell and transformation tracks retained.
+- Nine independent actuator groups follow existing charge, spool and lock states; retract in compact or blocked flight.
+- Three new 1024px albedo, normal and metallic/smoothness maps for blackened steel.
+- 41 scenario scripts passed; 780 aimed poses, 975 actuator/aim samples, and 800 combined weapon pair samples found no unintended contacts in those sampled checks. Live game performance and compatibility not independently verified.
+- Advance & Secure: Ctrl+Alt+Home orders a clear terrain hover point; Ctrl+Alt+Backspace resumes escort.
+- Bounded route, arrival/abort telemetry, station observation sweep, six-nozzle response and existing combat permissions retained.
+- Empyrean: Ctrl+Alt+Home orders Advance & Secure at aimed terrain; Ctrl+Alt+Backspace cancels and resumes escort.
+- Judicator: F12 > 50 | Monarch Judicator > MachinedWeaponHousings, MechanicalSleeves and MechanicsTelemetry default ON. Recall/redeploy after changing model.

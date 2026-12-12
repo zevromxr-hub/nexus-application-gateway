@@ -6,10 +6,10 @@
   "releases": [
     {
       "name": "Sentinel",
-      "version": "0.1-H.0",
+      "version": "0.1-J.0",
       "category": "Powers",
-      "description": "Sentinel Monarch Bastion — complete autonomous companion for offline solo SPT. Full Overlord arsenal in Hold, adaptive ordnance director, reactive combat armor and reactor, Invictus swept frame, Guardian, Trinity Arsenal and 55 approved robotic voice cues.",
-      "status": "Complete public release / Monarch Bastion",
+      "description": "Sentinel Monarch Judicator — complete autonomous companion with machined weapon housings, nine moving weapon assemblies, new 1024px metal textures, the swept Titan shell, Advance & Secure command, full arsenal in Hold and 55 approved robotic voice cues.",
+      "status": "Complete public release / Monarch Judicator",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.",
@@ -31,10 +31,12 @@
         "Omniscience: F12 > 34 | Omniscience Protocol > Enabled. In Passive, confirmed hostile near-owner fire can trigger a read-only warning. Watch OMNISCIENCE, bearing/range and classification on the Command Deck. No fire authorization.",
         "Phantom Ascension: F12 > 35 | Phantom Ascension. Watch DETOUR and EVADE counters; evasion requires a specific unobstructed trajectory and multiple safety gates. Zero events do not prove a fault.",
         "Neural Overdrive: F12 > 33 | Neural Overdrive. PriorityScan and BatchArsenalMeshes default ON; redeploy for batching changes. Enable PerformanceHUD in 16 | Sovereign Core to see scan probes, CPU time and renderer reductions.",
-        "See the complete field manual and included START-HERE.txt for current setup, controls and troubleshooting."
+        "See the complete field manual and included START-HERE.txt for current setup, controls and troubleshooting.",
+        "Empyrean: Ctrl+Alt+Home orders Advance & Secure at aimed terrain; Ctrl+Alt+Backspace cancels and resumes escort.",
+        "Judicator: F12 > 50 | Monarch Judicator > MachinedWeaponHousings, MechanicalSleeves and MechanicsTelemetry default ON. Recall/redeploy after changing model."
       ],
       "troubleshooting": [
-        "Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-H.0. Compact folding is intentional; report unexpected shell changes or clipping.",
+        "Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-J.0. Compact folding is intentional; report unexpected shell changes or clipping.",
         "Guardian does not toggle: deploy first. Use Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive. Check hotkey conflict, range and clear path. The Aegis presentation toggle does not arm Guardian.",
         "No new voice: check UseMachinaVoice, master ActionVoice and volume. Disable UseExternalVoiceOverrides unless you want your own local WAVs. Optional mature speech requires opt-in.",
         "Installer/raid issue: run DIAGNOSTICS.cmd and check BepInEx/LogOutput.log. Verify exact supported version, and restore backed-up DLL if needed. Latest build has static/model validation only."
@@ -48,19 +50,18 @@
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
       "rollback": "Close SPT and restore the installer’s automatic local DLL backup if needed. The public archive contains the current complete build only.",
-      "note": "Current rebuilt Sentinel public release approved by ZevRo. 39 source/model scenario scripts passed. Live compilation, gameplay, performance and third-party compatibility are not independently verified. Offline solo only.",
-      "filename": "PROXIMUS-SENTINEL-v0.1-H.0-MONARCH-BASTION.zip",
-      "bytes": 198975249,
-      "sha256": "6dfeb00aad424d5fbcf552127ebb99ab8f7751d4497b7a6e2d2850bfba600108",
+      "note": "Current rebuilt Sentinel public release approved by ZevRo. 41 scenario scripts passed; live compilation, gameplay, performance and compatibility not independently verified. Offline solo only.",
+      "filename": "PROXIMUS-SENTINEL-v0.1-J.0-MONARCH-JUDICATOR.zip",
+      "bytes": 209100942,
+      "sha256": "86c62a93e4f6be6672fdfe50bf2cf1a2b764b5718813836a330c9bdaf41559a4",
       "history": [],
       "changes": [
-        "Full Overlord arsenal in stationary Hold: rotary opening, Hellstorm missile lock and flight, Event Horizon charge and flight, with existing permissions and clearance gates.",
-        "Adaptive ordnance director screens unsuitable heavy openings and alternates after launches or deferrals; bounds stalled missile voice reservations.",
-        "Bounded whole-hull pitch assist for Hold, retaining Invictus gimbal limits and stationary center.",
-        "Weapon-linked armor folds and reactor accents along the existing validated common deployment track; compact flight takes priority.",
-        "New Bastion telemetry for combat stage, hold duration, heavy launch counts and deferrals.",
-        "Invictus mechanical rig retained byte-for-byte: 27 animation tracks, 109 mesh-material parts, 184,860 triangles. All 185 inherited runtime assets unchanged.",
-        "39 source/model scenario scripts passed, 1,024 modeled eligibility cases and 700 supplemental sampled clearance cases; zero unintended contacts or blocked muzzle-axis rays in those samples. Live runtime and compatibility not independently verified."
+        "Ten existing static weapon parts replaced with hollow machined Horizon, rotary and Hellstorm housings; approved shell and transformation tracks retained.",
+        "Nine independent actuator groups follow existing charge, spool and lock states; retract in compact or blocked flight.",
+        "Three new 1024px albedo, normal and metallic/smoothness maps for blackened steel.",
+        "41 scenario scripts passed; 780 aimed poses, 975 actuator/aim samples, and 800 combined weapon pair samples found no unintended contacts in those sampled checks. Live game performance and compatibility not independently verified.",
+        "Advance & Secure: Ctrl+Alt+Home orders a clear terrain hover point; Ctrl+Alt+Backspace resumes escort.",
+        "Bounded route, arrival/abort telemetry, station observation sweep, six-nozzle response and existing combat permissions retained."
       ],
       "new": true,
       "files": [
@@ -113,19 +114,29 @@
         "bastion",
         "invictus",
         "full arsenal hold",
-        "adaptive ordnance director"
+        "adaptive ordnance director",
+        "empyrean",
+        "judicator",
+        "advance and secure",
+        "mechanical sleeves",
+        "machined housings"
       ],
       "installation": [
         "Close game, launcher and server. Back up the SPT profile, plug-ins and settings.",
-        "Download the complete Monarch Bastion v0.1-H.0 ZIP and extract all files outside SPT. No separate packages are needed.",
+        "Download the complete Monarch Judicator v0.1-J.0 ZIP and extract all files outside SPT. No separate packages are needed.",
         "Run INSTALL.cmd, select the current SPT root and confirm OFFLINE. The installer checks supported target assemblies, compiles the DLL locally and automatically backs up the previous DLL before replacement. Existing config retained.",
         "Restart SPT. Deploy using Ctrl+Alt+N in an offline raid. Confirm Guardian, Titan and all weapons in a controlled test. Keep the backup until satisfied."
       ],
       "releaseStatus": "up-to-date",
-      "art": "art/sentinel-monarch-bastion-titan.webp",
+      "art": "art/sentinel-monarch-judicator-titan.webp",
       "artKind": "model",
-      "artCaption": "Actual Monarch Bastion authored 3D model, rendered in a studio. In-game lighting and poses differ.",
+      "artCaption": "Actual Monarch Judicator exported geometry in studio lighting; in-game materials and poses may differ.",
       "features": [
+        "Ten existing static weapon parts replaced with hollow machined Horizon, rotary and Hellstorm housings; approved shell and transformation tracks retained.",
+        "Nine independent actuator groups follow existing charge, spool and lock states; retract in compact or blocked flight.",
+        "Three new 1024px albedo, normal and metallic/smoothness maps for blackened steel.",
+        "Advance & Secure: Ctrl+Alt+Home orders a clear terrain hover point; Ctrl+Alt+Backspace resumes escort.",
+        "Bounded route, arrival/abort telemetry, station observation sweep, six-nozzle response and existing combat permissions retained.",
         "Full Overlord arsenal in stationary Hold: rotary opening, Hellstorm missile lock and flight, Event Horizon charge and flight, with existing permissions and clearance gates.",
         "Adaptive ordnance director screens unsuitable heavy openings and alternates after launches or deferrals; bounds stalled missile voice reservations.",
         "Bounded whole-hull pitch assist for Hold, retaining Invictus gimbal limits and stationary center.",
@@ -144,12 +155,12 @@
       ],
       "voiceShowcase": {
         "title": "Machina Vox / Complete Public Voice Pack",
-        "version": "0.1-H.0",
+        "version": "0.1-J.0",
         "label": "Complete public edition",
-        "publicVersion": "0.1-H.0",
+        "publicVersion": "0.1-J.0",
         "summary": "55 distinct approved Machina recordings are included, with matching fallback recordings. No separate voice download or activation purchase.",
-        "art": "art/sentinel-monarch-bastion-titan.webp",
-        "artCaption": "Actual Monarch Bastion authored 3D model, rendered in a studio. In-game lighting and poses differ.",
+        "art": "art/sentinel-monarch-judicator-titan.webp",
+        "artCaption": "Actual Monarch Judicator exported geometry in studio lighting; in-game materials and poses may differ.",
         "stats": [
           {
             "value": "55",
@@ -243,19 +254,19 @@
         ],
         "profiles": [
           {
-            "version": "0.1-H.0",
-            "name": "Machina Vox (Monarch Bastion)",
+            "version": "0.1-J.0",
+            "name": "Machina Vox (Monarch Judicator)",
             "availability": "Included in complete public ZIP",
             "detail": "New robotic spoken lines; optional mature commentary remains opt-in. Standard tactical, medical and navigation cues included."
           },
           {
-            "version": "0.1-H.0",
+            "version": "0.1-J.0",
             "name": "Abyssal / Archon fallback profiles",
             "availability": "Included in complete public ZIP",
             "detail": "Fallback recordings synchronized with the new voice."
           },
           {
-            "version": "0.1-H.0",
+            "version": "0.1-J.0",
             "name": "Custom recordings",
             "availability": "Supported for all users",
             "detail": "IMPORT-VOICES.cmd recognizes all 55 slots. Enable UseExternalVoiceOverrides intentionally."
@@ -269,7 +280,7 @@
         "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.",
         "privacy": "Public release approved by ZevRo. All current recorded voice cues and Sentinel functionality are bundled."
       },
-      "downloadPage": "downloads/sentinel-monarch-bastion.html"
+      "downloadPage": "downloads/sentinel-monarch-judicator.html"
     },
     {
       "name": "Sovereign Hitmarker",
@@ -1941,6 +1952,36 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel",
+        "version": "0.1-J.0",
+        "date": "2026-12-11",
+        "title": "Monarch Judicator",
+        "kind": "Complete public release",
+        "summary": "Sentinel Monarch Judicator — complete autonomous companion with machined weapon housings, nine moving weapon assemblies, new 1024px metal textures, the swept Titan shell, Advance & Secure command, full arsenal in Hold and 55 approved robotic voice cues.",
+        "changes": [
+          "Ten existing static weapon parts replaced with hollow machined Horizon, rotary and Hellstorm housings; approved shell and transformation tracks retained.",
+          "Nine independent actuator groups follow existing charge, spool and lock states; retract in compact or blocked flight.",
+          "Three new 1024px albedo, normal and metallic/smoothness maps for blackened steel.",
+          "41 scenario scripts passed; 780 aimed poses, 975 actuator/aim samples, and 800 combined weapon pair samples found no unintended contacts in those sampled checks. Live game performance and compatibility not independently verified."
+        ],
+        "private": false,
+        "includedInCurrent": true
+      },
+      {
+        "module": "Sentinel",
+        "version": "0.1-I.0",
+        "date": "2026-12-11",
+        "title": "Monarch Empyrean",
+        "kind": "Complete public release",
+        "summary": "Player-directed Advance & Secure command and bounded flight route with secured Hold.",
+        "changes": [
+          "Advance & Secure: Ctrl+Alt+Home orders a clear terrain hover point; Ctrl+Alt+Backspace resumes escort.",
+          "Bounded route, arrival/abort telemetry, station observation sweep, six-nozzle response and existing combat permissions retained."
+        ],
+        "private": false,
+        "includedInCurrent": true
+      },
       {
         "module": "Sentinel",
         "version": "0.1-H.0",
