@@ -7,7 +7,9 @@
   function focusSearch() {
     if (isDialogOpen()) return;
     menu.open = false;
-    byId("collection").scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    if(location.hash!=="#collection") location.hash="collection";
+    activateHash(true);
+    byId("collection").scrollIntoView({block:"start",behavior:"instant"});
     field.focus({preventScroll:true});
     field.select();
   }
@@ -47,16 +49,28 @@
   applyView(preferred, false);
   byId("ops-grid").addEventListener("click", () => applyView("grid", true));
   byId("ops-list").addEventListener("click", () => applyView("list", true));
-  const links = [...document.querySelectorAll(".ops-nav-links a[href^='#']")];
-  const setCurrent = active => links.forEach(link => {
-    if (link === active) link.setAttribute("aria-current","location");
-    else link.removeAttribute("aria-current");
-  });
-  for (const link of links) link.addEventListener("click", () => setCurrent(link));
-  const activateHash = () => {
-    const active = links.find(link => link.getAttribute("href")===location.hash);
-    if (active) setCurrent(active);
-  };
-  window.addEventListener("hashchange", activateHash);
-  activateHash();
+  // Workspace routing preserves deep links, browser history and all existing dialogs.
+  const links=[...document.querySelectorAll(".ops-nav-links a[href^='#']")];
+  const panels=[...document.querySelectorAll("main > [data-workspace]")];
+  const titles={overview:"Command overview",collection:"Module arsenal",deployment:"Deployment center",manuals:"Field manual library"};
+  function activateHash(scroll=false){
+    const id=location.hash.slice(1)||"overview";
+    const target=byId(id);
+    const key=target?.closest("[data-workspace]")?.dataset.workspace||"overview";
+    document.documentElement.dataset.workspace=key;
+    for(const panel of panels) panel.hidden=panel.dataset.workspace!==key;
+    byId("workspace-title").textContent=titles[key];
+    const route=id==="compatibility-advisory"?"compatibility-advisory":key==="deployment"?"launchpad":key==="manuals"?"manual-directory":key;
+    for(const link of links){
+      if(link.getAttribute("href")==="#"+route)link.setAttribute("aria-current","page");
+      else link.removeAttribute("aria-current");
+    }
+    if(scroll){
+      if(["overview","collection","launchpad","manual-directory"].includes(id)||!target)window.scrollTo({top:0,behavior:"instant"});
+      else requestAnimationFrame(()=>target.scrollIntoView({block:"start",behavior:"instant"}));
+    }
+  }
+  window.addEventListener("hashchange",()=>activateHash(true));
+  for(const link of links) link.addEventListener("click",()=>{if(link.hash===location.hash)activateHash(true)});
+  activateHash(!!location.hash);
 })();

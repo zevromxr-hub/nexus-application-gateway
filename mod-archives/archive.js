@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),selected=new Set(),sessionMedia=new Map();
 let catalog,rows=[],targetThumb=null,renderGeneration=0,backgroundGeneration=0,backgroundUrl=null,thumbCleanups=[],activeBackground=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const defaults={opacity:40,fit:'cover',motion:reduced.matches?'off':'hover',backgroundMotion:!reduced.matches,snow:!reduced.matches};
+const defaults={opacity:40,fit:'cover',motion:reduced.matches?'off':'hover',backgroundMotion:!reduced.matches,snow:false};
 let prefs={...defaults};try{const p=JSON.parse(localStorage.getItem('zev.archive.media.v2')||'{}');prefs={...defaults,...p};}catch{}
 prefs.opacity=Math.max(0,Math.min(85,Number(prefs.opacity)||0));if(!['cover','contain'].includes(prefs.fit))prefs.fit='cover';if(!['hover','visible','off'].includes(prefs.motion))prefs.motion=defaults.motion;
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
