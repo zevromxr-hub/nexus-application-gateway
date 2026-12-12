@@ -5,17 +5,18 @@
   "target": "Offline solo SPT 4.1.6",
   "releases": [
     {
-      "name": "Sentinel Genesis",
-      "version": "0.40.0",
+      "name": "Sentinel",
+      "version": "0.1-D.0",
       "category": "Powers",
-      "description": "Complete public Sentinel: Monarch Masterwork redesign, articulated Titan form, natural escort, Phantom Ascension, Omniscience, Trinity arsenal, Aegis and Guardian, plus 55 approved robotic voice cues. Standalone for offline solo SPT.",
-      "status": "Complete public release / Monarch Masterwork",
+      "description": "Sentinel Monarch Obsidian — the rebuilt autonomous companion for offline solo SPT. Blackened steel, integrated armory, articulated Titan crown, natural escort, adaptive flight, Guardian, Trinity Arsenal and 55 approved robotic voice cues. Complete public baseline.",
+      "status": "Complete public rebuild / Monarch Obsidian",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.",
       "tutorial": [
         "Deploy/recall: Ctrl+Alt+N. Starts Passive. Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor. F12 > 05 | Combat > ModeSelector directly selects mode.",
-        "Titan: select Overlord; F12 > 32 | Titan Protocol > Enabled ON. The Monarch chassis deploys automatically, retracts when leaving Overlord, and folds in confined flight. Cosmetic only; protection and weapon values unchanged.",
+        "Titan: select Overlord; F12 > 32 | Titan Protocol > Enabled ON. The Obsidian crown deploys automatically, retracts when leaving Overlord, and folds in confined flight. Cosmetic armor; protection and weapon values retain their configured behavior.",
+        "Blackened armor and crown: F12 > 44 | Monarch Obsidian > BlackCrown ON (default). Recall/redeploy after changing appearance settings.",
         "Guardian: Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive while deployed. Look for GUARDIAN ONLINE. Recall/raid exit/redeploy resets OFF. Aegis Enabled controls visuals only. Guardian protects only within range and with clear path.",
         "Escort: Ctrl+Alt+, cycles formations, Ctrl+Alt+. holds/resumes. Vanguard default is front-right escort with visual scans; compact movement helps with narrow passages.",
         "Trinity: in Overlord, F12 > 25 | Trinity Arsenal > AutomaticRotation on. Rotary opening, alternating available Hellstorm and Event Horizon weapons. Ctrl+Alt+End manually requests Horizon; targeting, clearance and cooldown gates remain.",
@@ -28,10 +29,10 @@
         "Omniscience: F12 > 34 | Omniscience Protocol > Enabled. In Passive, confirmed hostile near-owner fire can trigger a read-only warning. Watch OMNISCIENCE, bearing/range and classification on the Command Deck. No fire authorization.",
         "Phantom Ascension: F12 > 35 | Phantom Ascension. Watch DETOUR and EVADE counters; evasion requires a specific unobstructed trajectory and multiple safety gates. Zero events do not prove a fault.",
         "Neural Overdrive: F12 > 33 | Neural Overdrive. PriorityScan and BatchArsenalMeshes default ON; redeploy for batching changes. Enable PerformanceHUD in 16 | Sovereign Core to see scan probes, CPU time and renderer reductions.",
-        "Read sentinel-full-field-manual.txt or the included START-HERE.txt for all current and historical mechanics, detailed settings and troubleshooting. Historical private labels are superseded by the complete public release."
+        "See the complete field manual and included START-HERE.txt for current setup, controls and troubleshooting."
       ],
       "troubleshooting": [
-        "Titan unavailable: deploy in raid, choose Overlord, ensure F12 > 32 | Titan Protocol > Enabled ON; confirm installed version v0.40.0. Monarch compact folding is intentional; report unexpected base-shell reappearance or clipping.",
+        "Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-D.0. Compact folding is intentional; report unexpected shell changes or clipping.",
         "Guardian does not toggle: deploy first. Use Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive. Check hotkey conflict, range and clear path. The Aegis presentation toggle does not arm Guardian.",
         "No new voice: check UseMachinaVoice, master ActionVoice and volume. Disable UseExternalVoiceOverrides unless you want your own local WAVs. Optional mature speech requires opt-in.",
         "Installer/raid issue: run DIAGNOSTICS.cmd and check BepInEx/LogOutput.log. Verify exact supported version, and restore backed-up DLL if needed. Latest build has static/model validation only."
@@ -44,168 +45,20 @@
       ],
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
-      "rollback": "Close SPT and restore the automatic prior DLL backup. The complete v0.26.0 build and earlier public recovery versions remain available.",
-      "note": "Complete cumulative public source installer. 32 static/modeled checks passed; visual review by ZevRo. Live compilation, gameplay and compatibility of v0.40.0 with third-party mods remain unverified. Offline solo only.",
-      "filename": "PROXIMUS-SENTINEL-v0.40.0-MONARCH-MASTERWORK.zip",
-      "bytes": 105403094,
-      "sha256": "90b49d74a0b0052bf05f61ec7b14c1cec173168f03b8fb42c1c40e3fa8ab024e",
-      "history": [
-        {
-          "version": "0.26.0",
-          "filename": "PROXIMUS-SENTINEL-v0.26.0-OMNISCIENCE-ASCENSION.zip",
-          "bytes": 36207213,
-          "sha256": "3e4ea62cf86c97ece73c01b80985ec09228d2aa5439bbf63189593e68a690a55",
-          "downloadPage": "downloads/sentinel-omniscience-ascension.html"
-        },
-        {
-          "version": "0.23.0",
-          "filename": "PROXIMUS-SENTINEL-v0.23.0-TITAN-EXOSKELETON.zip",
-          "bytes": 36056067,
-          "sha256": "2f4f0462a880d1f702748f1818f7649cf83c35509bb59ec445201e1b647b8f41",
-          "downloadPage": "downloads/sentinel-titan-exoskeleton.html"
-        },
-        {
-          "version": "0.10.0",
-          "filename": "PROXIMUS-SENTINEL-v0.10.0-ABYSSAL-CONSCIOUSNESS.zip",
-          "bytes": 7972052,
-          "sha256": "d4dcab970eaf7c7c2b141740ca126f900d62ba9aa21da2fdc361af8b460e4177"
-        },
-        {
-          "version": "0.9.1",
-          "filename": "PROXIMUS-SENTINEL-v0.9.1-SOVEREIGN-CORE.zip",
-          "bytes": 3524062,
-          "sha256": "af5f5f0167d08749c8b2cc1abf115b78fd9c48ca881b673fd5d207366a96899d"
-        },
-        {
-          "version": "0.9.0",
-          "filename": "PROXIMUS-SENTINEL-v0.9.0-ORBITAL-WATCH.zip",
-          "bytes": 3522601,
-          "sha256": "3a1349d292a14e392665f07c922d4bff60e0fbc11b0b7cac761e5c3a7359663c"
-        },
-        {
-          "version": "0.8.0",
-          "filename": "PROXIMUS-SENTINEL-v0.8.0-CATACLYSM.zip",
-          "bytes": 3520075,
-          "sha256": "29fb3ea5abf1c896fb4dc9c04e919714ebc47a7b77f702a9d85995956571f908"
-        },
-        {
-          "version": "0.7.0",
-          "filename": "PROXIMUS-SENTINEL-v0.7.0-BREACH.zip",
-          "bytes": 1750318,
-          "sha256": "dc79d8ab1c7200d019bffda0e32243834f64b4d8a28fe4246e52af8ef9da192e"
-        },
-        {
-          "version": "0.6.2",
-          "filename": "PROXIMUS-SENTINEL-v0.6.2-IRON-COMMAND.zip",
-          "bytes": 1755269,
-          "sha256": "96757f276436a1827425b5afe69151364fb5d88a8aa7bafc3f84084f3369f499"
-        },
-        {
-          "version": "0.6.1",
-          "filename": "PROXIMUS-SENTINEL-v0.6.1-DARK-SIGNAL.zip",
-          "bytes": 1827907,
-          "sha256": "31b2091d1842976c340d71fa4fa1870f32abb7786b14a6795c695bdd72c1c767"
-        },
-        {
-          "version": "0.6.0",
-          "filename": "PROXIMUS-SENTINEL-v0.6.0-DREADWING.zip",
-          "bytes": 1797567,
-          "sha256": "b4af01b9b819adc1c7d43154c0cc13636748738f1c4b9817cceccf1d256a2972"
-        },
-        {
-          "version": "0.5.1",
-          "filename": "PROXIMUS-SENTINEL-v0.5.1-INFERNO.zip",
-          "bytes": 1867309,
-          "sha256": "f5a8e5b1ce5f2d8a0ac1dea4b47093938a7d9b10d1ed821c75d4563be98edfb0"
-        },
-        {
-          "version": "0.5.0",
-          "filename": "PROXIMUS-SENTINEL-v0.5.0-HELLSTORM.zip",
-          "bytes": 1548594,
-          "sha256": "16e3cbbdaac1826071211e11624e8b45283fd5e197535f2999022ac256e00343"
-        },
-        {
-          "version": "0.4.6",
-          "filename": "PROXIMUS-SENTINEL-v0.4.6-RESONANCE.zip",
-          "bytes": 1433568,
-          "sha256": "0d2a75c3145108f01c2ac35d066e604ea93eee4fd6de5d556d1f29817fee5f24"
-        },
-        {
-          "version": "0.4.5",
-          "filename": "PROXIMUS-SENTINEL-v0.4.5-THRESHOLD.zip",
-          "bytes": 1298964,
-          "sha256": "b0ca23df6197aa1a17f80409227d8206ec92c77dba5117345df841ead19883b0"
-        },
-        {
-          "version": "0.4.4",
-          "filename": "PROXIMUS-SENTINEL-v0.4.4-COUNTERMEASURE.zip",
-          "bytes": 1304918,
-          "sha256": "55da17c20f50f6170a2b62fb8c918241cfce521701b7092897f0f44c7b218ce7"
-        },
-        {
-          "version": "0.4.3",
-          "filename": "PROXIMUS-SENTINEL-v0.4.3-HELLFIRE.zip",
-          "bytes": 1260833,
-          "sha256": "ac306da456a2575b801a768bb3408053c9152ba85f03d6d7ce2de2c69233f1cf"
-        },
-        {
-          "version": "0.4.2",
-          "filename": "PROXIMUS-SENTINEL-v0.4.2-THUNDERSTRIKE.zip",
-          "bytes": 1838904,
-          "sha256": "64eba3b183f870677d3a6c0b84453388be12142d2e1a4332c1048d813a841ee7"
-        },
-        {
-          "version": "0.4.1",
-          "filename": "PROXIMUS-SENTINEL-v0.4.1-RAVEN-STABILIZATION.zip",
-          "bytes": 2812244,
-          "sha256": "6792f53b222ab61872135426d53e82f6f0c91a682e43045204133fb1ab71f2d1"
-        },
-        {
-          "version": "0.4.0",
-          "filename": "PROXIMUS-SENTINEL-v0.4.0-RAVEN-PROTOCOL.zip",
-          "bytes": 1816445,
-          "sha256": "420b485dd3160b445ac457104aecb1f0ae5d5b8203353ac74c10add0ae76cead"
-        },
-        {
-          "version": "0.3.1",
-          "filename": "PROXIMUS-SENTINEL-v0.3.1-ROTARY-THUNDER.zip",
-          "bytes": 1160155,
-          "sha256": "f82cc2c04fbad96b14c578171e0822e03aa7f839993deaaf6c045111c3866a32"
-        },
-        {
-          "version": "0.3.0",
-          "filename": "PROXIMUS-SENTINEL-v0.3.0-HUNTER-PROTOCOL.zip",
-          "bytes": 1002064,
-          "sha256": "5be84666570d714143e4b7d57058f83f385305f325128d7bd20d820d36a0a6be"
-        },
-        {
-          "version": "0.2.1",
-          "filename": "PROXIMUS-SENTINEL-v0.2.1-COMMAND-STABILITY.zip",
-          "bytes": 550495,
-          "sha256": "7f9cf903becbe8eb0cad7e28724ea95dd6177c2f041d74d90de6586ba2fa895e"
-        },
-        {
-          "version": "0.2.0",
-          "filename": "PROXIMUS-SENTINEL-v0.2.0-COMBAT-ASCENSION.zip",
-          "bytes": 556550,
-          "sha256": "65971dea6aa5933cef9dc13122ea8e81def3c78736501e4aaea38b873e8496a9"
-        },
-        {
-          "version": "0.1.0",
-          "filename": "PROXIMUS-SENTINEL-v0.1.0-GENESIS.zip",
-          "bytes": 471666,
-          "sha256": "a76960684175adc6b1cc886e95a8982ed7202c3fef49b6e1ae37a0ba8a38ca85"
-        }
-      ],
+      "rollback": "Close SPT and restore the installer’s automatic local DLL backup if needed. The public archive contains the current complete build only.",
+      "note": "First public release of the rebuilt Sentinel line. 35 static/model scenario scripts passed; appearance approved by ZevRo. Live compilation, gameplay, performance and third-party compatibility are not independently verified. Offline solo only.",
+      "filename": "PROXIMUS-SENTINEL-v0.1-D.0-MONARCH-OBSIDIAN.zip",
+      "bytes": 162860682,
+      "sha256": "20e1da5638876d1a752d38708f8d042276f2abb3a20f110a5ad3455de879af78",
+      "history": [],
       "changes": [
-        "Monarch Masterwork: all 18 replacement mesh groups remodeled with deep beveled ceramic armor, recessed seams, sculpted shoulders, tapered engine housings and a reshaped keel.",
-        "Integrated canted Hellstorm launcher bays retain six actual payload cells; revised Horizon collar and rotary mounts improve visual clearances.",
-        "Six refreshed 512×512 surface maps; eight exact mirrored mesh pairs; 42,132 triangles (about 14% fewer than Rebirth).",
-        "Revised shoulder deployment path, preserved staged transformation aura and compact folding; standard form restores its original mounts and mesh.",
-        "Modeled validation: 31 Python regressions and one Blender triangle-intersection check; 53 deployment poses, 101 actuator samples and 80 sampled rotary aim/spin combinations passed. Live compilation, raid and all-angle clipping are not verified.",
-        "Natural escort motion, Phantom Drive and Ascendancy reactor, Trinity arsenal and Guardian retained from the cumulative development line.",
-        "55 distinct recorded Machina cues with matching fallback voices. The three retired bonus cues are not included in this package. No external voice pack required.",
-        "Full source installer, diagnostics, art, original audio and regression tests included; no separate earlier installation required."
+        "Monarch Obsidian introduces the rebuilt Sentinel airframe as the public release baseline.",
+        "Blackened forged steel and machined gunmetal: six baked 1024 × 1024 albedo, normal and metallic/smoothness maps.",
+        "Four hinged plates form a deployed Titan crown, with forward swept armor and Titan-only amber ignition inlays.",
+        "59 animated nodes and 142,560 triangles; 61 neutral animation samples, six launcher lips and 21 sampled armor clearance checks passed.",
+        "Standard and Titan forms, compact flight, natural escort, hold tracking, Trinity Arsenal, Guardian and transformation effects included.",
+        "Complete standalone source installer with 55 approved recorded cues, diagnostic tools and art assets.",
+        "35 static/model scenario scripts passed; ZevRo approved the appearance. No independent live compilation, gameplay or third-party compatibility certification."
       ],
       "new": true,
       "files": [
@@ -220,170 +73,52 @@
         "guardian",
         "escort",
         "companion",
-        "genesis",
-        "rotor",
-        "follow",
-        "hold",
-        "combat ascension",
-        "assault",
-        "interceptor",
-        "overlord",
-        "juggernaut",
-        "ion cannon",
-        "command stability",
-        "insert",
-        "diagnostics",
-        "hunter protocol",
-        "rotary cannon",
-        "pursuit",
-        "incoming fire",
-        "flanking",
-        "rotary thunder",
-        "gatling",
-        "gun audio",
-        "spool",
-        "motor",
-        "gun sound",
-        "raven",
-        "raven protocol",
-        "suppressor",
-        "suppression",
-        "nonlethal",
-        "supportonly",
-        "blue tracers",
-        "overlord nerf",
-        "raven stabilization",
-        "firing perch",
-        "suppression window",
-        "thunderstrike",
-        "muzzle flash",
-        "wind up",
-        "spin up",
-        "rotary growl",
-        "hellfire",
-        "breadcrumb",
-        "escort routing",
-        "mechanical windup",
-        "threshold",
-        "doorway",
-        "compact flight",
-        "drone-line",
-        "rotary mix",
-        "cadence",
-        "resonance",
-        "rotary loop",
-        "custom gun audio",
-        "burst tail",
-        "hellstorm",
-        "rocket",
-        "rocket pods",
-        "missile",
-        "explosion",
-        "blast damage",
-        "rocket cooldown",
-        "rocket volume",
-        "inferno",
-        "missile launch",
-        "fireball",
-        "rocket audio",
-        "cinematic blast damage",
-        "dreadwing",
-        "deployment voice",
-        "zevro drone",
-        "ready to decimate",
-        "muzzle anchor",
-        "warframe",
-        "rocket cell",
-        "dark signal",
-        "target rich environment detected",
-        "iron command",
-        "abyss command",
-        "military ai voice",
-        "cataclysm",
-        "abyss command",
-        "action voice",
-        "voice lines",
-        "colored tracers",
-        "blast power",
-        "allaiinblast",
-        "pressure flash",
-        "orbital watch",
-        "orbit",
-        "independent patrol",
-        "scan sweep",
-        "missile travel speed",
-        "machina ascendant",
-        "machina",
-        "abyssal archon",
-        "abyssal consciousness",
-        "voice profile",
-        "personality",
-        "medical reminders",
-        "travel dialogue",
-        "custom voice",
-        "voice cues",
-        "machina command",
-        "combat commitment",
-        "voice before weapons",
-        "gatling first",
-        "rocket announcement",
-        "machina vanguard",
-        "voice before pursuit",
-        "announce then pursue",
-        "pre-pursuit",
-        "machina onslaught",
-        "continuous encounter",
-        "encounter clearance",
-        "encounter continuity",
-        "multi-target engagement",
-        "titan exoskeleton",
+        "monarch",
+        "obsidian",
+        "black steel",
+        "titan",
         "titan protocol",
-        "titan masterwork",
+        "rotary cannon",
+        "hold",
+        "overlord",
+        "interceptor",
+        "assault",
+        "passive",
+        "suppressor",
         "phantom drive",
-        "aegis ascendant",
-        "horizon annihilation",
-        "event horizon",
-        "singularity",
-        "trinity arsenal",
-        "vanguard formation",
-        "machina command deck",
-        "public complete",
-        "field utility",
-        "omniscience",
         "phantom ascension",
+        "aegis ascendant",
+        "event horizon",
+        "horizon annihilation",
+        "trinity arsenal",
+        "hellstorm",
+        "machina voice",
+        "omniscience",
+        "singularity",
         "neural overdrive",
-        "titan apex",
-        "standard armory",
-        "evasion",
-        "detour",
-        "threat reports",
-        "render batching",
-        "55 voice cues",
-        "monarch masterwork",
-        "dread monarch",
-        "monarch rebirth"
+        "field utility",
+        "compact flight",
+        "voice cues",
+        "reactor",
+        "transformation"
       ],
       "installation": [
         "Close game, launcher and server. Back up the SPT profile, plug-ins and settings.",
-        "Download the single Monarch Masterwork v0.40.0 ZIP and extract all files outside SPT. No earlier package is needed.",
+        "Download the complete Monarch Obsidian v0.1-D.0 ZIP and extract all files outside SPT. No separate packages are needed.",
         "Run INSTALL.cmd, select the current SPT root and confirm OFFLINE. The installer checks supported target assemblies, compiles the DLL locally and automatically backs up the previous DLL before replacement. Existing config retained.",
         "Restart SPT. Deploy using Ctrl+Alt+N in an offline raid. Confirm Guardian, Titan and all weapons in a controlled test. Keep the backup until satisfied."
       ],
       "releaseStatus": "up-to-date",
-      "art": "art/sentinel-monarch-masterwork-preview.webp",
+      "art": "art/sentinel-monarch-obsidian-titan.webp",
       "artKind": "model",
-      "artCaption": "Actual packaged Monarch Masterwork mesh, rendered in a studio. Runtime lighting and poses differ.",
-      "originalArt": "art/sentinel-raven.webp",
-      "originalCaption": "Earlier Raven Protocol model remains available in archived releases.",
+      "artCaption": "Actual Monarch Obsidian authored 3D model, rendered in a studio. In-game lighting and poses differ.",
       "features": [
-        "Monarch Masterwork: all 18 replacement mesh groups remodeled with deep beveled ceramic armor, recessed seams, sculpted shoulders, tapered engine housings and a reshaped keel.",
-        "Integrated canted Hellstorm launcher bays retain six actual payload cells; revised Horizon collar and rotary mounts improve visual clearances.",
-        "Six refreshed 512×512 surface maps; eight exact mirrored mesh pairs; 42,132 triangles (about 14% fewer than Rebirth).",
-        "Revised shoulder deployment path, preserved staged transformation aura and compact folding; standard form restores its original mounts and mesh.",
-        "Modeled validation: 31 Python regressions and one Blender triangle-intersection check; 53 deployment poses, 101 actuator samples and 80 sampled rotary aim/spin combinations passed. Live compilation, raid and all-angle clipping are not verified.",
-        "Natural escort motion, Phantom Drive and Ascendancy reactor, Trinity arsenal and Guardian retained from the cumulative development line.",
-        "55 distinct recorded Machina cues with matching fallback voices. The three retired bonus cues are not included in this package. No external voice pack required.",
-        "Full source installer, diagnostics, art, original audio and regression tests included; no separate earlier installation required.",
+        "Monarch Obsidian introduces the rebuilt Sentinel airframe as the public release baseline.",
+        "Blackened forged steel and machined gunmetal: six baked 1024 × 1024 albedo, normal and metallic/smoothness maps.",
+        "Four hinged plates form a deployed Titan crown, with forward swept armor and Titan-only amber ignition inlays.",
+        "59 animated nodes and 142,560 triangles; 61 neutral animation samples, six launcher lips and 21 sampled armor clearance checks passed.",
+        "Standard and Titan forms, compact flight, natural escort, hold tracking, Trinity Arsenal, Guardian and transformation effects included.",
+        "Complete standalone source installer with 55 approved recorded cues, diagnostic tools and art assets.",
         "Omniscience Protocol: read-only near-owner hostile shot reports even in Passive; verifies live in-range hostile identity and displays observed attack bearing, range, close/occluded contact and threat pressure. Reports expire after three seconds; optional existing robotic warning.",
         "Phantom Ascension: up to six two-leg detour candidates, clearance-checked response within existing speed caps, acceleration banking and short conditional evasions. Guardian, hold, compact/support modes and weapon commitments take precedence.",
         "Neural Overdrive: 128-slot nearest-first scanner, rotating obstruction fallback and up to 24 visibility candidates per scan; immediate idle scan wake on incoming fire. Optional scan timing and renderer telemetry.",
@@ -396,12 +131,12 @@
       ],
       "voiceShowcase": {
         "title": "Machina Vox / Complete Public Voice Pack",
-        "version": "0.40.0",
+        "version": "0.1-D.0",
         "label": "Complete public edition",
-        "publicVersion": "0.40.0",
-        "summary": "55 distinct approved Machina recordings are included; the same voice is used by legacy and Archon fallback recordings. Three retired bonus cues were removed. No separate voice download or activation purchase.",
-        "art": "art/sentinel-monarch-masterwork-preview.webp",
-        "artCaption": "Actual packaged Monarch Masterwork mesh, rendered in a studio. Runtime lighting and poses differ.",
+        "publicVersion": "0.1-D.0",
+        "summary": "55 distinct approved Machina recordings are included, with matching fallback recordings. No separate voice download or activation purchase.",
+        "art": "art/sentinel-monarch-obsidian-titan.webp",
+        "artCaption": "Actual Monarch Obsidian authored 3D model, rendered in a studio. In-game lighting and poses differ.",
         "stats": [
           {
             "value": "55",
@@ -495,19 +230,19 @@
         ],
         "profiles": [
           {
-            "version": "0.40.0",
-            "name": "Machina Vox (Monarch Masterwork)",
+            "version": "0.1-D.0",
+            "name": "Machina Vox (Monarch Obsidian)",
             "availability": "Included in complete public ZIP",
             "detail": "New robotic spoken lines; optional mature commentary remains opt-in. Standard tactical, medical and navigation cues included."
           },
           {
-            "version": "0.40.0",
+            "version": "0.1-D.0",
             "name": "Abyssal / Archon fallback profiles",
             "availability": "Included in complete public ZIP",
             "detail": "Fallback recordings synchronized with the new voice."
           },
           {
-            "version": "0.40.0",
+            "version": "0.1-D.0",
             "name": "Custom recordings",
             "availability": "Supported for all users",
             "detail": "IMPORT-VOICES.cmd recognizes all 55 slots. Enable UseExternalVoiceOverrides intentionally."
@@ -516,12 +251,12 @@
         "setup": [
           "New embedded Machina recordings are included; F12 > 19 | Machina Ascendant > UseMachinaVoice ON. UseExternalVoiceOverrides defaults OFF. Turn it on only for intentionally imported local recordings.",
           "F12 > 23 | Machina Voice Command: MatureDialogue is optional and defaults OFF. StreamSafe stops optional commentary. No external voice pack required.",
-          "Download current v0.40.0 for the entire recorded voice pack. Importing is unnecessary. Full voice scripts and cue manifest are in the ZIP."
+          "The current ZIP includes the full recorded voice pack, scripts and cue manifest. Importing is unnecessary."
         ],
         "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.",
-        "privacy": "Public release approved by ZevRo. All current recorded voice cues and Sentinel functionality are bundled; historical creator-only labels do not restrict the current package."
+        "privacy": "Public release approved by ZevRo. All current recorded voice cues and Sentinel functionality are bundled."
       },
-      "downloadPage": "downloads/sentinel-monarch-masterwork.html"
+      "downloadPage": "downloads/sentinel-monarch-obsidian.html"
     },
     {
       "name": "Sovereign Hitmarker",
@@ -2194,818 +1929,23 @@
     "title": "PROXIMUS Release Channel",
     "entries": [
       {
-        "module": "Sentinel Genesis",
-        "version": "0.40.0",
+        "module": "Sentinel",
+        "version": "0.1-D.0",
         "date": "2026-12-11",
-        "title": "MONARCH MASTERWORK",
-        "kind": "Complete public release",
-        "summary": "The consolidated Monarch visual overhaul: sculpted chassis, integrated armory, revised clearances, six material maps and 55 current voice cues. 32 static/modeled checks passed; runtime testing remains pending.",
+        "title": "MONARCH OBSIDIAN",
+        "kind": "Complete public rebuild",
+        "summary": "The first public release of rebuilt Sentinel. Forged black-metal finish, articulated Titan crown and complete companion systems; 35 static/model checks passed. Appearance approved by ZevRo.",
         "changes": [
-          "Monarch Masterwork: all 18 replacement mesh groups remodeled with deep beveled ceramic armor, recessed seams, sculpted shoulders, tapered engine housings and a reshaped keel.",
-          "Integrated canted Hellstorm launcher bays retain six actual payload cells; revised Horizon collar and rotary mounts improve visual clearances.",
-          "Six refreshed 512×512 surface maps; eight exact mirrored mesh pairs; 42,132 triangles (about 14% fewer than Rebirth).",
-          "Revised shoulder deployment path, preserved staged transformation aura and compact folding; standard form restores its original mounts and mesh.",
-          "Modeled validation: 31 Python regressions and one Blender triangle-intersection check; 53 deployment poses, 101 actuator samples and 80 sampled rotary aim/spin combinations passed. Live compilation, raid and all-angle clipping are not verified.",
-          "Natural escort motion, Phantom Drive and Ascendancy reactor, Trinity arsenal and Guardian retained from the cumulative development line.",
-          "55 distinct recorded Machina cues with matching fallback voices. The three retired bonus cues are not included in this package. No external voice pack required.",
-          "Full source installer, diagnostics, art, original audio and regression tests included; no separate earlier installation required."
+          "Monarch Obsidian introduces the rebuilt Sentinel airframe as the public release baseline.",
+          "Blackened forged steel and machined gunmetal: six baked 1024 × 1024 albedo, normal and metallic/smoothness maps.",
+          "Four hinged plates form a deployed Titan crown, with forward swept armor and Titan-only amber ignition inlays.",
+          "59 animated nodes and 142,560 triangles; 61 neutral animation samples, six launcher lips and 21 sampled armor clearance checks passed.",
+          "Standard and Titan forms, compact flight, natural escort, hold tracking, Trinity Arsenal, Guardian and transformation effects included.",
+          "Complete standalone source installer with 55 approved recorded cues, diagnostic tools and art assets.",
+          "35 static/model scenario scripts passed; ZevRo approved the appearance. No independent live compilation, gameplay or third-party compatibility certification."
         ],
         "private": false,
         "includedInCurrent": false
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.26.0",
-        "date": "2026-12-10",
-        "title": "OMNISCIENCE ASCENSION",
-        "kind": "Complete public release",
-        "summary": "Omniscience Protocol: read-only near-owner hostile shot reports even in Passive; verifies live in-range hostile identity and displays observed attack bearing, range, close/occluded contact and threat pressure. Reports expire after three seconds; optional existing robotic warning. Phantom Ascension: up to six two-leg detour candidates, clearance-checked response within existing speed caps, acceleration banking and short conditional evasions. Guardian, hold, compact/support modes and weapon commitments take precedence. All prior systems, 58 recorded cues and cumulative assets included. ZevRo confirmed seeing new telemetry and behaviors in raid; 16 static/modeled suites passed.",
-        "changes": [
-          "Omniscience Protocol: read-only near-owner hostile shot reports even in Passive; verifies live in-range hostile identity and displays observed attack bearing, range, close/occluded contact and threat pressure. Reports expire after three seconds; optional existing robotic warning.",
-          "Phantom Ascension: up to six two-leg detour candidates, clearance-checked response within existing speed caps, acceleration banking and short conditional evasions. Guardian, hold, compact/support modes and weapon commitments take precedence.",
-          "All prior systems, 58 recorded cues and cumulative assets included. ZevRo confirmed seeing new telemetry and behaviors in raid; 16 static/modeled suites passed."
-        ],
-        "private": false,
-        "includedInCurrent": false
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.25.0",
-        "date": "2026-12-10",
-        "title": "NEURAL OVERDRIVE",
-        "kind": "Development milestone / included in current release",
-        "summary": "Neural Overdrive: 128-slot nearest-first scanner, rotating obstruction fallback and up to 24 visibility candidates per scan; immediate idle scan wake on incoming fire. Optional scan timing and renderer telemetry. Render efficiency: rigid arsenal mesh batching by material, estimated 69 mounted renderers removed if batches succeed. Settled Titan armor avoids redundant transform updates. Actual FPS varies.",
-        "changes": [
-          "Neural Overdrive: 128-slot nearest-first scanner, rotating obstruction fallback and up to 24 visibility candidates per scan; immediate idle scan wake on incoming fire. Optional scan timing and renderer telemetry.",
-          "Render efficiency: rigid arsenal mesh batching by material, estimated 69 mounted renderers removed if batches succeed. Settled Titan armor avoids redundant transform updates. Actual FPS varies.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.24.1",
-        "date": "2026-12-10",
-        "title": "STANDARD ARMORY",
-        "kind": "Development milestone / included in current release",
-        "summary": "Standard Armory: full six-cell missile rack and dorsal Horizon cannon stay physically mounted in all five modes when enabled; only Overlord can fire heavy ordnance. Real reload visuals retained.",
-        "changes": [
-          "Standard Armory: full six-cell missile rack and dorsal Horizon cannon stay physically mounted in all five modes when enabled; only Overlord can fire heavy ordnance. Real reload visuals retained.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.24.0",
-        "date": "2026-12-10",
-        "title": "TITAN APEX",
-        "kind": "Development milestone / included in current release",
-        "summary": "Titan Apex: refined ceramic airframe, segmented nacelles, machined nozzle details, 22,400 new static detail triangles, six enhanced Phantom exhausts with white-hot cores and responsive visual vectoring. Titan Exoskeleton: 18 articulated assemblies, 95 material submeshes, 14,668 armor triangles, eight mirrored pairs and ten cosmetic pistons.",
-        "changes": [
-          "Titan Apex: refined ceramic airframe, segmented nacelles, machined nozzle details, 22,400 new static detail triangles, six enhanced Phantom exhausts with white-hot cores and responsive visual vectoring.",
-          "Titan Exoskeleton: 18 articulated assemblies, 95 material submeshes, 14,668 armor triangles, eight mirrored pairs and ten cosmetic pistons.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.23.0",
-        "date": "2026-12-10",
-        "title": "TITAN EXOSKELETON",
-        "kind": "Complete public release",
-        "summary": "Sculpted continuous loft armor, ten articulated pistons, 18 assemblies, 89 submeshes, 10,860 armor triangles, enhanced Titan exhaust and existing Masterwork finish maps. All systems and 58 voice recordings included.",
-        "changes": [
-          "Titan Exoskeleton: mirrored sculpted ceramic armor, 18 articulated assemblies, 89 material submeshes, 10,860 armor triangles and ten cosmetic pistons.",
-          "Titan Masterwork: 512px ceramic, normal and machined-metal maps, gold seams, amber/violet channels and rounded 64–96-sided weapon profiles.",
-          "Titan Protocol: automatic Overlord-only two-stage deployment, compact-flight retraction, reactive reactor and transformation sound.",
-          "Trinity Arsenal: automatic rotation of twin rotary cannons, six-cell Hellstorm missiles and the dorsal Event Horizon/Singularity cannon.",
-          "Horizon Annihilation: charged plasma, targeting beams, expanding collapse effects, four spatial sound cues and configurable final-collapse power; no map destruction.",
-          "Phantom Drive: six model-aligned ion exhausts, throttle/vectoring visuals, vapor wake and dynamic turbine audio.",
-          "Aegis Ascendant: independent Guardian, reactive energy projector, impact relay, shield reserve and absorbed-damage readouts.",
-          "Machina Command Deck: configurable HUD, combat counters, weapons/readiness, audio progress, formation, drive and Titan telemetry.",
-          "Complete new Machina voice pack: 58 unique recorded cues, plus 31 legacy and six Archon fallback recordings in the same voice; optional mature and rare travel dialogue.",
-          "Vanguard Formation: smooth front-right escort, visual scans, obstacle-conscious compact flight, hold, orbit and combat pursuit.",
-          "Five combat modes: Passive, Interceptor, Assault, Overlord and nonlethal Suppressor; Guardian independent of combat mode.",
-          "Field Utility: assigned extraction navigation and nearby aimed native access requests; no external module needed.",
-          "Adaptive Warframe and adaptive VFX: reactive visual mechanisms with reduced detail under low FPS; established weapon logic retained.",
-          "Installer, diagnostics, disable/rollback, full voice import tool, original art and runtime assets, source and regression tests included.",
-          "VALIDATION • Static and modeled checks passed; game compilation and actual in-raid rendering/weapon clearance pending.",
-          "AVAILABILITY • Complete public ZIP, no creator lock."
-        ],
-        "private": false,
-        "includedInCurrent": false
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.22.1",
-        "date": "2026-12-10",
-        "title": "TITAN MASTERWORK TEXTURE HOTFIX",
-        "kind": "Development milestone / included in current build",
-        "summary": "Correct mipmap upload of 512px finish textures; isolated material fallbacks prevent a failed map from disabling Titan.",
-        "changes": [
-          "Texture base-level upload then generated mipmaps.",
-          "No geometry or combat changes.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.22.0",
-        "date": "2026-12-10",
-        "title": "TITAN MASTERWORK",
-        "kind": "Development milestone / included in current build",
-        "summary": "Textured ceramic, metallic detail, mathematically mirrored components, two-stage movement and smoother rounded weapons.",
-        "changes": [
-          "Three 512px maps; eight mirrored assembly pairs.",
-          "64-sided rotary, 96-sided Horizon lip; original anchors retained.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.21.0",
-        "date": "2026-12-10",
-        "title": "TITAN REFORGE",
-        "kind": "Development milestone / included in current build",
-        "summary": "Original layered armor meshes, broad cuirass, radiator vanes, contoured nose and violet/amber conduits.",
-        "changes": [
-          "Overlord deployment; compact clamp.",
-          "Original weapon logic preserved.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.20.2",
-        "date": "2026-12-10",
-        "title": "GUARDIAN CONTROL HOTFIX",
-        "kind": "Development milestone / included in current build",
-        "summary": "Direct GuardianActive F12 live switch and reliable complete hotkey chord edge detection.",
-        "changes": [
-          "Ctrl+Alt+M or F12 > 03 | Guardian.",
-          "Recall resets Guardian OFF.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.20.1",
-        "date": "2026-12-10",
-        "title": "TITAN VOX",
-        "kind": "Development milestone / included in current build",
-        "summary": "All 58 spoken cues replaced with the new robotic voice. 31 legacy and six Archon fallback recordings also synchronized.",
-        "changes": [
-          "Optional mature and rare travel clips included.",
-          "External overrides disabled by default; import supports all 58.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.20.0",
-        "date": "2026-12-10",
-        "title": "TITAN PROTOCOL",
-        "kind": "Development milestone / included in current build",
-        "summary": "Automatic Overlord transformation, eighteen articulated 3D armor assemblies, reactive reactor and two spatial mechanical transformation cues.",
-        "changes": [
-          "1.25-second deployment, .95-second retraction defaults.",
-          "Compact flight clamps armor; purely visual, no changes to weapons or health.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.19.0",
-        "date": "2026-12-10",
-        "title": "PHANTOM DRIVE",
-        "kind": "Development milestone / included in current build",
-        "summary": "Six vectoring exhaust ports, textured ion plumes, short vapor wake, responsive turbine audio and measured speed telemetry.",
-        "changes": [
-          "Adaptive reduced detail and compact-flight behavior.",
-          "Existing flight speed and mechanics unchanged.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.18.0",
-        "date": "2026-12-10",
-        "title": "AEGIS ASCENDANT",
-        "kind": "Development milestone / included in current build",
-        "summary": "Reactive Guardian energy projector, hit rings, owner shockwave, spatial impact audio and absorbed-damage telemetry.",
-        "changes": [
-          "Standalone presentation, no new colliders or protection values.",
-          "Guardian operation remains independent.",
-          "AVAILABILITY • Documented in the historical v0.26.0 public release; intermediate ZIP not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.17.0",
-        "date": "2026-12-09",
-        "title": "HORIZON ANNIHILATION",
-        "kind": "Development milestone / Singularity effects and collapse power",
-        "summary": "An enhanced Event Horizon charge, discharge and collapse featuring inward electrical filaments, turbulent fireball billows, expanded pressure rings, burning ejecta and rolling dust. Remastered four-stage spatial sound and configurable final-collapse power.",
-        "changes": [
-          "CHARGE • Inward spiraling plasma, intensified emission, muzzle discharge and visible flight wake with existing 2.5-second charge intact.",
-          "COLLAPSE • Layered fireball, shock front, ember ejecta and extended visual aftermath. No map geometry destruction.",
-          "AUDIO • Four original remastered phase cues; 9.5-second bass and rolling-thunder collapse.",
-          "POWER • Configurable 1–3× final collapse multiplier, default 2.5×. Existing radius, line of sight, player/ally exclusion, pulse timing and cooldown unchanged.",
-          "CONTINUITY • Existing laser timing, targeting, weapon rotation, voice recordings, Vanguard Formation and Adaptive Warframe retained.",
-          "VALIDATION • Static regression, numerical scenario, media and archive checks passed. Target compilation and raid validation pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.16.0",
-        "date": "2026-12-09",
-        "title": "ADAPTIVE WARFRAME",
-        "kind": "Development milestone / reactive armor and reactor presentation",
-        "summary": "A self-contained visual transformation with hinged armor hatches, segmented receiver fairings, cooling filaments and an animated containment iris. Responds to existing combat states without modifying weapon logic.",
-        "changes": [
-          "ARMOR • Smooth deployment on contact and weapon activity, readiness hold between targets and automatic stowing after combat.",
-          "REACTOR • Reactive colors, rotating iris, cooling vents and optional Guardian stress patina.",
-          "CONTINUITY • Existing muzzle anchors, voice gates, rotary/missile/Singularity rotation, damage, targeting and Vanguard formation unchanged.",
-          "CONTROLS • F12 Adaptive Warframe settings and Command Deck status; cosmetic layer can be independently disabled.",
-          "VALIDATION • Static source comparison, transition and clearance scenarios, and archive integrity checks passed. Target build and raid test pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.15.1",
-        "date": "2026-12-09",
-        "title": "VANGUARD FORMATION",
-        "kind": "Development milestone / steady escort navigation",
-        "summary": "Replaces continuous owner orbit with a steady, view-relative front-right escort position and periodic alternating visual scans. Combat orbit and Revenant Cataclysm presentation remain intact.",
-        "changes": [
-          "ESCORT • Default slot 2.65 m forward and 1.45 m right, with damped yaw, small dead zones and existing smooth flight.",
-          "SCAN • Alternating in-place visual yaw sweeps every seven seconds, automatically returning to forward facing.",
-          "CLEARANCE • Routes around the owner when repositioning, tries smaller slots in tight spaces and retains established compact passage and breadcrumb fallback.",
-          "CONTINUITY • Combat pursuit, enemy orbit, weapon sequencing, all voice assets, redesigned airframe and Singularity effects unchanged.",
-          "CONTROLS • Configurable offsets, turn rate and scans under F12 Vanguard Formation; existing formation and hold keys preserved.",
-          "VALIDATION • Static source, archive and independent numerical scenario checks passed; target compile and raid test pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.15.0",
-        "date": "2026-12-09",
-        "title": "REVENANT CATACLYSM",
-        "kind": "Development milestone / complete airframe and Singularity audiovisual redesign",
-        "summary": "A rebuilt smooth aircraft-like chassis with integrated turbine ducts, textured slate armor and graphite surfaces. Singularity receives electrical charge buildup, layered fireball, radial shock front, smoke and original extended spatial sound effects. Existing Trinity combat, voice and flight logic retained.",
-        "changes": [
-          "AIRFRAME • New curved monocoque, blended wing roots, shrouded swept fan blades, optics, louvers, subtle status accents and textured ceramic surfaces; original weapon pivots and launch anchors retained.",
-          "SINGULARITY • Layered lightning, discharge, unstable anomaly, textured fireball, expanding pressure front and rising smoke. Four original sound cues, including a 6.8-second collapse sound with rolling thunder.",
-          "PERFORMANCE • 34 grouped mesh parts, 45,660 unique vertices, 57 reusable effect sprites, adaptive reduced effects; existing normal flight clearance and damage radius unchanged.",
-          "CONTINUITY • Existing weapon rotation, two-second heavy lock phases, native combat, voice sequencing, damage and all creator recordings remain intact.",
-          "VALIDATION • Static mesh bounds, source comparison, media and archive checks passed. Target compilation and in-raid testing pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.14.0",
-        "date": "2026-12-09",
-        "title": "DREAD ASCENDANT",
-        "kind": "Development milestone / warframe & heavy weapon presentation",
-        "summary": "A redesigned armored warframe with exposed individual missiles, an upgraded gravitic cannon, and visible two-second heavy-weapon targeting phases. The Trinity arsenal, creator recordings and established combat logic remain intact.",
-        "changes": [
-          "WARFRAME • Layered titanium armor, angular brow and crimson threat optics, illuminated duct accents and revised rotary receivers; unchanged flight clearance and animated weapon anchors.",
-          "ORDNANCE • Six visible rail-mounted missiles with individual ammunition depletion and replenishment; redesigned Singularity emitter.",
-          "TARGETING • Red Hellstorm laser with a two-second validated lock before existing launch voice sequence; violet Singularity laser during the first two seconds of its existing 2.5-second charge. Interrupted locks reset; bounded rotation extension.",
-          "CONTINUITY • Existing damage, flight, modes, weapon values and all 58 creator recordings preserved. Optional laser presentation setting.",
-          "VALIDATION • Static mesh, source, lock scenario and ZIP checks completed; local compilation and raid testing pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.13.0",
-        "date": "2026-12-09",
-        "title": "MACHINA TRINITY",
-        "kind": "Development milestone / arsenal scheduling and field utility",
-        "summary": "Automatic Overlord weapon scheduling, with alternating heavy weapon selection between rotary bursts, and standalone assigned extraction navigation and local native access assistance.",
-        "changes": [
-          "ARSENAL • Three existing weapons available automatically in Overlord; rotary opening, alternating heavy weapon preference, bounded opening windows and automatic rotary fallback. Manual Singularity command retained.",
-          "FIELD UTILITY • Native assigned extraction navigation with distance, direction and current status. Nearby aimed native door and container access; optional automatic aimed access.",
-          "CONTINUITY • Existing flight, voice sequencing, weapon values, damage contracts, modes, and all creator audio preserved. Passive deployment and SupportOnly remain intact.",
-          "VALIDATION • Audited native method signatures, source and archive checks, independent scheduling scenario model. Target build and in-raid testing pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.12.0",
-        "date": "2026-12-09",
-        "title": "MACHINA COMMAND DECK",
-        "kind": "Development milestone / interface and companion controls",
-        "summary": "A redesigned, configurable command display with mode colors, energy, ordnance and voice status. Introduces dynamic chassis accents and optional stream-safe dialogue controls while preserving existing gameplay and recordings.",
-        "changes": [
-          "INTERFACE • Scalable, repositionable command deck with compact or detailed telemetry, mode accents, voice progress and weapon status; legacy HUD remains selectable.",
-          "PRESENTATION • Existing chassis material responds to communications, hold and Singularity activity without adding lights or geometry.",
-          "PERSONALITY • Separate optional commentary pools, shuffled rotation and a stream-safe switch that preserves tactical and medical cues.",
-          "CONTINUITY • All 58 creator recordings and existing combat, flight and weapon modules retained.",
-          "VALIDATION • Static source, resource and archive checks completed. Local build and raid test pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.11.3",
-        "date": "2026-12-09",
-        "title": "MACHINA PERSONALITY",
-        "kind": "Development milestone / recorded personality expansion",
-        "summary": "Integrates the creator's latest voice recordings with concise contact acknowledgments, Singularity phase announcements and optional contextual dialogue. Existing combat and flight systems preserved; included in the complete v0.26.0 release.",
-        "changes": [
-          "VOICE • 24 new individual command and contextual recordings embedded alongside the prior 31 cues; no separate import required.",
-          "PERSONALITY • Optional contextual commentary and a separately rate-limited travel-only bonus pool; all recorded cues are now integrated into the public build.",
-          "CONTINUITY • Existing combat commitment, weapon timing, flight, model and configuration retained.",
-          "VALIDATION • Source and audio asset checks, cue mapping, and archive integrity passed. Local compilation and in-raid playback testing pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.11.2",
-        "date": "2026-12-09",
-        "title": "MACHINA VOICE COMMAND",
-        "kind": "Development milestone / voice sequence update",
-        "summary": "Shortened opening contact, a 20-second contact memory and optional non-blocking Singularity announcements. Adds 24 recording slots, including 18 opt-in mature-language contextual cues. Included in the complete v0.26.0 public release.",
-        "changes": [
-          "CONTACT • Short original premium recording excerpt. A new distinct contact within the configurable 20-second window requests a continuation cue without blocking pursuit or rotary fire; recent target reacquisition does not repeat the opening.",
-          "SINGULARITY • Optional charging, launch, anomaly and collapse announcements; obsolete cues expire and weapon timing remains identical.",
-          "PERSONALITY • Nine combat and nine travel dialogue slots, opt-in with a shared cooldown. Existing 31 recorded cues retained.",
-          "IMPORT • Recording scripts and named WAV/MP3 import utility included. New recordings supplied by creator; no synthetic replacements.",
-          "VALIDATION • Source comparison, cue manifest and archive integrity checked; local compilation and voice playback testing pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.11.1",
-        "date": "2026-12-09",
-        "title": "HORIZON ASCENDANT",
-        "kind": "Development milestone / Singularity Engine presentation test",
-        "summary": "A visible dorsal energy cannon, layered violet plasma wake, cinematic collapse and redesigned spatial audio. Existing Event Horizon combat behavior, recorded voices remain intact.",
-        "changes": [
-          "PRESENTATION • Independently aimed dorsal energy cannon with recessed emitter, violet accelerator chamber and counter-rotating containment rings.",
-          "FX • Six precomputed soft-texture layers, muzzle discharge, plasma wake, dual collapse waves and a 1.2-second cosmetic afterglow; 36 pooled sprites with adaptive effects.",
-          "AUDIO • Four original 48 kHz mono sound cues and separate spatial launch and impact sources; all voice cues unchanged.",
-          "CONTINUITY • Existing damage values, phase timing, cooldown, controls and target/clearance checks retained; clearance uses the new visible bore origin.",
-          "VALIDATION • Static asset, source and ZIP checks complete; local compilation and in-raid visual testing pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.11.0",
-        "date": "2026-12-09",
-        "title": "EVENT HORIZON",
-        "kind": "Development milestone / Singularity Engine test",
-        "summary": "An optional Overlord-only fictional singularity weapon built on Machina Integrity. Visible charge, dark orb flight, a timed area anomaly and collapse; prior combat orbit and voice pack retained. Included in the complete v0.26.0 public release.",
-        "changes": [
-          "ARSENAL • Manual Ctrl+Alt+End request; optional automatic activation in F12 section 22. Existing opening rotary burst and committed weapon sequence take priority.",
-          "PRESENTATION • Chassis emitter, violet spiral anomaly, pooled particles, collapse wave and four original spatial sound cues.",
-          "BALANCE • 2.5-second charge, 4-second anomaly, up to 15 m game radius, 45-second adjustable cooldown. Hostile-only, clear-line simulated damage; owner and allies excluded.",
-          "CONTINUITY • Existing weapons, orbit, Guardian, Suppressor and 31 recorded cues retained. No global time, gravity or bot spawning changes.",
-          "VALIDATION • Source and package checks complete; first local build and raid testing pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.10.8",
-        "date": "2026-12-09",
-        "title": "MACHINA INTEGRITY",
-        "kind": "Development milestone / maintenance audit",
-        "summary": "A focused lifecycle and presentation maintenance update retaining Cyclone movement and Resolve encounter continuity. Included in the complete v0.26.0 public release.",
-        "changes": [
-          "LIFECYCLE • Initialization failures keep the module inactive; raid cleanup and hook removal are guarded.",
-          "FLIGHT • Explicit mode changes and hold/resume stop residual movement.",
-          "PRESENTATION • Missing-model handling, immediate recall visibility cleanup, and repaint-only HUD rendering.",
-          "CONTINUITY • Existing movement options, combat sequence, weapon values, model and all voice assets retained.",
-          "VALIDATION • Static package and asset checks completed; local build and raid testing remain pending.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.10.7",
-        "date": "2026-12-09",
-        "title": "MACHINA CYCLONE",
-        "kind": "Development milestone / combat orbital movement",
-        "summary": "An optional moving combat orbit around the current contact, with clearance-aware stationary fallback. Retains Machina Resolve encounter continuity. Included in the complete v0.26.0 public release.",
-        "changes": [
-          "FLIGHT • Short orbital waypoints replace eligible stationary firing perches in open space.",
-          "CLEARANCE • Retains existing tether and collision checks; shorter arcs, controlled direction changes and stationary fallback.",
-          "CONTINUITY • Existing target-lock, voice and weapon sequencing unchanged.",
-          "CONTROL • F12 > 21 | Machina Cyclone offers CombatOrbit and CombatOrbitSpeed.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.10.6",
-        "date": "2026-12-09",
-        "title": "MACHINA RESOLVE",
-        "kind": "Development milestone / stable encounter commitment",
-        "summary": "Retained contact identity and encounter-level announcement continuity reduce repeated target selection and voice resets. Included in the complete v0.26.0 public release.",
-        "changes": [
-          "STABILITY • Brief range excursions retain the current contact without extending the actual weapon range.",
-          "CONTINUITY • A temporary loss of contact does not replay the encounter’s opening announcement.",
-          "FLOW • Competing contacts do not preempt a valid lock; persistent obstruction or a completed contact permits the next selection.",
-          "PRESENTATION • Brief alignment interruptions retain wind-up; cancelled missile announcements have a retry cooldown.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.10.5",
-        "date": "2026-12-09",
-        "title": "MACHINA ONSLAUGHT",
-        "kind": "Development milestone / encounter continuity",
-        "summary": "One opening combat announcement per encounter. Continue with eligible follow-up contacts and scan briefly before returning to formation. Included in the complete v0.26.0 public release.",
-        "changes": [
-          "CONTINUITY • New target locks within an open encounter do not repeat the opening contact cue.",
-          "CLEARANCE • Hold within the tether and scan for remaining contacts; return after three uninterrupted seconds by default.",
-          "RETAINED • Existing acquisition, alignment, rotary-first and missile announcement logic, all 31 recordings and gameplay values.",
-          "CONTROL • ContinuousEncounter and EncounterClearSeconds are configurable in F12.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.10.4",
-        "date": "2026-12-09",
-        "title": "MACHINA VANGUARD",
-        "kind": "Development milestone / pre-pursuit sequencing",
-        "summary": "Sentinel finishes its contact announcement before beginning a hostile approach. Existing rotary-first and missile announcement sequencing remains. Included in the complete v0.26.0 public release.",
-        "changes": [
-          "PURSUIT • Track contacts during normal escort or orbit; commit approach only after the combat cue finishes.",
-          "TRANSITION • Reevaluate the route immediately on cue completion; avoid retaining a stale hostile route during a replacement cue.",
-          "RETAINED • Existing weapon timing, alignment, wind-up, flight settings, and all recorded voice assets.",
-          "CONTROL • VoiceBeforePursuit defaults on; turn off to restore v0.10.3 approach timing.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.10.3",
-        "date": "2026-12-09",
-        "title": "MACHINA COMMAND",
-        "kind": "Development milestone / combat sequencing",
-        "summary": "Combat announcements precede the corresponding action, and Overlord commits rotary cannons before its missile launch. The same Machina voice recordings and existing combat balance remain. Included in the complete v0.26.0 public release.",
-        "changes": [
-          "COMMITMENT • Combat mode and contact announcements finish before rotary fire begins.",
-          "HELLSTORM • Complete a rotary burst first; announce missile launch, wait for playback, then revalidate the original target and launch conditions.",
-          "VOICE • All 31 existing Machina recordings unchanged. Noncombat and post-event audio retain their original behavior.",
-          "CONTROL • F12 VoiceBeforeWeapons enables the new timing by default; turn it off for legacy behavior.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.10.2",
-        "date": "2026-12-09",
-        "title": "MACHINA ASCENDANT",
-        "kind": "Development milestone / voice showcase",
-        "summary": "Sentinel’s personality evolves into a complete recorded machine companion. Four coordinated recording sessions supply 31 distinct voice cues, from deployment and combat acknowledgments to medical reminders, patrol commentary and Guardian status. Included in the complete v0.26.0 public release.",
-        "changes": [
-          "VOICE • 31 individual recorded cues across command, combat, medical and travel dialogues.",
-          "AUDIO • 48 kHz mono PCM format and short boundary fades, without additional voice effects.",
-          "PROFILES • F12 voice selection preserves Archon and the original synthesized voice.",
-          "RETAINED • Flight, combat, Guardian, medical/travel triggers and existing custom WAV overrides.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.10.1",
-        "date": "2026-12-09",
-        "title": "ABYSSAL ARCHON",
-        "kind": "Development milestone / private voice archive",
-        "summary": "Six recorded takes form an optional intermediate voice profile. Previous personality triggers, legacy fallback and gameplay remain intact.",
-        "changes": [
-          "VOICE • Deployment, escort, contact, Overlord, idle and injury dialogue.",
-          "PROFILES • Optional legacy fallback; now retained in Machina Ascendant.",
-          "AVAILABILITY • Included in the current complete v0.26.0 public release; the intermediate ZIP is not separately hosted."
-        ],
-        "private": false,
-        "includedInCurrent": true
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.10.0",
-        "date": "2026-12-08",
-        "title": "ABYSSAL CONSCIOUSNESS",
-        "kind": "Reactive personality and voice redesign",
-        "summary": "Abyssal Consciousness gives Sentinel a reactive personality: health, bleeding, energy and hydration warnings, recovery acknowledgments, travel progress, narrow-passage commentary, idle watch, contact loss and Guardian charge alerts. A deeper, clearer Abyssal voice replaces all previous default speech, with 31 total recordings and an optional caption. Sovereign Core flight, weapon balance and all modes remain intact.",
-        "changes": [
-          "VOICE • 31 original default WAV recordings with lower pitch, clear speech and restrained metallic processing.",
-          "MEDICAL • Read-only body-part health, bleeding, hydration and energy notifications; measured recovery acknowledgments.",
-          "TRAVEL • Distance-based status updates, narrow-passage and idle watch commentary.",
-          "PERSONALITY • Contact loss, Guardian battery feedback, prioritized speech and optional captions.",
-          "RETAINED • Sovereign Core flight, existing modes, weapon balance, model, Guardian and rollback archive."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.9.1",
-        "date": "2026-12-08",
-        "title": "SOVEREIGN CORE",
-        "kind": "Flight stability and adaptive performance",
-        "summary": "Sovereign Core refines Sentinel’s flight response, clearance-checked orbital patrol, rendering and audio lifecycle. Native member lookup caching and prewarmed tracer pools reduce repeated overhead; adaptive effects preserve the core visual feedback while reducing secondary halos and smoke at low game FPS. All Orbital Watch and Cataclysm features, modes, damage settings and Guardian remain.",
-        "changes": [
-          "FLIGHT • More responsive acceleration smoothing, bounded longer frame steps and persistent tight orbit radius selection. Collision checks unchanged.",
-          "PERFORMANCE • Cached native member lookups and prewarmed tracer/muzzle renderers; idle tracer updates avoided.",
-          "ADAPTIVE VFX • Secondary halos and smoke reduced under sustained low frame rate; core feedback retained.",
-          "AUDIO • Voice cooldown starts at playback; duplicate queued cues and redundant audio stops reduced.",
-          "RETAINED • All five modes, model, voice assets, damage, rocket speed, Guardian and prior rollback archive."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.9.0",
-        "date": "2026-12-08",
-        "title": "ORBITAL WATCH",
-        "kind": "Independent patrol and faster missile presentation",
-        "summary": "Orbital Watch makes Sentinel a mobile independent patrol companion: continuous world-space circling around the owner, outward visual scan sweeps, adaptive radius and collision-checked corridor fallback. The faster Overlord missile retains the Cataclysm model, smoke, effects and blast. Abyss Command, four distinct tracer colors, combat roles and Guardian remain.",
-        "changes": [
-          "PATROL • Independent world-space orbit rather than camera-yaw-following formation, with recurring outward scan sweeps.",
-          "CLEARANCE • Full, 72% and 48% orbit radius checks, existing breadcrumb fallback, actual-position reentry, hold and combat return.",
-          "MISSILE • Default nominal flight rate 65 game m/s; approximately 0.14–0.54 seconds of unobstructed flight. Swept collision and exhaust retained.",
-          "RETAINED • Cataclysm blast and voice, tracers, all combat modes and Guardian."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.8.0",
-        "date": "2026-12-08",
-        "title": "CATACLYSM",
-        "kind": "Missile presentation, action voice and tracers",
-        "summary": "Cataclysm upgrades the Dreadwing Sentinel with an Abyss Command deployment announcement and fourteen context-sensitive action voice lines. Color-coordinated, two-layer traveling tracers distinguish all four firing modes, while Overlord missiles retain a solid modeled body, continuous exhaust and a dramatically expanded fiery impact with a pressure flash. The configurable 9 m game blast can affect multiple exposed AI at once. Breach indoor acquisition, escort and nonlethal Suppressor remain.",
-        "changes": [
-          "ABYSS COMMAND • Default deployment line plus 14 action-linked announcements, prioritized and rate-limited.",
-          "TRACERS • Mint Interceptor, amber Assault, crimson Overlord, cyan Suppressor; fine white-hot cores and feathered color halos from the actual animated bores.",
-          "MISSILE PRESENTATION • Fixed-size modeled projectile, aligned motor glow, continuous exhaust, larger fire/smoke cloud, pressure flash and embers.",
-          "CATACLYSM • Configurable game blast: 600 HP requested at center, 9 m default radius, half strength at edge; clear-line multi-AI effect and HUD elimination counter.",
-          "RETAINED • Indoor combat, rotary cadence and damage, passive escort, Guardian, nonlethal Suppressor and previous release archive."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.7.0",
-        "date": "2026-12-08",
-        "title": "BREACH",
-        "kind": "Indoor combat intelligence",
-        "summary": "Breach brings adaptive indoor combat to the Dreadwing Sentinel: faster hostile checks, alternate body-height visibility samples, short clearance-checked firing perch searches, and improved target reacquisition when a contact is blocked. Overlord rockets can now launch indoors when a ready muzzle has a clear path and the owner is safely separated. The Dreadwing warframe, Iron Command voice, Inferno effects and all five modes remain.",
-        "changes": [
-          "ACQUISITION • Faster contact refresh, alternate height samples, exposed-target reacquisition.",
-          "FLIGHT • Short clearance-checked firing perch search and alternate cannon selection.",
-          "HELLSTORM • Indoor path checks replace the open-sky restriction, alternate ready cells, launch check precedes rotary fire.",
-          "RETAINED • Iron Command voice, original damage/cadence, nonlethal Suppressor, Guardian and all other modules."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.6.2",
-        "date": "2026-12-08",
-        "title": "IRON COMMAND",
-        "kind": "Deployment voice redesign",
-        "summary": "Fixed-pitch robotic vocoding replaces expressive speech inflection in “Target Rich Environment Detected.” Existing Dreadwing gameplay and model remain unchanged.",
-        "changes": [
-          "VOICE • Iron Command: “Target Rich Environment Detected” with fixed-pitch vocoding, a new source speaker, sharper diction and short metallic reflections.",
-          "AUDIO • New source speaker and short metallic reflections, no extended echo.",
-          "RETAINED • Existing gameplay, model, controls and custom WAV override."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.6.1",
-        "date": "2026-12-08",
-        "title": "DARK SIGNAL",
-        "kind": "Deployment audio refresh",
-        "summary": "New deep, gritty robotic deployment line: “Target Rich Environment Detected.” Existing Dreadwing model, gameplay, firing behavior and controls remain unchanged.",
-        "changes": [
-          "VOICE • Dark Signal: “Target Rich Environment Detected” with deeper pitch, gritty metallic processing and chamber echoes. Independent volume and custom WAV override.",
-          "RETAINED • Dreadwing 0.6.0 model, controls, flight, combat, Guardian, Suppressor and rocket effects.",
-          "CUSTOM AUDIO • Canonical mono 48 kHz 16-bit WAV; custom override supported without reinstall."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.6.0",
-        "date": "2026-12-08",
-        "title": "DREADWING",
-        "kind": "Warframe, muzzle anchors & deployment voice",
-        "summary": "Dreadwing redesigns the Sentinel with angular titanium armor, red sensor optics, twin open-bore rotating gatlings and armored six-cell rocket banks. Every accepted cannon round originates from its own animated barrel and every rocket from the chosen cell lip. A robotic, echoed ZevRo deployment announcement greets you on spawn. Inferno missile visuals, escort, Guardian and nonlethal Suppressor remain.",
-        "changes": [
-          "WARFRAME • Sculpted titanium armor, red optics, machined gold highlights, hollow six-barrel rotary assemblies and armored rocket cells.",
-          "MUZZLE ORIGINS • Each accepted cannon round uses its own rotating barrel anchor; ignition, launch and visible missile begin at the selected rocket cell.",
-          "VOICE • Original robotic echoed “ZevRo Drone Ready to Decimate” on successful deployment, independent volume and custom WAV override.",
-          "RETAINED • Existing Inferno explosion, audio, damage, flight, Guardian, nonlethal Suppressor and other mods."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.5.1",
-        "date": "2026-12-08",
-        "title": "INFERNO",
-        "kind": "Missile VFX, sound and balance",
-        "summary": "Inferno rebuilds the Overlord missile experience with a clearly visible accelerating rocket, ignition flash, lingering textured smoke, large layered fireballs, embers and a heavy spatial explosion with a reflection tail. Rocket damage is reduced and timed after the initial explosion; the drone briefly pauses new rotary rounds to let the missile take center stage. Guardian, escort and nonlethal Suppressor remain intact.",
-        "changes": [
-          "VISUALS • Enlarged moving missile, ignition flash, white-hot motor, textured smoke, expanding layered fireballs, embers and lingering smoke using a bounded sprite pool.",
-          "AUDIO • Three original spatial launch, exhaust and impact samples; separate gain and audio diagnostics.",
-          "BALANCE • Reduced default blast damage from 115 to 45; damage follows the first visible explosion; new rotary rounds pause briefly during the missile sequence.",
-          "RETAINED • Six-cell pods, clearance gates, escort, flight, Guardian, nonlethal Suppressor and other mods."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.5.0",
-        "date": "2026-12-08",
-        "title": "HELLSTORM",
-        "kind": "Overlord ordnance + effects",
-        "summary": "Hellstorm adds two three-cell dorsal rocket pods to Overlord, with visible ammunition, moving projectiles, smoke and spatial audio, and bounded hostile-only explosion effects. Resonance rotary audio, Guardian, flight and nonlethal Suppressor remain unchanged.",
-        "changes": [
-          "OVERLORD • Six visible dorsal rocket cells with independently timed replenishment, and a single pooled moving projectile.",
-          "EFFECTS • Soft exhaust and impact smoke/flash, original spatial launch and impact sounds, optional WAV overrides.",
-          "BALANCE • Clear-path, open-space and owner-distance gates. Bounded explosion-type health requests for confirmed hostile AI only.",
-          "RETAINED • No edits to rotary firing logic, Suppressor, Guardian, flight, AI budgets or other mods; optional Hellstorm toggle."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.4.6",
-        "date": "2026-12-08",
-        "title": "RESONANCE",
-        "kind": "Rotary audio overhaul",
-        "summary": "Resonance redesigns the rotary cannon sound as a continuous spatial burst with varied pressure transients, scattered reflections, a quieter mechanical engagement and a single burst-release tail. Supports custom WAV loops, tails and wind-up. Threshold flight, combat and diagnostics are retained.",
-        "changes": [
-          "AUDIO • Single spatial rotary loop replaces overlapping per-round playback and separate rumble. Original synthesized pressure events and reflections, not a field recording.",
-          "MIX • Retains Threshold RotaryMix and volume settings; new TailMix and LoopPitch controls.",
-          "CUSTOM • Optional rotary-loop.wav, rotary-tail.wav and windup.wav imported on deploy; invalid files fall back individually.",
-          "RETAINED • Flight, cadence, damage, Guardian, nonlethal Suppressor and targeting are unchanged."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.4.5",
-        "date": "2026-12-08",
-        "title": "THRESHOLD",
-        "kind": "Navigation + audio + cadence",
-        "summary": "Threshold introduces adaptive compact flight for open doors and narrow corridors, tighter breadcrumb routing, conservative near-drone shot-ray diagnostics, quieter cannon audio and a faster rotary firing cadence.",
-        "changes": [
-          "FLIGHT • 52% model scale in tight passages; 0.60m compact clearance, 1.10m normal; expands after sustained clearance. No wall clipping or teleporting.",
-          "DIAGNOSTICS • DRONE-LINE counts sampled clear near-drone shot rays from engaged hostile AI after firing, away from the player. Not proof of targeting or hits.",
-          "AUDIO • 46% final cannon and rumble mix; preserves previous volume settings.",
-          "CADENCE • 1.85× existing CombinedRPM (1776 nominal by default, capped at 2400); actual rate depends on FPS and burst rest. Per-round damage, Suppressor zero-damage and Guardian unchanged."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.4.4",
-        "date": "2026-12-08",
-        "title": "COUNTERMEASURE",
-        "kind": "AI response + audio",
-        "summary": "Countermeasure adds a brief native position-based distraction in Suppressor, removes owner-attributed incoming-fire signals, and replaces the motor loop with a single aperiodic mechanical wind-up. Custom WAV audio is supported. Hellfire VFX and escort navigation remain.",
-        "changes": [
-          "AI • Removes the owner-attributed SetUnderFire call; optional short native look toward Sentinel, restored only if still owned by the mod.",
-          "SUPPORT • 0.85s firing delay at eligible burst starts; zero health damage. New DIV / TURN / WIN diagnostics.",
-          "AUDIO • Original non-looping aperiodic mechanical engagement sound with no pitch sweep. Optional custom WAV.",
-          "RETAINED • Hellfire visual effects, escort, Overlord balance and Guardian."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.4.3",
-        "date": "2026-12-08",
-        "title": "HELLFIRE",
-        "kind": "Audio + VFX + Flight",
-        "summary": "Hellfire redesigns the rotary cannon with fine feathered moving tracers, warm textured flame flashes, a pronounced mechanical wind-up, aggressive original heavy reports and rotary roar. Escort and return navigation use clearance-checked player breadcrumbs, close formation and persistent detours.",
-        "changes": [
-          "VFX • Fine feathered tracers, warm textured flame plume and fast soft bloom; removes opaque wedges and lingering cyan bars.",
-          "AUDIO • Rebuilt explosive reports, rough rotary roar, gear-tooth mechanical motor and stronger spatial presence.",
-          "ANIMATION • Aligned 1.45s default wind-up, HUD spin percentage, reset on new target.",
-          "FLIGHT • Clearance-checked breadcrumbs, close centerline formation and committed detours for escort and return.",
-          "RETAINED • Native Suppressor zero damage, Overlord balance, original drone mesh and independent Guardian."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.4.2",
-        "date": "2026-12-09",
-        "title": "THUNDERSTRIKE",
-        "kind": "Audio + VFX",
-        "summary": "An explosive fictional rotary cannon, physical barrel spin-up and larger layered muzzle flashes.",
-        "changes": [
-          "AUDIO • Four original heavy rotary reports, stronger spatial presence and a continuous low growl gated by actual shots.",
-          "ANIMATION • 0.85-second default physical spin-up before opening fire; adjustable in F12.",
-          "VISUAL • Broad muzzle bloom, white-hot core and transverse flare on each barrel.",
-          "RETAINED • 0.4.1 flight stabilization, nonlethal Suppressor, Overlord damage balance, original mesh and Guardian."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.4.1",
-        "date": "2026-12-09",
-        "title": "RAVEN STABILIZATION",
-        "kind": "Fix + refinement",
-        "summary": "More readable tracers, tangible nonlethal pressure, and calmer autonomous flight.",
-        "changes": [
-          "FIX • Suppressor requests a 0.65-second native firing delay and under-fire reaction, at least 2.5 seconds apart. Zero damage remains.",
-          "VISUAL • Wider, brighter cyan tracers with longer travel and tail; shader fallback and diagnostics.",
-          "FLIGHT • Stable firing perch, committed waypoints, smoother approach and less banking.",
-          "RETAINED • Raven model, rotary audio, Overlord nerf, independent Guardian and support-only mode."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.4.0",
-        "date": "2026-12-08",
-        "title": "RAVEN PROTOCOL",
-        "kind": "Feature + balance",
-        "summary": "A support-first drone option, an armored redesign and a fairer Overlord.",
-        "changes": [
-          "NEW • Nonlethal Suppressor mode: 18 blue tracer rounds, no health damage, bounded native near-shot pressure.",
-          "NEW • SupportOnly configuration restricts selections to Passive and Suppressor.",
-          "BALANCE • Overlord default per-round request reduced 17.5 → 14 (−20%); cap 35 → 26. Same 18-round burst and pursuit.",
-          "VISUAL • Faceted Raven armor, smoked visor, armored ducts, gold inlays and improved rotary housings.",
-          "RETAINED • Rotary Thunder audio, flight, recall, Guardian and Interceptor/Assault behavior."
-        ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.3.1",
-        "date": "2026-12-08",
-        "title": "ROTARY THUNDER",
-        "kind": "Audio",
-        "summary": "Four layered rotary gunfire reports and a spatial barrel motor tied to spin speed.",
-        "changes": [
-          "Embedded 48 kHz reports",
-          "Independent ShotVolume and SpoolVolume controls",
-          "No changes to combat or flight"
-        ]
       },
       {
         "module": "Sovereign Hitmarker",
@@ -3019,22 +1959,9 @@
           "Priority playback during automatic fire",
           "Preserved HUD and raid reports"
         ]
-      },
-      {
-        "module": "Sentinel Genesis",
-        "version": "0.3.0",
-        "date": "2026-12-08",
-        "title": "HUNTER PROTOCOL",
-        "kind": "Combat",
-        "summary": "Reactive hunting, alternate firing bursts, pursuit and return to escort.",
-        "changes": [
-          "Incoming-fire observation",
-          "Twin rotary cannon bursts",
-          "Bounded autonomous pursuit"
-        ]
       }
     ],
     "upcoming": [],
-    "policy": "This feed records new features, balance changes, fixes and upcoming work. Upcoming entries are plans, not guaranteed features or release dates. Sentinel v0.40.0 is the complete current public edition, including 55 approved recorded cues. Earlier creator editions are historical; superseded designs or retired dialogue are not part of the current package."
+    "policy": "This feed records new features, balance changes, fixes and upcoming work. Upcoming entries are plans, not guaranteed dates. Sentinel Monarch Obsidian v0.1-D.0 is the public baseline of the rebuilt line; future Sentinel updates begin here."
   }
 }

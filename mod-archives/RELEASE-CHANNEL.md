@@ -8,4 +8,4 @@ previous entries and archived downloads. Put prospective work in
 when shipped. Do not invent dates or imply a release is verified without a
 test. Update the catalog cache version when publishing.
 
-Sentinel v0.40.0 Monarch Masterwork is the designated complete public edition. The current ZIP carries 55 approved recorded cues and all current systems. Earlier public downloads are retained for recovery; intermediate development milestones need not be separate downloads. Static/model validation is not a runtime or compatibility certification.
+Sentinel Monarch Obsidian v0.1-D.0 is the first public release in the rebuilt Sentinel line. Retain future Sentinel release notes only from this baseline onward. The current ZIP is complete. Static/model verification is not live runtime or compatibility certification.
