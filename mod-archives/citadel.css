@@ -1,11 +1,11 @@
-/* CITADEL 008 | original ZevRo identity, navigation and textured surfaces */
+/* CITADEL 008.1 | original ZevRo identity, navigation and textured surfaces */
 :root{--rail:218px;--topbar:78px;--citadel-radius:12px;--ops-radius:8px}
 body{isolation:isolate;background:#090f12;letter-spacing:.005em}
 body:before,.ambient-grid,.ops-hero-grid{display:none}
 #backdrop{background:#0a1013;z-index:-3}
 #backdrop:empty{background:url(art/citadel-background.webp) center center/cover no-repeat;opacity:1}
 #veil{z-index:-2;background:linear-gradient(180deg,#080e1255,#080e12a8 54%,#080e12d9),linear-gradient(90deg,#080e12b0,transparent 46%,#080e1240)}
-.ops-header{height:var(--topbar);background:linear-gradient(120deg,#131b1df8,#0a1115fa);border-color:#88735455;box-shadow:0 6px 28px #0007}
+.ops-header{backdrop-filter:none;-webkit-backdrop-filter:none;height:var(--topbar);background:linear-gradient(120deg,#131b1df8,#0a1115fa);border-color:#88735455;box-shadow:0 6px 28px #0007}
 .ops-header nav{max-width:none;height:100%;min-height:0;padding:0 24px;gap:16px;justify-content:space-between;flex-wrap:nowrap}
 .ops-header .brand{font-weight:900;font-size:21px;letter-spacing:.04em}
 .ops-header .ops-insignia{width:48px;height:48px;filter:drop-shadow(0 4px 14px #d7ae6130)}
@@ -34,7 +34,7 @@ main>[data-workspace][hidden]{display:none!important}
 .ops-hero .hero-art{background:linear-gradient(90deg,#0a1215f2 0%,#0a1215bd 36%,#0a12153b 75%),linear-gradient(0deg,#080e12b5,transparent 60%),url(art/citadel-background.webp) center 43%/cover no-repeat}
 .ops-hero:after{inset:0;border:0;border-radius:inherit}
 .ops-hero h1{font-family:"Segoe UI",system-ui,sans-serif;font-size:clamp(45px,5.8vw,92px);font-weight:900;line-height:.94;letter-spacing:-.06em;text-shadow:0 5px 25px #0007}
-.ops-hero h1 em{color:#f4c780}
+.ops-hero h1 em{color:var(--gold)}
 .ops-hero .hero-content p{font-size:clamp(14px,1.1vw,17px);max-width:520px;color:#d5e0df}
 .ops-status{border-radius:10px;backdrop-filter:blur(12px);background:#0a1619d9;border-color:#a5b6aa55}
 .ops-strip{margin-bottom:22px}
@@ -46,7 +46,7 @@ main>[data-workspace][hidden]{display:none!important}
 }
 .ops-route{border-left:1px solid #a89b7959;padding:18px 27px 18px 17px;min-height:106px;transition:transform .18s,border-color .18s}
 .ops-route:hover{transform:translateY(-2px);border-color:var(--gold)}
-.ops-route-number{color:#d4a960}
+.ops-route-number{color:var(--gold)}
 .ops-feature-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-bottom:26px}
 .ops-spotlight.sentinel-spotlight{padding:24px}
 #release-channel.rc-bulletin{padding:22px}
@@ -57,13 +57,31 @@ main>[data-workspace][hidden]{display:none!important}
 .mod .thumb{border-radius:11px 11px 0 0}
 .mod:hover{box-shadow:0 15px 45px #0006,inset 0 1px #e7d4a427}
 button,.button{border-radius:7px}
-.primary,.button.primary{background:linear-gradient(115deg,#ffdfa4,var(--gold) 72%);box-shadow:inset 0 1px #fff2cb80,0 4px 14px #b88a4120;color:#1a170f}
+.primary,.button.primary{background:linear-gradient(115deg,color-mix(in srgb,var(--gold) 70%,white),var(--gold) 72%);box-shadow:inset 0 1px #fff2cb80,0 4px 14px #b88a4120;color:#1a170f}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #oracle-float{border-radius:12px;box-shadow:0 8px 30px #0008}
 #collection,#launchpad,#manual-directory,#install,#dependencies,#compatibility-advisory{scroll-margin-top:calc(var(--topbar) + 15px)}
 html{scroll-padding-top:0}
 @media(min-width:1800px){main,footer{margin-left:calc(var(--rail) + (100vw - var(--rail) - 1600px)/2)}}
 @media(max-width:1250px){:root{--rail:194px}.ops-nav-links{padding-inline:10px}.ops-feature-grid{grid-template-columns:1fr}.ops-routes{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-hero h1{font-size:clamp(44px,6vw,75px)}}
-@media(max-width:950px){:root{--rail:0px;--topbar:122px}.ops-header nav{height:68px;min-height:68px;padding:0 17px;flex-wrap:nowrap;position:relative}.ops-header .brand{font-size:18px}.ops-header .ops-insignia{width:42px;height:42px}.ops-nav-links{position:absolute;top:68px;bottom:auto;left:0;width:100vw;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;padding:6px 12px;border-right:0;border-top:1px solid #46565370;height:54px;overflow-x:auto;overflow-y:hidden;background:#0e181beF;box-shadow:none;scrollbar-width:thin}.rail-caption,.rail-footer{display:none}.ops-nav-links a,.ops-nav-links button{width:auto;flex:none;padding:8px 12px;min-height:40px;font-size:12px}.rail-icon{width:17px;height:17px}.ops-nav-links a[aria-current]{box-shadow:inset 0 -2px var(--gold)}main,footer{width:100%;margin-inline:0;padding-inline:clamp(14px,3vw,30px)}main{padding-top:20px}.ops-hero{min-height:390px;padding:30px 25px;grid-template-columns:minmax(0,1fr) minmax(180px,210px)}}
+@media(max-width:950px){:root{--rail:0px;--topbar:122px}.ops-header nav{height:68px;min-height:68px;padding:0 17px;flex-wrap:nowrap;position:relative}.ops-header .brand{font-size:18px}.ops-header .ops-insignia{width:42px;height:42px}.ops-nav-links{position:absolute;top:68px;bottom:auto;left:0;width:100%;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;padding:6px 12px;border-right:0;border-top:1px solid #46565370;height:54px;overflow-x:auto;overflow-y:hidden;background:#0e181beF;box-shadow:none;scrollbar-width:thin}.rail-caption,.rail-footer{display:none}.ops-nav-links a,.ops-nav-links button{width:auto;flex:none;padding:8px 12px;min-height:40px;font-size:12px}.rail-icon{width:17px;height:17px}.ops-nav-links a[aria-current]{box-shadow:inset 0 -2px var(--gold)}main,footer{width:100%;margin-inline:0;padding-inline:clamp(14px,3vw,30px)}main{padding-top:20px}.ops-hero{min-height:390px;padding:30px 25px;grid-template-columns:minmax(0,1fr) minmax(180px,210px)}}
 @media(max-width:600px){.ops-header nav{padding-inline:10px;gap:6px}.ops-header .brand{font-size:15px;gap:7px}.ops-header .brand small{font-size:7px;letter-spacing:.03em}.ops-header .ops-insignia{width:37px;height:37px}.ops-nav-actions{gap:4px}.ops-nav-actions button,#ops-menu>summary{padding:6px 8px}.ops-nav-links{padding-inline:8px}.ops-nav-links a,.ops-nav-links button{padding:8px 10px;gap:6px}.workspace-heading{margin-bottom:16px}.workspace-edition{display:none}.ops-hero{grid-template-columns:1fr;min-height:auto;padding:35px 19px 19px;gap:22px}.ops-hero h1{font-size:clamp(40px,11vw,64px)}.ops-hero .hero-art{background-position:62% center}.ops-status{padding:14px}.ops-route{padding:12px 22px 12px 12px;min-height:100px}.ops-route strong{font-size:15px}.ops-route small{font-size:11px}.ops-spotlight.sentinel-spotlight,.compatibility-advisory{padding:17px}.ops-routes{gap:8px}.ops-feature-grid{gap:12px}}
 @media(prefers-reduced-motion:reduce){.ops-route:hover{transform:none}}
+
+/* The fixed desktop rail must use the viewport, not the blurred header. */
+@media(min-width:951px){
+ .ops-nav-links{height:calc(100vh - var(--topbar));height:calc(100dvh - var(--topbar));bottom:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:90px}
+ .ops-nav-links>*{flex-shrink:0}
+ #oracle-float{left:12px;right:auto;bottom:12px;width:calc(var(--rail) - 24px);min-height:60px;z-index:32;gap:8px;padding:8px 9px}
+ #oracle-float .oracle-avatar{width:34px;height:34px;flex-shrink:0}
+ #oracle-float>div{min-width:0}
+ #oracle-float strong{font-size:10px;letter-spacing:.08em}
+ #oracle-float small{font-size:9px;line-height:1.35}
+}
+@media(max-width:380px){
+ .ops-header nav{padding-inline:8px;gap:5px}
+ .ops-header .brand{font-size:14px;gap:5px}
+ .ops-header .brand small{display:none}
+ .ops-header .ops-insignia{width:31px;height:31px}
+ .ops-nav-actions button,#ops-menu>summary{padding:6px 7px}
+}
