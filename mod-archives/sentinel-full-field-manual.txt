@@ -1,15 +1,15 @@
-PROXIMUS / SENTINEL — MONARCH CATACLYSM
-v0.1-F.0 | Current public release
+PROXIMUS / SENTINEL — MONARCH BASTION
+v0.1-H.0 | Current public release
 Powered by ZevRo | Proximus Archives
 
-Sentinel Monarch Cataclysm — autonomous companion for offline solo SPT. Twelve revised thermal assemblies, reactive reactor, shock-diamond exhaust, blackened steel, full armory, natural escort, Guardian, Trinity Arsenal and 55 approved robotic voice cues.
+Sentinel Monarch Bastion — complete autonomous companion for offline solo SPT. Full Overlord arsenal in Hold, adaptive ordnance director, reactive combat armor and reactor, Invictus swept frame, Guardian, Trinity Arsenal and 55 approved robotic voice cues.
 
 Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.
 
 INSTALLATION
 ============
 - Close game, launcher and server. Back up the SPT profile, plug-ins and settings.
-- Download the complete Monarch Cataclysm v0.1-F.0 ZIP and extract all files outside SPT. No separate packages are needed.
+- Download the complete Monarch Bastion v0.1-H.0 ZIP and extract all files outside SPT. No separate packages are needed.
 - Run INSTALL.cmd, select the current SPT root and confirm OFFLINE. The installer checks supported target assemblies, compiles the DLL locally and automatically backs up the previous DLL before replacement. Existing config retained.
 - Restart SPT. Deploy using Ctrl+Alt+N in an offline raid. Confirm Guardian, Titan and all weapons in a controlled test. Keep the backup until satisfied.
 
@@ -17,10 +17,12 @@ FIELD CONTROLS AND CONFIGURATION
 ================================
 - Deploy/recall: Ctrl+Alt+N. Starts Passive. Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor. F12 > 05 | Combat > ModeSelector directly selects mode.
 - Titan: select Overlord; F12 > 32 | Titan Protocol > Enabled ON. Cataclysm deploys automatically, retracts when leaving Overlord and retains the swept frame in compact flight. Cosmetic armor; configured protection and weapon values remain unchanged.
-- Cataclysm reactor: F12 > 46 | Monarch Cataclysm > ReactorFrame ON (default). Disable and recall/redeploy for Tempest; reactive reactor load is cosmetic.
+- Bastion: F12 > 48 | Monarch Bastion > FullArsenalHold, AdaptiveOrdnanceDirector, ReactiveArmorAndReactor and CombatTelemetry default ON. HoldPitchAssist is 0–12 degrees. Keep 47 | Monarch Invictus > AdaptiveRig and PreserveSweptFrame enabled.
+- Cataclysm reactor: F12 > 46 | Monarch Cataclysm > ReactorFrame ON. The reactive reactor load is cosmetic.
 - Guardian: Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive while deployed. Look for GUARDIAN ONLINE. Recall/raid exit/redeploy resets OFF. Aegis Enabled controls visuals only. Guardian protects only within range and with clear path.
 - Escort: Ctrl+Alt+, cycles formations, Ctrl+Alt+. holds/resumes. Vanguard default is front-right escort with visual scans; compact movement helps with narrow passages.
 - Trinity: in Overlord, F12 > 25 | Trinity Arsenal > AutomaticRotation on. Rotary opening, alternating available Hellstorm and Event Horizon weapons. Ctrl+Alt+End manually requests Horizon; targeting, clearance and cooldown gates remain.
+- Hold in Overlord: Ctrl+Alt+Period; heavy rotation follows a completed rotary opening if the target survives, with clearance and cooldown gates. Watch HOLD M/H counters. Ctrl+Alt+End requests Horizon.
 - Horizon: F12 > 22 | Event Horizon, with 2.5-second charge and configurable power; uses native health requests rather than full native projectile physics. Owner excluded and established ally protection retained.
 - F12 > 30 | Aegis Ascendant controls projector, owner pulse, relay and sound. F12 > 31 | Phantom Drive controls exhaust, wake, audio and telemetry.
 - F12 > 24 | Machina Command Deck configures HUD scale, position, telemetry, commentary and StreamSafe. F12 > 16 | Sovereign Core controls adaptive effects.
@@ -34,12 +36,12 @@ FIELD CONTROLS AND CONFIGURATION
 
 FEATURES
 ========
-- Eight telescoping armor petals on the paired rear exhaust nozzles.
-- Two redesigned articulated radiator spines and two rebuilt forward kinetic cheeks replace the previous panels.
-- Reactive violet-to-amber reactor thermal bus responds to measured flight load, Titan heat and Horizon charge; cosmetic telemetry.
-- Six-cell shock-diamond pressure texture reuses existing Phantom renderers; new reactor lock audio and HUD load band.
-- 109 mesh-material parts, 75 animated nodes, 182,580 triangles; 61 neutral pose samples and 21 selected armor clearance checks passed.
-- Full existing companion, flight, weapon, voice and Guardian functionality retained. No balance changes.
+- Full Overlord arsenal in stationary Hold: rotary opening, Hellstorm missile lock and flight, Event Horizon charge and flight, with existing permissions and clearance gates.
+- Adaptive ordnance director screens unsuitable heavy openings and alternates after launches or deferrals; bounds stalled missile voice reservations.
+- Bounded whole-hull pitch assist for Hold, retaining Invictus gimbal limits and stationary center.
+- Weapon-linked armor folds and reactor accents along the existing validated common deployment track; compact flight takes priority.
+- New Bastion telemetry for combat stage, hold duration, heavy launch counts and deferrals.
+- Invictus mechanical rig retained byte-for-byte: 27 animation tracks, 109 mesh-material parts, 184,860 triangles. All 185 inherited runtime assets unchanged.
 - Omniscience Protocol: read-only near-owner hostile shot reports even in Passive; verifies live in-range hostile identity and displays observed attack bearing, range, close/occluded contact and threat pressure. Reports expire after three seconds; optional existing robotic warning.
 - Phantom Ascension: up to six two-leg detour candidates, clearance-checked response within existing speed caps, acceleration banking and short conditional evasions. Guardian, hold, compact/support modes and weapon commitments take precedence.
 - Neural Overdrive: 128-slot nearest-first scanner, rotating obstruction fallback and up to 24 visibility candidates per scan; immediate idle scan wake on incoming fire. Optional scan timing and renderer telemetry.
@@ -52,7 +54,7 @@ FEATURES
 
 TROUBLESHOOTING
 ===============
-- Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-F.0. Compact folding is intentional; report unexpected shell changes or clipping.
+- Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-H.0. Compact folding is intentional; report unexpected shell changes or clipping.
 - Guardian does not toggle: deploy first. Use Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive. Check hotkey conflict, range and clear path. The Aegis presentation toggle does not arm Guardian.
 - No new voice: check UseMachinaVoice, master ActionVoice and volume. Disable UseExternalVoiceOverrides unless you want your own local WAVs. Optional mature speech requires opt-in.
 - Installer/raid issue: run DIAGNOSTICS.cmd and check BepInEx/LogOutput.log. Verify exact supported version, and restore backed-up DLL if needed. Latest build has static/model validation only.
@@ -73,11 +75,10 @@ RECOVERY
 
 VALIDATION
 ==========
-- Current rebuilt Sentinel public release. 37 static/model scenario scripts passed; appearance approved by ZevRo. Live compilation, gameplay, performance and third-party compatibility are not independently verified. Offline solo only.
+- Current rebuilt Sentinel public release approved by ZevRo. 39 source/model scenario scripts passed. Live compilation, gameplay, performance and third-party compatibility are not independently verified. Offline solo only.
 
 PACKAGE INTEGRITY
 =================
-- PROXIMUS-SENTINEL-v0.1-F.0-MONARCH-CATACLYSM.zip
-- 185045774 bytes
-- SHA-256: 7b75bf983c9abfd008aba5c188ab82ad26e36d4e5094ca861e3c92637c5e5466
-
+- PROXIMUS-SENTINEL-v0.1-H.0-MONARCH-BASTION.zip
+- 198975249 bytes
+- SHA-256: 6dfeb00aad424d5fbcf552127ebb99ab8f7751d4497b7a6e2d2850bfba600108
