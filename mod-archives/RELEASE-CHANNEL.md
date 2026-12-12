@@ -9,3 +9,5 @@ when shipped. Do not invent dates or imply a release is verified without a
 test. Update the catalog cache version when publishing.
 
 Sentinel Monarch Obsidian v0.1-D.0 is the first public release in the rebuilt Sentinel line. Retain future Sentinel release notes only from this baseline onward. The current ZIP is complete. Static/model verification is not live runtime or compatibility certification.
+
+Monarch Tempest v0.1-E.0 is the current complete public package. Retain Obsidian as the first release note of the rebuilt line; current complete ZIP only.

@@ -6,17 +6,17 @@
   "releases": [
     {
       "name": "Sentinel",
-      "version": "0.1-D.0",
+      "version": "0.1-E.0",
       "category": "Powers",
-      "description": "Sentinel Monarch Obsidian — the rebuilt autonomous companion for offline solo SPT. Blackened steel, integrated armory, articulated Titan crown, natural escort, adaptive flight, Guardian, Trinity Arsenal and 55 approved robotic voice cues. Complete public baseline.",
-      "status": "Complete public rebuild / Monarch Obsidian",
+      "description": "Sentinel Monarch Tempest — the autonomous companion for offline solo SPT. Eight articulating armor assemblies, staged Titan ignition, mechanical latch sounds, blackened steel, integrated armory, natural escort, Guardian, Trinity Arsenal and 55 approved robotic voice cues.",
+      "status": "Complete public release / Monarch Tempest",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.",
       "tutorial": [
         "Deploy/recall: Ctrl+Alt+N. Starts Passive. Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor. F12 > 05 | Combat > ModeSelector directly selects mode.",
-        "Titan: select Overlord; F12 > 32 | Titan Protocol > Enabled ON. The Obsidian crown deploys automatically, retracts when leaving Overlord, and folds in confined flight. Cosmetic armor; protection and weapon values retain their configured behavior.",
-        "Blackened armor and crown: F12 > 44 | Monarch Obsidian > BlackCrown ON (default). Recall/redeploy after changing appearance settings.",
+        "Titan: select Overlord; F12 > 32 | Titan Protocol > Enabled ON. Tempest deploys automatically in stages, retracts when leaving Overlord, and folds in confined flight. Cosmetic armor; configured protection and weapon values remain unchanged.",
+        "Tempest armor: F12 > 45 | Monarch Tempest > TempestMantle ON (default). Disable and recall/redeploy to use Obsidian; F12 > 44 | Monarch Obsidian > BlackCrown controls the black-metal base.",
         "Guardian: Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive while deployed. Look for GUARDIAN ONLINE. Recall/raid exit/redeploy resets OFF. Aegis Enabled controls visuals only. Guardian protects only within range and with clear path.",
         "Escort: Ctrl+Alt+, cycles formations, Ctrl+Alt+. holds/resumes. Vanguard default is front-right escort with visual scans; compact movement helps with narrow passages.",
         "Trinity: in Overlord, F12 > 25 | Trinity Arsenal > AutomaticRotation on. Rotary opening, alternating available Hellstorm and Event Horizon weapons. Ctrl+Alt+End manually requests Horizon; targeting, clearance and cooldown gates remain.",
@@ -32,7 +32,7 @@
         "See the complete field manual and included START-HERE.txt for current setup, controls and troubleshooting."
       ],
       "troubleshooting": [
-        "Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-D.0. Compact folding is intentional; report unexpected shell changes or clipping.",
+        "Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-E.0. Compact folding is intentional; report unexpected shell changes or clipping.",
         "Guardian does not toggle: deploy first. Use Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive. Check hotkey conflict, range and clear path. The Aegis presentation toggle does not arm Guardian.",
         "No new voice: check UseMachinaVoice, master ActionVoice and volume. Disable UseExternalVoiceOverrides unless you want your own local WAVs. Optional mature speech requires opt-in.",
         "Installer/raid issue: run DIAGNOSTICS.cmd and check BepInEx/LogOutput.log. Verify exact supported version, and restore backed-up DLL if needed. Latest build has static/model validation only."
@@ -46,19 +46,18 @@
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
       "rollback": "Close SPT and restore the installer’s automatic local DLL backup if needed. The public archive contains the current complete build only.",
-      "note": "First public release of the rebuilt Sentinel line. 35 static/model scenario scripts passed; appearance approved by ZevRo. Live compilation, gameplay, performance and third-party compatibility are not independently verified. Offline solo only.",
-      "filename": "PROXIMUS-SENTINEL-v0.1-D.0-MONARCH-OBSIDIAN.zip",
-      "bytes": 162860682,
-      "sha256": "20e1da5638876d1a752d38708f8d042276f2abb3a20f110a5ad3455de879af78",
+      "note": "Second public release in the rebuilt Sentinel line. 36 static/model scenario scripts passed; appearance approved by ZevRo. Live compilation, gameplay, performance and third-party compatibility are not independently verified. Offline solo only.",
+      "filename": "PROXIMUS-SENTINEL-v0.1-E.0-MONARCH-TEMPEST.zip",
+      "bytes": 173700784,
+      "sha256": "d0f1655fd0cf72466efbc12f2791a4ba002b3dec74d63503ea40f8430fd9223b",
       "history": [],
       "changes": [
-        "Monarch Obsidian introduces the rebuilt Sentinel airframe as the public release baseline.",
-        "Blackened forged steel and machined gunmetal: six baked 1024 × 1024 albedo, normal and metallic/smoothness maps.",
-        "Four hinged plates form a deployed Titan crown, with forward swept armor and Titan-only amber ignition inlays.",
-        "59 animated nodes and 142,560 triangles; 61 neutral animation samples, six launcher lips and 21 sampled armor clearance checks passed.",
-        "Standard and Titan forms, compact flight, natural escort, hold tracking, Trinity Arsenal, Guardian and transformation effects included.",
-        "Complete standalone source installer with 55 approved recorded cues, diagnostic tools and art assets.",
-        "35 static/model scenario scripts passed; ZevRo approved the appearance. No independent live compilation, gameplay or third-party compatibility certification."
+        "Eight major moving armor assemblies: four sliding curved lift collars, two broad armored flanks and two elongated rear crown blades.",
+        "Three independently staged ignition banks, three original mechanical audio cues and a final lock-in pulse.",
+        "Blackened forged steel with six 1024px baked material maps; weapon and propulsion anchor groups preserved.",
+        "87 mesh-material parts, 53 animated nodes and 161,528 triangles; 61 neutral pose samples and 21 sampled clearance checks passed.",
+        "All prior combat, flight, voice, Guardian and Trinity systems retained; no balance changes.",
+        "36 static/model scenario scripts passed; ZevRo approved the appearance. Live compilation, gameplay, performance and third-party compatibility are not independently verified."
       ],
       "new": true,
       "files": [
@@ -100,25 +99,28 @@
         "compact flight",
         "voice cues",
         "reactor",
-        "transformation"
+        "transformation",
+        "tempest",
+        "lift collars",
+        "mantle",
+        "crown latch"
       ],
       "installation": [
         "Close game, launcher and server. Back up the SPT profile, plug-ins and settings.",
-        "Download the complete Monarch Obsidian v0.1-D.0 ZIP and extract all files outside SPT. No separate packages are needed.",
+        "Download the complete Monarch Tempest v0.1-E.0 ZIP and extract all files outside SPT. No separate packages are needed.",
         "Run INSTALL.cmd, select the current SPT root and confirm OFFLINE. The installer checks supported target assemblies, compiles the DLL locally and automatically backs up the previous DLL before replacement. Existing config retained.",
         "Restart SPT. Deploy using Ctrl+Alt+N in an offline raid. Confirm Guardian, Titan and all weapons in a controlled test. Keep the backup until satisfied."
       ],
       "releaseStatus": "up-to-date",
-      "art": "art/sentinel-monarch-obsidian-titan.webp",
+      "art": "art/sentinel-monarch-tempest-titan.webp",
       "artKind": "model",
-      "artCaption": "Actual Monarch Obsidian authored 3D model, rendered in a studio. In-game lighting and poses differ.",
+      "artCaption": "Actual Monarch Tempest authored 3D model, rendered in a studio. In-game lighting and poses differ.",
       "features": [
-        "Monarch Obsidian introduces the rebuilt Sentinel airframe as the public release baseline.",
-        "Blackened forged steel and machined gunmetal: six baked 1024 × 1024 albedo, normal and metallic/smoothness maps.",
-        "Four hinged plates form a deployed Titan crown, with forward swept armor and Titan-only amber ignition inlays.",
-        "59 animated nodes and 142,560 triangles; 61 neutral animation samples, six launcher lips and 21 sampled armor clearance checks passed.",
-        "Standard and Titan forms, compact flight, natural escort, hold tracking, Trinity Arsenal, Guardian and transformation effects included.",
-        "Complete standalone source installer with 55 approved recorded cues, diagnostic tools and art assets.",
+        "Eight major moving armor assemblies: four sliding curved lift collars, two broad armored flanks and two elongated rear crown blades.",
+        "Three independently staged ignition banks, three original mechanical audio cues and a final lock-in pulse.",
+        "Blackened forged steel with six 1024px baked material maps; weapon and propulsion anchor groups preserved.",
+        "87 mesh-material parts, 53 animated nodes and 161,528 triangles; 61 neutral pose samples and 21 sampled clearance checks passed.",
+        "All prior combat, flight, voice, Guardian and Trinity systems retained; no balance changes.",
         "Omniscience Protocol: read-only near-owner hostile shot reports even in Passive; verifies live in-range hostile identity and displays observed attack bearing, range, close/occluded contact and threat pressure. Reports expire after three seconds; optional existing robotic warning.",
         "Phantom Ascension: up to six two-leg detour candidates, clearance-checked response within existing speed caps, acceleration banking and short conditional evasions. Guardian, hold, compact/support modes and weapon commitments take precedence.",
         "Neural Overdrive: 128-slot nearest-first scanner, rotating obstruction fallback and up to 24 visibility candidates per scan; immediate idle scan wake on incoming fire. Optional scan timing and renderer telemetry.",
@@ -131,12 +133,12 @@
       ],
       "voiceShowcase": {
         "title": "Machina Vox / Complete Public Voice Pack",
-        "version": "0.1-D.0",
+        "version": "0.1-E.0",
         "label": "Complete public edition",
-        "publicVersion": "0.1-D.0",
+        "publicVersion": "0.1-E.0",
         "summary": "55 distinct approved Machina recordings are included, with matching fallback recordings. No separate voice download or activation purchase.",
-        "art": "art/sentinel-monarch-obsidian-titan.webp",
-        "artCaption": "Actual Monarch Obsidian authored 3D model, rendered in a studio. In-game lighting and poses differ.",
+        "art": "art/sentinel-monarch-tempest-titan.webp",
+        "artCaption": "Actual Monarch Tempest authored 3D model, rendered in a studio. In-game lighting and poses differ.",
         "stats": [
           {
             "value": "55",
@@ -230,19 +232,19 @@
         ],
         "profiles": [
           {
-            "version": "0.1-D.0",
-            "name": "Machina Vox (Monarch Obsidian)",
+            "version": "0.1-E.0",
+            "name": "Machina Vox (Monarch Tempest)",
             "availability": "Included in complete public ZIP",
             "detail": "New robotic spoken lines; optional mature commentary remains opt-in. Standard tactical, medical and navigation cues included."
           },
           {
-            "version": "0.1-D.0",
+            "version": "0.1-E.0",
             "name": "Abyssal / Archon fallback profiles",
             "availability": "Included in complete public ZIP",
             "detail": "Fallback recordings synchronized with the new voice."
           },
           {
-            "version": "0.1-D.0",
+            "version": "0.1-E.0",
             "name": "Custom recordings",
             "availability": "Supported for all users",
             "detail": "IMPORT-VOICES.cmd recognizes all 55 slots. Enable UseExternalVoiceOverrides intentionally."
@@ -256,7 +258,7 @@
         "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.",
         "privacy": "Public release approved by ZevRo. All current recorded voice cues and Sentinel functionality are bundled."
       },
-      "downloadPage": "downloads/sentinel-monarch-obsidian.html"
+      "downloadPage": "downloads/sentinel-monarch-tempest.html"
     },
     {
       "name": "Sovereign Hitmarker",
@@ -1930,6 +1932,24 @@
     "entries": [
       {
         "module": "Sentinel",
+        "version": "0.1-E.0",
+        "date": "2026-12-11",
+        "title": "MONARCH TEMPEST",
+        "kind": "Complete public release",
+        "summary": "Sentinel Monarch Tempest — the autonomous companion for offline solo SPT. Eight articulating armor assemblies, staged Titan ignition, mechanical latch sounds, blackened steel, integrated armory, natural escort, Guardian, Trinity Arsenal and 55 approved robotic voice cues.",
+        "changes": [
+          "Eight major moving armor assemblies: four sliding curved lift collars, two broad armored flanks and two elongated rear crown blades.",
+          "Three independently staged ignition banks, three original mechanical audio cues and a final lock-in pulse.",
+          "Blackened forged steel with six 1024px baked material maps; weapon and propulsion anchor groups preserved.",
+          "87 mesh-material parts, 53 animated nodes and 161,528 triangles; 61 neutral pose samples and 21 sampled clearance checks passed.",
+          "All prior combat, flight, voice, Guardian and Trinity systems retained; no balance changes.",
+          "36 static/model scenario scripts passed; ZevRo approved the appearance. Live compilation, gameplay, performance and third-party compatibility are not independently verified."
+        ],
+        "private": false,
+        "includedInCurrent": false
+      },
+      {
+        "module": "Sentinel",
         "version": "0.1-D.0",
         "date": "2026-12-11",
         "title": "MONARCH OBSIDIAN",
@@ -1945,7 +1965,7 @@
           "35 static/model scenario scripts passed; ZevRo approved the appearance. No independent live compilation, gameplay or third-party compatibility certification."
         ],
         "private": false,
-        "includedInCurrent": false
+        "includedInCurrent": true
       },
       {
         "module": "Sovereign Hitmarker",
