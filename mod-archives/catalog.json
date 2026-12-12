@@ -6,16 +6,16 @@
   "releases": [
     {
       "name": "Sentinel",
-      "version": "0.1-K.0",
+      "version": "0.1-M.0",
       "category": "Powers",
-      "description": "Sentinel Monarch Ignition — complete autonomous companion with cinematic rotary flashes, a growing Singularity plasma charge, stronger six-nozzle exhaust, continuous turbine audio in Hold and escort, Judicator machined housings, Advance & Secure and 55 approved robotic voice cues.",
-      "status": "Complete public release / Monarch Ignition",
+      "description": "Sentinel Monarch Thunder — autonomous solo companion with Judicator mechanical armor, cinematic rotary fire, Vigil observation radar, Singularity energy weapon, six-nozzle propulsion and complete Machina voice suite.",
+      "status": "Complete public release / Monarch Thunder",
       "requires": "",
       "component": "Client",
       "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.",
       "tutorial": [
         "Deploy/recall: Ctrl+Alt+N. Starts Passive. Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor. F12 > 05 | Combat > ModeSelector directly selects mode.",
-        "Titan: select Overlord; F12 > 32 | Titan Protocol > Enabled ON. Cataclysm deploys automatically, retracts when leaving Overlord and retains the swept frame in compact flight. Cosmetic armor; configured protection and weapon values remain unchanged.",
+        "Titan: select Overlord; F12 > 32 | Titan Protocol > Enabled ON. The current Titan frame deploys automatically, retracts when leaving Overlord and retains the swept frame in compact flight. Cosmetic armor; configured protection and weapon values remain unchanged.",
         "Bastion: F12 > 48 | Monarch Bastion > FullArsenalHold, AdaptiveOrdnanceDirector, ReactiveArmorAndReactor and CombatTelemetry default ON. HoldPitchAssist is 0–12 degrees. Keep 47 | Monarch Invictus > AdaptiveRig and PreserveSweptFrame enabled.",
         "Cataclysm reactor: F12 > 46 | Monarch Cataclysm > ReactorFrame ON. The reactive reactor load is cosmetic.",
         "Guardian: Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive while deployed. Look for GUARDIAN ONLINE. Recall/raid exit/redeploy resets OFF. Aegis Enabled controls visuals only. Guardian protects only within range and with clear path.",
@@ -34,13 +34,16 @@
         "See the complete field manual and included START-HERE.txt for current setup, controls and troubleshooting.",
         "Empyrean: Ctrl+Alt+Home orders Advance & Secure at aimed terrain; Ctrl+Alt+Backspace cancels and resumes escort.",
         "Judicator: F12 > 50 | Monarch Judicator > MachinedWeaponHousings, MechanicalSleeves and MechanicsTelemetry default ON. Recall/redeploy after changing model.",
-        "Ignition: F12 > 51 | Monarch Ignition > IncandescentRotary, PlasmaSingularity, TurbinePropulsion and RotaryFlashLights default ON. ChargeDiameter 1.25m; PlumePower 1.45. Recall/redeploy after presentation changes."
+        "Ignition: F12 > 51 | Monarch Ignition > IncandescentRotary, PlasmaSingularity, TurbinePropulsion and RotaryFlashLights default ON. ChargeDiameter 1.25m; PlumePower 1.45. Recall/redeploy after presentation changes.",
+        "Vigil: F12 > 52 | Monarch Vigil: ContactMemory, TacticalRadar, HoldWatchResponse, SensorOptics default ON; RadarInEscort defaults OFF.",
+        "Thunder: F12 > 53 | Monarch Thunder: DirectionalCannonFlash, ThunderCannonAudio default ON. FlashMagnitude 1.18, CannonPresence 1.3. Recall and redeploy after changes."
       ],
       "troubleshooting": [
-        "Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-K.0. Compact folding is intentional; report unexpected shell changes or clipping.",
+        "Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-M.0. Compact folding is intentional; report unexpected shell changes or clipping.",
         "Guardian does not toggle: deploy first. Use Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive. Check hotkey conflict, range and clear path. The Aegis presentation toggle does not arm Guardian.",
         "No new voice: check UseMachinaVoice, master ActionVoice and volume. Disable UseExternalVoiceOverrides unless you want your own local WAVs. Optional mature speech requires opt-in.",
-        "Installer/raid issue: run DIAGNOSTICS.cmd and check BepInEx/LogOutput.log. Verify exact supported version, and restore backed-up DLL if needed. Latest build has static/model validation only."
+        "Installer/raid issue: run DIAGNOSTICS.cmd and check BepInEx/LogOutput.log. Verify exact supported version, and restore backed-up DLL if needed. Latest build has static/model validation only.",
+        "If the old cannon audio persists, check ThunderCannonAudio, recall/redeploy, confirm the current HUD version and check BepInEx logs. Disabling this option intentionally loads prior/custom sounds."
       ],
       "commands": [
         "INSTALL.cmd",
@@ -51,16 +54,17 @@
       "requirements": "Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.",
       "installer": "INSTALL.cmd",
       "rollback": "Close SPT and restore the installer’s automatic local DLL backup if needed. The public archive contains the current complete build only.",
-      "note": "Current rebuilt Sentinel public release approved by ZevRo. 42 source/media/model scenario scripts passed; live compilation, gameplay, performance and compatibility not independently verified. Offline solo only.",
-      "filename": "PROXIMUS-SENTINEL-v0.1-K.0-MONARCH-IGNITION.zip",
-      "bytes": 215597109,
-      "sha256": "2712bfb6bcc6c99ef6391ae563b75fc634e40b528d1d07c008b51bfa6b23976f",
+      "note": "Current public release approved by ZevRo. 51 source/media/model test and audit scripts passed; live compilation, gameplay, appearance, performance and third-party compatibility not independently verified. Solo offline only.",
+      "filename": "PROXIMUS-SENTINEL-v0.1-M.0-MONARCH-THUNDER.zip",
+      "bytes": 220583342,
+      "sha256": "9bb7f25604c8b4cab691fde666cf88c1b7295716ae3a2f40a2fc45aacf1205b9",
       "history": [],
       "changes": [
-        "1024px rotary flash layers, irregular ignition petals and optional brief shadowless local illumination.",
-        "Event Horizon/Singularity: growing 1.25m default visual charge sphere, animated corona and new original 2.5-second charge sound; unchanged gameplay launch and timing.",
-        "Six-nozzle high-definition plasma and configurable plume length, plus original continuous turbine audio in Hold and escort.",
-        "42 source/media/model scenario scripts passed. Approved Judicator geometry unchanged; live compilation, appearance, performance and compatibility not independently verified."
+        "Directional rotary gas flash: six distinct 1024 × 1024 side and end-on alpha profiles, rapidly fading incandescent cores, optional brief warm local illumination and varying blast shapes.",
+        "Original 48 kHz cannon sound bank: separate heavy and standard five-second broadband firing loops, mechanical wind-up and decaying report tail; not a real weapon recording.",
+        "FlashMagnitude and CannonPresence settings retain existing master volume settings; previous/custom WAV overrides remain available via the Thunder audio toggle.",
+        "Inherited Vigil observation layer: up to eight verified recent contacts, fading last-observed positions, isolated Hold watch direction and subtle idle Titan optics.",
+        "51 test and audit scripts passed; all 195 inherited runtime media files identical; no changes to weapon logic or geometry. Live in-game sound, appearance, performance and compatibility not independently verified."
       ],
       "new": true,
       "files": [
@@ -122,11 +126,17 @@
         "ignition",
         "turbine sound",
         "plasma singularity",
-        "incandescent rotary"
+        "incandescent rotary",
+        "vigil",
+        "thunder",
+        "radar",
+        "contact memory",
+        "directional flash",
+        "cannon audio"
       ],
       "installation": [
         "Close game, launcher and server. Back up the SPT profile, plug-ins and settings.",
-        "Download the complete Monarch Ignition v0.1-K.0 ZIP and extract all files outside SPT. No separate packages are needed.",
+        "Download the complete Monarch Thunder v0.1-M.0 ZIP and extract all files outside SPT. No separate packages are needed.",
         "Run INSTALL.cmd, select the current SPT root and confirm OFFLINE. The installer checks supported target assemblies, compiles the DLL locally and automatically backs up the previous DLL before replacement. Existing config retained.",
         "Restart SPT. Deploy using Ctrl+Alt+N in an offline raid. Confirm Guardian, Titan and all weapons in a controlled test. Keep the backup until satisfied."
       ],
@@ -135,7 +145,13 @@
       "artKind": "model",
       "artCaption": "Actual Monarch Judicator exported geometry in studio lighting; in-game materials and poses may differ.",
       "features": [
-        "1024px rotary flash layers, irregular ignition petals and optional brief shadowless local illumination.",
+        "Directional rotary gas flash: six distinct 1024 × 1024 side and end-on alpha profiles, rapidly fading incandescent cores, optional brief warm local illumination and varying blast shapes.",
+        "Original 48 kHz cannon sound bank: separate heavy and standard five-second broadband firing loops, mechanical wind-up and decaying report tail; not a real weapon recording.",
+        "FlashMagnitude and CannonPresence settings retain existing master volume settings; previous/custom WAV overrides remain available via the Thunder audio toggle.",
+        "Bounded eight-contact memory and eight-entry shot queue; records verified near-owner shot origins and current visible locks, never continuously tracks concealed positions.",
+        "Configurable 20–150 m radar scale, 3–12 second fading retention, age/range display and on-screen positioning.",
+        "Idle Hold watch response: observes recent fire without moving the anchor or granting weapon permission; active combat and ordnance take precedence.",
+        "Ignition: growing Singularity charge sphere, animated corona, six-nozzle plasma and persistent turbine sound in Hold and escort.",
         "Event Horizon/Singularity: growing 1.25m default visual charge sphere, animated corona and new original 2.5-second charge sound; unchanged gameplay launch and timing.",
         "Six-nozzle high-definition plasma and configurable plume length, plus original continuous turbine audio in Hold and escort.",
         "Ten existing static weapon parts replaced with hollow machined Horizon, rotary and Hellstorm housings; approved shell and transformation tracks retained.",
@@ -161,9 +177,9 @@
       ],
       "voiceShowcase": {
         "title": "Machina Vox / Complete Public Voice Pack",
-        "version": "0.1-K.0",
+        "version": "0.1-M.0",
         "label": "Complete public edition",
-        "publicVersion": "0.1-K.0",
+        "publicVersion": "0.1-M.0",
         "summary": "55 distinct approved Machina recordings are included, with matching fallback recordings. No separate voice download or activation purchase.",
         "art": "art/sentinel-monarch-judicator-titan.webp",
         "artCaption": "Actual Monarch Judicator exported geometry in studio lighting; in-game materials and poses may differ.",
@@ -260,19 +276,19 @@
         ],
         "profiles": [
           {
-            "version": "0.1-K.0",
-            "name": "Machina Vox (Monarch Ignition)",
+            "version": "0.1-M.0",
+            "name": "Machina Vox (Monarch Thunder)",
             "availability": "Included in complete public ZIP",
             "detail": "New robotic spoken lines; optional mature commentary remains opt-in. Standard tactical, medical and navigation cues included."
           },
           {
-            "version": "0.1-K.0",
+            "version": "0.1-M.0",
             "name": "Abyssal / Archon fallback profiles",
             "availability": "Included in complete public ZIP",
             "detail": "Fallback recordings synchronized with the new voice."
           },
           {
-            "version": "0.1-K.0",
+            "version": "0.1-M.0",
             "name": "Custom recordings",
             "availability": "Supported for all users",
             "detail": "IMPORT-VOICES.cmd recognizes all 55 slots. Enable UseExternalVoiceOverrides intentionally."
@@ -286,7 +302,7 @@
         "compatibility": "Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.",
         "privacy": "Public release approved by ZevRo. All current recorded voice cues and Sentinel functionality are bundled."
       },
-      "downloadPage": "downloads/sentinel-monarch-ignition.html"
+      "downloadPage": "downloads/sentinel-monarch-thunder.html"
     },
     {
       "name": "Sovereign Hitmarker",
@@ -1958,6 +1974,38 @@
   "releaseChannel": {
     "title": "PROXIMUS Release Channel",
     "entries": [
+      {
+        "module": "Sentinel",
+        "version": "0.1-M.0",
+        "date": "2026-12-11",
+        "title": "Monarch Thunder",
+        "kind": "Complete public release",
+        "summary": "Sentinel Monarch Thunder — autonomous solo companion with Judicator mechanical armor, cinematic rotary fire, Vigil observation radar, Singularity energy weapon, six-nozzle propulsion and complete Machina voice suite.",
+        "changes": [
+          "Directional rotary gas flash: six distinct 1024 × 1024 side and end-on alpha profiles, rapidly fading incandescent cores, optional brief warm local illumination and varying blast shapes.",
+          "Original 48 kHz cannon sound bank: separate heavy and standard five-second broadband firing loops, mechanical wind-up and decaying report tail; not a real weapon recording.",
+          "FlashMagnitude and CannonPresence settings retain existing master volume settings; previous/custom WAV overrides remain available via the Thunder audio toggle.",
+          "Inherited Vigil observation layer: up to eight verified recent contacts, fading last-observed positions, isolated Hold watch direction and subtle idle Titan optics.",
+          "51 test and audit scripts passed; all 195 inherited runtime media files identical; no changes to weapon logic or geometry. Live in-game sound, appearance, performance and compatibility not independently verified."
+        ],
+        "private": false,
+        "includedInCurrent": true
+      },
+      {
+        "module": "Sentinel",
+        "version": "0.1-L.0",
+        "date": "2026-12-11",
+        "title": "Monarch Vigil",
+        "kind": "Development revision included in current release",
+        "summary": "Bounded tactical observation, stationary watch response and idle optics on the unchanged Judicator model.",
+        "changes": [
+          "Bounded eight-contact memory and eight-entry shot queue; records verified near-owner shot origins and current visible locks, never continuously tracks concealed positions.",
+          "Configurable 20–150 m radar scale, 3–12 second fading retention, age/range display and on-screen positioning.",
+          "Idle Hold watch response: observes recent fire without moving the anchor or granting weapon permission; active combat and ordnance take precedence."
+        ],
+        "private": false,
+        "includedInCurrent": true
+      },
       {
         "module": "Sentinel",
         "version": "0.1-K.0",

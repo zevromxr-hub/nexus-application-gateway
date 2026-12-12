@@ -1,22 +1,22 @@
-PROXIMUS / SENTINEL — MONARCH BASTION
-v0.1-K.0 | Current public release
+PROXIMUS / SENTINEL — MONARCH THUNDER
+v0.1-M.0 | Current public release
 Powered by ZevRo | Proximus Archives
 
-Sentinel Monarch Ignition — complete autonomous companion with cinematic rotary flashes, a growing Singularity plasma charge, stronger six-nozzle exhaust, continuous turbine audio in Hold and escort, Judicator machined housings, Advance & Secure and 55 approved robotic voice cues.
+Sentinel Monarch Thunder — autonomous solo companion with Judicator mechanical armor, cinematic rotary fire, Vigil observation radar, Singularity energy weapon, six-nozzle propulsion and complete Machina voice suite.
 
 Standalone offline solo SPT 4.1.6 / EFT 1.3.5.0.48914. No other Proximus modules, server mods, extra AI slots or third-party drone assets required. No Fika or live EFT. Uses locally compiled game-specific hooks; native resistance, clear paths, and mode restrictions apply. Third-party combinations are not certified; see the compatibility advisory on the archive front page.
 
 INSTALLATION
 ============
 - Close game, launcher and server. Back up the SPT profile, plug-ins and settings.
-- Download the complete Monarch Ignition v0.1-K.0 ZIP and extract all files outside SPT. No separate packages are needed.
+- Download the complete Monarch Thunder v0.1-M.0 ZIP and extract all files outside SPT. No separate packages are needed.
 - Run INSTALL.cmd, select the current SPT root and confirm OFFLINE. The installer checks supported target assemblies, compiles the DLL locally and automatically backs up the previous DLL before replacement. Existing config retained.
 - Restart SPT. Deploy using Ctrl+Alt+N in an offline raid. Confirm Guardian, Titan and all weapons in a controlled test. Keep the backup until satisfied.
 
 FIELD CONTROLS AND CONFIGURATION
 ================================
 - Deploy/recall: Ctrl+Alt+N. Starts Passive. Ctrl+Alt+Insert or Ctrl+Alt+PageUp cycles Passive → Interceptor → Assault → Overlord → Suppressor. F12 > 05 | Combat > ModeSelector directly selects mode.
-- Titan: select Overlord; F12 > 32 | Titan Protocol > Enabled ON. Cataclysm deploys automatically, retracts when leaving Overlord and retains the swept frame in compact flight. Cosmetic armor; configured protection and weapon values remain unchanged.
+- Titan: select Overlord; F12 > 32 | Titan Protocol > Enabled ON. The current Titan frame deploys automatically, retracts when leaving Overlord and retains the swept frame in compact flight. Cosmetic armor; configured protection and weapon values remain unchanged.
 - Bastion: F12 > 48 | Monarch Bastion > FullArsenalHold, AdaptiveOrdnanceDirector, ReactiveArmorAndReactor and CombatTelemetry default ON. HoldPitchAssist is 0–12 degrees. Keep 47 | Monarch Invictus > AdaptiveRig and PreserveSweptFrame enabled.
 - Cataclysm reactor: F12 > 46 | Monarch Cataclysm > ReactorFrame ON. The reactive reactor load is cosmetic.
 - Guardian: Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive while deployed. Look for GUARDIAN ONLINE. Recall/raid exit/redeploy resets OFF. Aegis Enabled controls visuals only. Guardian protects only within range and with clear path.
@@ -33,9 +33,28 @@ FIELD CONTROLS AND CONFIGURATION
 - Phantom Ascension: F12 > 35 | Phantom Ascension. Watch DETOUR and EVADE counters; evasion requires a specific unobstructed trajectory and multiple safety gates. Zero events do not prove a fault.
 - Neural Overdrive: F12 > 33 | Neural Overdrive. PriorityScan and BatchArsenalMeshes default ON; redeploy for batching changes. Enable PerformanceHUD in 16 | Sovereign Core to see scan probes, CPU time and renderer reductions.
 - See the complete field manual and included START-HERE.txt for current setup, controls and troubleshooting.
+- Empyrean: Ctrl+Alt+Home orders Advance & Secure at aimed terrain; Ctrl+Alt+Backspace cancels and resumes escort.
+- Judicator: F12 > 50 | Monarch Judicator > MachinedWeaponHousings, MechanicalSleeves and MechanicsTelemetry default ON. Recall/redeploy after changing model.
+- Ignition: F12 > 51 | Monarch Ignition > IncandescentRotary, PlasmaSingularity, TurbinePropulsion and RotaryFlashLights default ON. ChargeDiameter 1.25m; PlumePower 1.45. Recall/redeploy after presentation changes.
+- Vigil: F12 > 52 | Monarch Vigil: ContactMemory, TacticalRadar, HoldWatchResponse, SensorOptics default ON; RadarInEscort defaults OFF.
+- Thunder: F12 > 53 | Monarch Thunder: DirectionalCannonFlash, ThunderCannonAudio default ON. FlashMagnitude 1.18, CannonPresence 1.3. Recall and redeploy after changes.
 
-FEATURES
-========
+COMPLETE SYSTEMS
+================
+- Directional rotary gas flash: six distinct 1024 × 1024 side and end-on alpha profiles, rapidly fading incandescent cores, optional brief warm local illumination and varying blast shapes.
+- Original 48 kHz cannon sound bank: separate heavy and standard five-second broadband firing loops, mechanical wind-up and decaying report tail; not a real weapon recording.
+- FlashMagnitude and CannonPresence settings retain existing master volume settings; previous/custom WAV overrides remain available via the Thunder audio toggle.
+- Bounded eight-contact memory and eight-entry shot queue; records verified near-owner shot origins and current visible locks, never continuously tracks concealed positions.
+- Configurable 20–150 m radar scale, 3–12 second fading retention, age/range display and on-screen positioning.
+- Idle Hold watch response: observes recent fire without moving the anchor or granting weapon permission; active combat and ordnance take precedence.
+- Ignition: growing Singularity charge sphere, animated corona, six-nozzle plasma and persistent turbine sound in Hold and escort.
+- Event Horizon/Singularity: growing 1.25m default visual charge sphere, animated corona and new original 2.5-second charge sound; unchanged gameplay launch and timing.
+- Six-nozzle high-definition plasma and configurable plume length, plus original continuous turbine audio in Hold and escort.
+- Ten existing static weapon parts replaced with hollow machined Horizon, rotary and Hellstorm housings; approved shell and transformation tracks retained.
+- Nine independent actuator groups follow existing charge, spool and lock states; retract in compact or blocked flight.
+- Three new 1024px albedo, normal and metallic/smoothness maps for blackened steel.
+- Advance & Secure: Ctrl+Alt+Home orders a clear terrain hover point; Ctrl+Alt+Backspace resumes escort.
+- Bounded route, arrival/abort telemetry, station observation sweep, six-nozzle response and existing combat permissions retained.
 - Full Overlord arsenal in stationary Hold: rotary opening, Hellstorm missile lock and flight, Event Horizon charge and flight, with existing permissions and clearance gates.
 - Adaptive ordnance director screens unsuitable heavy openings and alternates after launches or deferrals; bounds stalled missile voice reservations.
 - Bounded whole-hull pitch assist for Hold, retaining Invictus gimbal limits and stationary center.
@@ -52,50 +71,114 @@ FEATURES
 - Five combat modes: Passive, Interceptor, Assault, Overlord and nonlethal Suppressor; Guardian independent of combat mode.
 - Field Utility: assigned extraction navigation and nearby aimed native access requests; no external module needed.
 
+THUNDER RELEASE CHANGES
+=======================
+- Directional rotary gas flash: six distinct 1024 × 1024 side and end-on alpha profiles, rapidly fading incandescent cores, optional brief warm local illumination and varying blast shapes.
+- Original 48 kHz cannon sound bank: separate heavy and standard five-second broadband firing loops, mechanical wind-up and decaying report tail; not a real weapon recording.
+- FlashMagnitude and CannonPresence settings retain existing master volume settings; previous/custom WAV overrides remain available via the Thunder audio toggle.
+- Inherited Vigil observation layer: up to eight verified recent contacts, fading last-observed positions, isolated Hold watch direction and subtle idle Titan optics.
+- 51 test and audit scripts passed; all 195 inherited runtime media files identical; no changes to weapon logic or geometry. Live in-game sound, appearance, performance and compatibility not independently verified.
+
 TROUBLESHOOTING
 ===============
-- Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-K.0. Compact folding is intentional; report unexpected shell changes or clipping.
+- Titan unavailable: deploy in raid, select Overlord, enable Titan Protocol and confirm HUD v0.1-M.0. Compact folding is intentional; report unexpected shell changes or clipping.
 - Guardian does not toggle: deploy first. Use Ctrl+Alt+M or F12 > 03 | Guardian > GuardianActive. Check hotkey conflict, range and clear path. The Aegis presentation toggle does not arm Guardian.
 - No new voice: check UseMachinaVoice, master ActionVoice and volume. Disable UseExternalVoiceOverrides unless you want your own local WAVs. Optional mature speech requires opt-in.
 - Installer/raid issue: run DIAGNOSTICS.cmd and check BepInEx/LogOutput.log. Verify exact supported version, and restore backed-up DLL if needed. Latest build has static/model validation only.
-
-VOICE CONFIGURATION
-===================
-- New embedded Machina recordings are included; F12 > 19 | Machina Ascendant > UseMachinaVoice ON. UseExternalVoiceOverrides defaults OFF. Turn it on only for intentionally imported local recordings.
-- F12 > 23 | Machina Voice Command: MatureDialogue is optional and defaults OFF. StreamSafe stops optional commentary. No external voice pack required.
-- The current ZIP includes the full recorded voice pack, scripts and cue manifest. Importing is unnecessary.
+- If the old cannon audio persists, check ThunderCannonAudio, recall/redeploy, confirm the current HUD version and check BepInEx logs. Disabling this option intentionally loads prior/custom sounds.
 
 REQUIREMENTS
-============
-- Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.
+Windows desktop • offline SPT 4.1.6 with matching game assemblies • bundled SPT BepInEx and Harmony • PowerShell • .NET SDK 10 or compatible netstandard2.1 SDK. No Blender or third-party drone assets needed.
 
 RECOVERY
-========
-- Close SPT and restore the installer’s automatic local DLL backup if needed. The public archive contains the current complete build only.
+Close SPT and restore the installer’s automatic local DLL backup if needed. The public archive contains the current complete build only.
 
-VALIDATION
-==========
-- Current rebuilt Sentinel public release approved by ZevRo. 39 source/model scenario scripts passed. Live compilation, gameplay, performance and third-party compatibility are not independently verified. Offline solo only.
+PACKAGE
+PROXIMUS-SENTINEL-v0.1-M.0-MONARCH-THUNDER.zip
+220583342 bytes
+9bb7f25604c8b4cab691fde666cf88c1b7295716ae3a2f40a2fc45aacf1205b9
 
-PACKAGE INTEGRITY
-=================
-- PROXIMUS-SENTINEL-v0.1-K.0-MONARCH-IGNITION.zip
-- 198975249 bytes
-- SHA-256: 6dfeb00aad424d5fbcf552127ebb99ab8f7751d4497b7a6e2d2850bfba600108
+COMPLETE REBUILT RELEASE RECORD
 
-JUDICATOR / EMPYREAN ADDITIONS
-- Ten existing static weapon parts replaced with hollow machined Horizon, rotary and Hellstorm housings; approved shell and transformation tracks retained.
-- Nine independent actuator groups follow existing charge, spool and lock states; retract in compact or blocked flight.
-- Three new 1024px albedo, normal and metallic/smoothness maps for blackened steel.
-- 41 scenario scripts passed; 780 aimed poses, 975 actuator/aim samples, and 800 combined weapon pair samples found no unintended contacts in those sampled checks. Live game performance and compatibility not independently verified.
-- Advance & Secure: Ctrl+Alt+Home orders a clear terrain hover point; Ctrl+Alt+Backspace resumes escort.
-- Bounded route, arrival/abort telemetry, station observation sweep, six-nozzle response and existing combat permissions retained.
-- Empyrean: Ctrl+Alt+Home orders Advance & Secure at aimed terrain; Ctrl+Alt+Backspace cancels and resumes escort.
-- Judicator: F12 > 50 | Monarch Judicator > MachinedWeaponHousings, MechanicalSleeves and MechanicsTelemetry default ON. Recall/redeploy after changing model.
+0.1-M.0 / Monarch Thunder / Complete public release
+Sentinel Monarch Thunder — autonomous solo companion with Judicator mechanical armor, cinematic rotary fire, Vigil observation radar, Singularity energy weapon, six-nozzle propulsion and complete Machina voice suite.
+- Directional rotary gas flash: six distinct 1024 × 1024 side and end-on alpha profiles, rapidly fading incandescent cores, optional brief warm local illumination and varying blast shapes.
+- Original 48 kHz cannon sound bank: separate heavy and standard five-second broadband firing loops, mechanical wind-up and decaying report tail; not a real weapon recording.
+- FlashMagnitude and CannonPresence settings retain existing master volume settings; previous/custom WAV overrides remain available via the Thunder audio toggle.
+- Inherited Vigil observation layer: up to eight verified recent contacts, fading last-observed positions, isolated Hold watch direction and subtle idle Titan optics.
+- 51 test and audit scripts passed; all 195 inherited runtime media files identical; no changes to weapon logic or geometry. Live in-game sound, appearance, performance and compatibility not independently verified.
 
-IGNITION PRESENTATION
+0.1-L.0 / Monarch Vigil / Development revision included in current release
+Bounded tactical observation, stationary watch response and idle optics on the unchanged Judicator model.
+- Bounded eight-contact memory and eight-entry shot queue; records verified near-owner shot origins and current visible locks, never continuously tracks concealed positions.
+- Configurable 20–150 m radar scale, 3–12 second fading retention, age/range display and on-screen positioning.
+- Idle Hold watch response: observes recent fire without moving the anchor or granting weapon permission; active combat and ordnance take precedence.
+
+0.1-K.0 / Monarch Ignition / Complete public release
+Sentinel Monarch Ignition — complete autonomous companion with cinematic rotary flashes, a growing Singularity plasma charge, stronger six-nozzle exhaust, continuous turbine audio in Hold and escort, Judicator machined housings, Advance & Secure and 55 approved robotic voice cues.
 - 1024px rotary flash layers, irregular ignition petals and optional brief shadowless local illumination.
 - Event Horizon/Singularity: growing 1.25m default visual charge sphere, animated corona and new original 2.5-second charge sound; unchanged gameplay launch and timing.
 - Six-nozzle high-definition plasma and configurable plume length, plus original continuous turbine audio in Hold and escort.
 - 42 source/media/model scenario scripts passed. Approved Judicator geometry unchanged; live compilation, appearance, performance and compatibility not independently verified.
-- Ignition: F12 > 51 | Monarch Ignition > IncandescentRotary, PlasmaSingularity, TurbinePropulsion and RotaryFlashLights default ON. ChargeDiameter 1.25m; PlumePower 1.45. Recall/redeploy after presentation changes.
+
+0.1-J.0 / Monarch Judicator / Complete public release
+Sentinel Monarch Judicator — complete autonomous companion with machined weapon housings, nine moving weapon assemblies, new 1024px metal textures, the swept Titan shell, Advance & Secure command, full arsenal in Hold and 55 approved robotic voice cues.
+- Ten existing static weapon parts replaced with hollow machined Horizon, rotary and Hellstorm housings; approved shell and transformation tracks retained.
+- Nine independent actuator groups follow existing charge, spool and lock states; retract in compact or blocked flight.
+- Three new 1024px albedo, normal and metallic/smoothness maps for blackened steel.
+- 41 scenario scripts passed; 780 aimed poses, 975 actuator/aim samples, and 800 combined weapon pair samples found no unintended contacts in those sampled checks. Live game performance and compatibility not independently verified.
+
+0.1-I.0 / Monarch Empyrean / Complete public release
+Player-directed Advance & Secure command and bounded flight route with secured Hold.
+- Advance & Secure: Ctrl+Alt+Home orders a clear terrain hover point; Ctrl+Alt+Backspace resumes escort.
+- Bounded route, arrival/abort telemetry, station observation sweep, six-nozzle response and existing combat permissions retained.
+
+0.1-H.0 / MONARCH BASTION / Complete public release
+Sentinel Monarch Bastion — complete autonomous companion for offline solo SPT. Full Overlord arsenal in Hold, adaptive ordnance director, reactive combat armor and reactor, Invictus swept frame, Guardian, Trinity Arsenal and 55 approved robotic voice cues.
+- Full Overlord arsenal in stationary Hold: rotary opening, Hellstorm missile lock and flight, Event Horizon charge and flight, with existing permissions and clearance gates.
+- Adaptive ordnance director screens unsuitable heavy openings and alternates after launches or deferrals; bounds stalled missile voice reservations.
+- Bounded whole-hull pitch assist for Hold, retaining Invictus gimbal limits and stationary center.
+- Weapon-linked armor folds and reactor accents along the existing validated common deployment track; compact flight takes priority.
+- New Bastion telemetry for combat stage, hold duration, heavy launch counts and deferrals.
+- Invictus mechanical rig retained byte-for-byte: 27 animation tracks, 109 mesh-material parts, 184,860 triangles. All 185 inherited runtime assets unchanged.
+- 39 source/model scenario scripts passed, 1,024 modeled eligibility cases and 700 supplemental sampled clearance cases; zero unintended contacts or blocked muzzle-axis rays in those samples. Live runtime and compatibility not independently verified.
+
+0.1-F.0 / MONARCH CATACLYSM / Complete public release
+Sentinel Monarch Cataclysm — autonomous companion for offline solo SPT. Twelve revised thermal assemblies, reactive reactor, shock-diamond exhaust, blackened steel, full armory, natural escort, Guardian, Trinity Arsenal and 55 approved robotic voice cues.
+- Eight telescoping armor petals on the paired rear exhaust nozzles.
+- Two redesigned articulated radiator spines and two rebuilt forward kinetic cheeks replace the previous panels.
+- Reactive violet-to-amber reactor thermal bus responds to measured flight load, Titan heat and Horizon charge; cosmetic telemetry.
+- Six-cell shock-diamond pressure texture reuses existing Phantom renderers; new reactor lock audio and HUD load band.
+- 109 mesh-material parts, 75 animated nodes, 182,580 triangles; 61 neutral pose samples and 21 selected armor clearance checks passed.
+- Full existing companion, flight, weapon, voice and Guardian functionality retained. No balance changes.
+- 37 static/model scenario scripts passed; appearance approved by ZevRo. Live compilation, gameplay, performance and third-party compatibility are not independently verified.
+
+0.1-E.0 / MONARCH TEMPEST / Complete public release
+Sentinel Monarch Tempest — the autonomous companion for offline solo SPT. Eight articulating armor assemblies, staged Titan ignition, mechanical latch sounds, blackened steel, integrated armory, natural escort, Guardian, Trinity Arsenal and 55 approved robotic voice cues.
+- Eight major moving armor assemblies: four sliding curved lift collars, two broad armored flanks and two elongated rear crown blades.
+- Three independently staged ignition banks, three original mechanical audio cues and a final lock-in pulse.
+- Blackened forged steel with six 1024px baked material maps; weapon and propulsion anchor groups preserved.
+- 87 mesh-material parts, 53 animated nodes and 161,528 triangles; 61 neutral pose samples and 21 sampled clearance checks passed.
+- All prior combat, flight, voice, Guardian and Trinity systems retained; no balance changes.
+- 36 static/model scenario scripts passed; ZevRo approved the appearance. Live compilation, gameplay, performance and third-party compatibility are not independently verified.
+
+0.1-D.0 / MONARCH OBSIDIAN / Complete public rebuild
+The first public release of rebuilt Sentinel. Forged black-metal finish, articulated Titan crown and complete companion systems; 35 static/model checks passed. Appearance approved by ZevRo.
+- Monarch Obsidian introduces the rebuilt Sentinel airframe as the public release baseline.
+- Blackened forged steel and machined gunmetal: six baked 1024 × 1024 albedo, normal and metallic/smoothness maps.
+- Four hinged plates form a deployed Titan crown, with forward swept armor and Titan-only amber ignition inlays.
+- 59 animated nodes and 142,560 triangles; 61 neutral animation samples, six launcher lips and 21 sampled armor clearance checks passed.
+- Standard and Titan forms, compact flight, natural escort, hold tracking, Trinity Arsenal, Guardian and transformation effects included.
+- Complete standalone source installer with 55 approved recorded cues, diagnostic tools and art assets.
+- 35 static/model scenario scripts passed; ZevRo approved the appearance. No independent live compilation, gameplay or third-party compatibility certification.
+
+VOICE SUITE
+55 distinct approved Machina recordings are included, with matching fallback recordings. No separate voice download or activation purchase.
+Three retired bonus recordings are excluded; optional commentary remains opt-in.
+Command, combat and identity: Deployment, Contact, Overlord, Passive, Interceptor, Assault, Suppressor, Rocket, Impact, Elimination, Follow, Reload, Combat quiet, Contact short, Contact resume, Horizon charge, Horizon launch, Horizon anomaly, Horizon collapse
+Health, Guardian and navigation: Idle watch alt, Medical injury, Return, Guardian, Hold, Medical injury alt, Medical critical, Medical bleed, Medical recovered, Medical water, Medical energy, Travel distance, Travel distance alt, Travel resume, Travel compact, Idle watch, Guardian low, Guardian restored
+Optional mature combat: Mature combat 01, Mature combat 02, Mature combat 03, Mature combat 04, Mature combat 05, Mature combat 06, Mature combat 07, Mature combat 08, Mature combat 09
+Optional mature travel dialogue: Mature travel 01, Mature travel 02, Mature travel 03, Mature travel 04, Mature travel 05, Mature travel 06, Mature travel 07, Mature travel 08, Mature travel 09
+
+CONFIGURATION INDEX, visual studio and compatibility:
+https://zevarchives.com/mod-archives/development.html

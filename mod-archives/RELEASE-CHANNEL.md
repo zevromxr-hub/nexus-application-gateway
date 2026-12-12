@@ -19,3 +19,5 @@ Monarch Bastion v0.1-H.0 is the current complete public ZIP. Invictus is its pre
 Monarch Judicator v0.1-J.0 is the current complete public ZIP, including Empyrean tactical command and new weapon housings, textures and actuators. Earlier rebuilt-line notes remain; current ZIP only.
 
 Monarch Ignition v0.1-K.0 is the current complete public ZIP, retaining Judicator geometry and adding cinematic effects and propulsion audio. Earlier rebuilt-line notes remain; current ZIP only.
+
+Monarch Thunder v0.1-M.0 is the current complete public ZIP. Vigil is included, and retained as development history, not a separately released ZIP. Earlier rebuilt-line notes remain.
